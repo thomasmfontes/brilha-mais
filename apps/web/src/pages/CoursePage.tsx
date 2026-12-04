@@ -16,6 +16,8 @@ import api from "../utils/api";
 import { resolveThumbnail } from "../utils/url";
 import logo from "../assets/logo.png";
 import CustomPDFViewer from "../components/CustomPDFViewer";
+import PromptCard from "../components/PromptCard";
+import { parseLessonDescription } from "../utils/promptParser";
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -184,18 +186,17 @@ export default function CoursePage() {
                         <Skeleton className="h-4 w-4" variant="rectangle" />
                         <Skeleton className="h-4 w-48" variant="rectangle" />
                     </div>
-                    {/* Video Player Skeleton */}
-                    <Skeleton className="w-full aspect-video" variant="rectangle" />
                     {/* Title & Info Skeleton */}
                     <div className="p-6 lg:p-10 space-y-6">
                         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                             <div className="space-y-3">
                                 <Skeleton className="h-2 w-24" variant="rectangle" />
-                                <Skeleton className="h-8 w-64" variant="rounded" />
+                                <Skeleton className="h-8 w-72" variant="rounded" />
                             </div>
-                            <Skeleton className="h-12 w-40" variant="rounded" />
+                            <Skeleton className="h-10 w-36" variant="rounded" />
                         </div>
-                        <Skeleton className="h-24 w-full" variant="rounded" />
+                        <Skeleton className="h-28 w-full" variant="rounded" />
+                        <Skeleton className="h-36 w-full" variant="rounded" />
                     </div>
                 </div>
                 {/* Sidebar Skeleton */}
@@ -517,7 +518,7 @@ export default function CoursePage() {
                                         />
                                     </div>
                                 )}
-                                {currentLesson.contentType === 'PDF' && (
+                                {currentLesson.contentType === 'PDF' && (currentLesson.pdfUrl || !currentLesson.description) && (
                                     <div className="w-full aspect-video bg-white relative group/pdfview overflow-hidden border-b border-border/10">
                                         {currentLesson.pdfUrl ? (
                                             <div className="w-full h-full flex flex-col relative bg-slate-100">
@@ -810,10 +811,16 @@ export default function CoursePage() {
                             )}
                         </div>
                         {(currentLesson?.description || course.description) && (
-                            <div className="prose prose-slate max-w-none">
-                                <p className="text-slate-600 text-sm border-l-2 border-amber-400/80 pl-3.5 py-0.5 leading-relaxed whitespace-pre-wrap">
-                                    {currentLesson?.description || course.description}
-                                </p>
+                            <div className="prose prose-slate max-w-none space-y-3">
+                                {parseLessonDescription(currentLesson?.description || course.description).map((segment, idx) =>
+                                    segment.type === 'prompt' ? (
+                                        <PromptCard key={idx} prompt={segment.content} />
+                                    ) : (
+                                        <p key={idx} className="text-slate-600 text-sm border-l-2 border-amber-400/80 pl-3.5 py-0.5 leading-relaxed whitespace-pre-wrap">
+                                            {segment.content}
+                                        </p>
+                                    )
+                                )}
                             </div>
                         )}
                         
