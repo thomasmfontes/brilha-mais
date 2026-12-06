@@ -43,17 +43,34 @@ export function parseLessonDescription(description: string): DescriptionSegment[
 }
 
 /**
+ * Separates one or more consecutive leading slash commands (e.g. "/plan /grill-me") from the rest of the prompt.
+ */
+export function extractLeadingSlashCommands(prompt: string): { commands: string[]; rest: string } {
+    const trimmed = prompt.trim().replace(/^>\s*/, '');
+    const commands: string[] = [];
+    let remaining = trimmed;
+
+    while (true) {
+        const match = /^(\/[a-z][a-z0-9_-]*)(?=\s|$)/i.exec(remaining);
+        if (!match) break;
+        commands.push(match[1]);
+        remaining = remaining.slice(match[1].length).replace(/^\s+/, '');
+    }
+
+    return {
+        commands,
+        rest: commands.length > 0 ? remaining : trimmed,
+    };
+}
+
+/**
  * Separates a leading slash command (e.g. "/plan") from the rest of the prompt for visual highlighting.
  */
 export function extractLeadingSlashCommand(prompt: string): { command: string | null; rest: string } {
-    const trimmed = prompt.trim().replace(/^>\s*/, '');
-    const match = /^(\/[a-z][a-z0-9_-]*)(?=\s|$)/i.exec(trimmed);
-    if (!match) {
-        return { command: null, rest: trimmed };
-    }
+    const { commands, rest } = extractLeadingSlashCommands(prompt);
     return {
-        command: match[1],
-        rest: trimmed.slice(match[1].length),
+        command: commands[0] ?? null,
+        rest,
     };
 }
 

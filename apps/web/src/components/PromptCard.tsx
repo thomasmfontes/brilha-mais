@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LucideCheck, LucideCopy, LucideDownload, LucideTerminal } from "lucide-react";
 import antigravityIcon from "../assets/antigravity-icon.svg";
-import { buildAntigravityDeepLink, extractLeadingSlashCommand } from "../utils/promptParser";
+import { buildAntigravityDeepLink, extractLeadingSlashCommands } from "../utils/promptParser";
 
 interface PromptCardProps {
     prompt: string;
@@ -27,7 +27,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
         };
     }, []);
 
-    const { command, rest } = extractLeadingSlashCommand(prompt);
+    const { commands, rest } = extractLeadingSlashCommands(prompt);
     const deepLinkHref = buildAntigravityDeepLink(prompt, isMobile);
 
     const handleCopy = async () => {
@@ -91,12 +91,17 @@ export default function PromptCard({ prompt }: PromptCardProps) {
 
             {/* Prompt body */}
             <div className="px-4 py-3.5 font-mono text-xs sm:text-sm leading-relaxed text-slate-100 whitespace-pre-wrap break-words">
-                {command ? (
+                {commands.length > 0 ? (
                     <>
-                        <span className="inline-block rounded bg-amber-500/20 text-amber-300 px-1.5 py-0.5 font-semibold mr-1">
-                            {command}
-                        </span>
-                        <span>{rest.trimStart()}</span>
+                        {commands.map((cmd) => (
+                            <span
+                                key={cmd}
+                                className="inline-block rounded bg-amber-500/20 text-amber-300 px-1.5 py-0.5 font-semibold mr-1.5"
+                            >
+                                {cmd}
+                            </span>
+                        ))}
+                        <span>{rest}</span>
                     </>
                 ) : (
                     <span>{rest}</span>
@@ -118,6 +123,25 @@ export default function PromptCard({ prompt }: PromptCardProps) {
                                 <LucideDownload className="h-3 w-3" />
                                 Baixar Antigravity
                             </a>
+                        </span>
+                    ) : commands.length > 0 ? (
+                        <span>
+                            No app, clique em{" "}
+                            {commands.map((cmd, idx) => (
+                                <span key={cmd}>
+                                    {idx > 0 && (idx === commands.length - 1 ? " e em " : ", ")}
+                                    <code className="rounded bg-slate-800 px-1 py-0.5 font-mono text-amber-300">
+                                        {cmd}
+                                    </code>
+                                </span>
+                            ))}{" "}
+                            e pressione{" "}
+                            <kbd className="rounded bg-slate-800 px-1 py-0.5 font-mono text-slate-200">
+                                Enter
+                            </kbd>{" "}
+                            {commands.length > 1
+                                ? "em cada um para ativar os comandos"
+                                : "para ativar o comando"}
                         </span>
                     ) : (
                         <span>Clique para abrir o app com o prompt preenchido</span>
