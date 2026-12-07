@@ -72,7 +72,7 @@ const UpdateNotifier = () => {
                                         handleDismiss();
                                     }
                                 }}
-                                className="!mt-0 px-2.5 py-1 rounded-md bg-white/10 hover:bg-rose-500/20 text-zinc-200 hover:text-rose-300 border border-white/15 text-xs font-medium transition-colors cursor-pointer select-none shrink-0"
+                                className="!mt-0 !h-auto !px-2.5 !py-1 !rounded-md !bg-white/10 hover:!bg-rose-500/20 !text-zinc-200 hover:!text-rose-300 !border !border-white/15 text-xs font-medium transition-colors cursor-pointer select-none shrink-0"
                             >
                                 Depois
                             </span>
@@ -95,7 +95,7 @@ const UpdateNotifier = () => {
                                         handleUpdate();
                                     }
                                 }}
-                                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer select-none"
+                                className="!mt-0 w-full inline-flex items-center justify-center gap-1.5 !h-auto !px-3 !py-1.5 !rounded-full !bg-amber-500 hover:!bg-amber-600 !text-white text-xs font-semibold transition-colors cursor-pointer select-none"
                             >
                                 <span>Atualizar agora</span>
                             </span>
