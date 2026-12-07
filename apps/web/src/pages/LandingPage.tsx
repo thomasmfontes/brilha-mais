@@ -39,7 +39,7 @@ export default function LandingPage() {
     const enterAnimate = { opacity: 1, y: 0 };
 
     return (
-        <div className="relative min-h-screen bg-[#FAFAF9] text-zinc-900 flex flex-col justify-between overflow-hidden selection:bg-amber-100 selection:text-amber-900">
+        <div className="relative min-h-[100dvh] bg-[#FAFAF9] text-zinc-900 flex flex-col justify-between overflow-hidden selection:bg-amber-100 selection:text-amber-900">
             {/* Subtle Atmospheric Background */}
             <div
                 aria-hidden="true"
@@ -166,7 +166,7 @@ export default function LandingPage() {
             </main>
 
             {/* Seamless Minimalist Footer */}
-            <footer className="relative z-10 w-full border-t border-zinc-200/70 bg-white/80 backdrop-blur-sm py-4 sm:py-5 px-6 sm:px-8 mt-auto">
+            <footer className="relative z-10 w-full border-t border-zinc-200/70 bg-white/80 backdrop-blur-sm pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-5 px-6 sm:px-8 mt-auto">
                 <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4">
                     <Link
                         to="/"
