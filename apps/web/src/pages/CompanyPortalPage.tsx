@@ -47,6 +47,7 @@ import WhatsAppIcon from "../components/WhatsAppIcon";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { PortalModal } from "../components/PortalModal";
+import { ThemeTogglerButton } from "../components/motion";
 import CompanyTalentModal, {
   CompanyTalent,
 } from "../components/company/CompanyTalentModal";
@@ -108,17 +109,17 @@ function FilterSelect({
           w-full h-8 flex items-center justify-between px-3 rounded-lg text-xs font-medium outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-colors select-none cursor-pointer
           ${
             isActive
-              ? "bg-amber-50/80 border border-amber-300 text-amber-900 shadow-2xs"
+              ? "bg-amber-50/80 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 shadow-2xs"
               : isOpen
-                ? "bg-slate-100 border border-slate-300 text-slate-900"
-                : "bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-700"
+                ? "bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100"
+                : "bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-700 dark:text-zinc-300"
           }
         `}
       >
         <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
           <div
             className={`shrink-0 transition-colors ${
-              isActive ? "text-amber-600" : "text-slate-400"
+              isActive ? "text-amber-600 dark:text-amber-400" : "text-slate-400 dark:text-zinc-500"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -130,10 +131,10 @@ function FilterSelect({
         <div
           className={`shrink-0 transition-transform duration-200 ${
             isOpen
-              ? "rotate-180 text-slate-900"
+              ? "rotate-180 text-slate-900 dark:text-zinc-100"
               : isActive
-                ? "text-amber-600"
-                : "text-slate-400"
+                ? "text-amber-600 dark:text-amber-400"
+                : "text-slate-400 dark:text-zinc-500"
           }`}
         >
           <ChevronDown className="h-3 w-3" />
@@ -141,7 +142,7 @@ function FilterSelect({
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 top-full mt-1.5 w-full min-w-[200px] bg-white border border-slate-200/90 rounded-xl shadow-lg z-50 py-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute left-0 top-full mt-1.5 w-full min-w-[200px] bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-lg z-50 py-1 overflow-hidden animate-in fade-in zoom-in-95 duration-100">
           <div className="max-h-56 overflow-y-auto custom-scrollbar">
             {options.map((opt) => {
               const isItemActive =
@@ -157,13 +158,13 @@ function FilterSelect({
                   }}
                   className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between transition-colors cursor-pointer ${
                     isItemActive
-                      ? "bg-amber-50 text-amber-900 font-semibold"
-                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 font-semibold"
+                      : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100"
                   }`}
                 >
                   <span className="truncate">{opt.name}</span>
                   {isItemActive && (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                   )}
                 </button>
               );
@@ -249,7 +250,7 @@ function getDraggableCardStyle(style: any, snapshot: any) {
 function renderStagePill(stage?: string | null) {
   if (!stage) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs whitespace-nowrap">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/20 shadow-2xs whitespace-nowrap">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
         Disponível
       </span>
@@ -293,7 +294,7 @@ function renderInterestTags(tags?: string[], limit: number = 3) {
         </span>
       ))}
       {tags.length > limit && (
-        <span className="text-[10px] text-slate-400 px-1 py-0.5 font-medium">
+        <span className="text-[10px] text-slate-400 dark:text-zinc-500 px-1 py-0.5 font-medium">
           +{tags.length - limit}
         </span>
       )}
@@ -1007,10 +1008,10 @@ export default function CompanyPortalPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#FAFAF9] dark:bg-zinc-950 flex items-center justify-center p-4">
         <div className="flex flex-col items-center gap-3">
           <LoadingSpinner size="lg" />
-          <p className="text-sm font-medium text-zinc-600">
+          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
             Carregando Portal Corporativo...
           </p>
         </div>
@@ -1019,45 +1020,47 @@ export default function CompanyPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-slate-900 flex flex-col selection:bg-amber-100 selection:text-amber-900">
+    <div className="min-h-screen bg-[#F4F5F7] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 flex flex-col selection:bg-amber-100 dark:selection:bg-amber-500/30 selection:text-amber-900 dark:selection:text-amber-200">
       {/* Top Corporate Header - Grounded Enterprise SaaS style */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top row: Brand & Recruiter profile */}
           <div className="h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Link to="/empresa" className="flex items-center gap-3">
                 <img src={logo} alt="Brilha Mais" className="h-8 w-auto object-contain" />
-                <div className="h-5 w-px bg-slate-200" />
+                <div className="h-5 w-px bg-slate-200 dark:bg-zinc-800" />
                 <div className="leading-tight">
-                  <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider block">
                     Recrutamento &amp; Seleção
                   </span>
-                  <span className="text-sm font-bold text-slate-900 block">
+                  <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 block">
                     {companyProfile?.name || "Empresa Parceira"}
                   </span>
                 </div>
               </Link>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <div className="hidden sm:flex items-center gap-2.5 pl-3 py-1 text-xs">
-                <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold flex items-center justify-center text-xs">
+                <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-semibold flex items-center justify-center text-xs">
                   {companyProfile?.contactName?.charAt(0) || "R"}
                 </div>
                 <div className="text-left leading-tight">
-                  <span className="font-semibold text-slate-900 block">
+                  <span className="font-semibold text-slate-900 dark:text-zinc-100 block">
                     {companyProfile?.contactName || "Gestor de RH"}
                   </span>
-                  <span className="text-[11px] text-slate-500">Recrutador(a)</span>
+                  <span className="text-[11px] text-slate-500 dark:text-zinc-400">Recrutador(a)</span>
                 </div>
               </div>
 
-              <div className="h-5 w-px bg-slate-200 hidden sm:block" />
+              <div className="h-5 w-px bg-slate-200 dark:bg-zinc-800 hidden sm:block" />
+
+              <ThemeTogglerButton variant="outline" size="default" />
 
               <button
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 border border-slate-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 border border-slate-200 dark:border-zinc-700 transition-colors cursor-pointer"
                 title="Sair do Portal"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -1067,15 +1070,15 @@ export default function CompanyPortalPage() {
           </div>
 
           {/* Nav Tab Strip (Underline Tabs - Real SaaS standard) */}
-          <div className="flex items-center justify-between border-t border-slate-100">
+          <div className="flex items-center justify-between border-t border-slate-100 dark:border-zinc-800">
             <nav className="flex space-x-8 -mb-px">
               <button
                 type="button"
                 onClick={() => setActiveTab("catalog")}
                 className={`py-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors cursor-pointer ${
                   activeTab === "catalog"
-                    ? "border-amber-600 text-amber-900 font-semibold"
-                    : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                    ? "border-amber-600 dark:border-amber-500 text-amber-900 dark:text-amber-400 font-semibold"
+                    : "border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 hover:border-slate-300 dark:hover:border-zinc-700"
                 }`}
               >
                 <Users className="w-4 h-4" />
@@ -1083,8 +1086,8 @@ export default function CompanyPortalPage() {
                 <span
                   className={`ml-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
                     activeTab === "catalog"
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                      : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400"
                   }`}
                 >
                   {talents.length}
@@ -1096,8 +1099,8 @@ export default function CompanyPortalPage() {
                 onClick={() => setActiveTab("pipeline")}
                 className={`py-3.5 px-1 border-b-2 font-medium text-sm flex items-center gap-2 transition-colors cursor-pointer ${
                   activeTab === "pipeline"
-                    ? "border-amber-600 text-amber-900 font-semibold"
-                    : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
+                    ? "border-amber-600 dark:border-amber-500 text-amber-900 dark:text-amber-400 font-semibold"
+                    : "border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 hover:border-slate-300 dark:hover:border-zinc-700"
                 }`}
               >
                 <Kanban className="w-4 h-4" />
@@ -1106,8 +1109,8 @@ export default function CompanyPortalPage() {
                   <span
                     className={`ml-1 px-2 py-0.5 rounded-full text-xs font-semibold ${
                       activeTab === "pipeline"
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-slate-100 text-slate-600"
+                        ? "bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300"
+                        : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400"
                     }`}
                   >
                     {pipelineData.counts.total}
@@ -1125,15 +1128,15 @@ export default function CompanyPortalPage() {
           /* TAB 1: BANCO DE TALENTOS */
           <div className="space-y-4">
             {/* Header info & Catalog Toolbar (identical pattern to Funil) */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white border border-slate-200 rounded-lg p-3 shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-3 shadow-2xs">
               <div>
-                <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2 flex-wrap">
+                <h1 className="text-lg font-bold text-slate-900 dark:text-zinc-100 tracking-tight flex items-center gap-2 flex-wrap">
                   <span>Banco de Talentos</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
                     {talents.length} disponíveis
                   </span>
                 </h1>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                   Estudantes capacitados e avaliados pelo Instituto Brilha Mais disponíveis para recrutamento corporativo.
                 </p>
               </div>
@@ -1141,19 +1144,19 @@ export default function CompanyPortalPage() {
               <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
                 {/* Search */}
                 <div className="relative w-44 sm:w-60">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Buscar candidatos..."
-                    className="w-full h-8 pl-8 pr-6 rounded-md border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors bg-white"
+                    className="w-full h-8 pl-8 pr-6 rounded-md border border-slate-200 dark:border-zinc-800 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors bg-white dark:bg-zinc-950"
                   />
                   {search && (
                     <button
                       type="button"
                       onClick={() => setSearch("")}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -1161,14 +1164,14 @@ export default function CompanyPortalPage() {
                 </div>
 
                 {/* View switcher */}
-                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                <div className="inline-flex rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-0.5">
                   <button
                     type="button"
                     onClick={() => setCatalogView("table")}
                     className={`px-2.5 py-1 rounded-md text-xs flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                       catalogView === "table"
-                        ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                        : "text-slate-500 hover:text-slate-900 font-medium"
+                        ? "bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold"
+                        : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium"
                     }`}
                   >
                     <List className="w-3.5 h-3.5" />
@@ -1179,8 +1182,8 @@ export default function CompanyPortalPage() {
                     onClick={() => setCatalogView("grid")}
                     className={`px-2.5 py-1 rounded-md text-xs flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                       catalogView === "grid"
-                        ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                        : "text-slate-500 hover:text-slate-900 font-medium"
+                        ? "bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold"
+                        : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium"
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
@@ -1254,15 +1257,15 @@ export default function CompanyPortalPage() {
                       setSelectedCity("");
                       setSelectedStage("");
                     }}
-                    className="h-8 px-2.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                    className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                   >
-                    <X className="w-3 h-3 text-slate-400" />
+                    <X className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
                     <span>Limpar Filtros</span>
                   </button>
                 )}
               </div>
 
-              <div className="text-xs text-slate-500 shrink-0 px-0.5">
+              <div className="text-xs text-slate-500 dark:text-zinc-400 shrink-0 px-0.5">
                 Exibindo <strong>{filteredTalents.length}</strong> de{" "}
                 <strong>{talents.length}</strong> candidatos
               </div>
@@ -1270,22 +1273,22 @@ export default function CompanyPortalPage() {
 
             {/* Talent Presentation (Grid or Table View) */}
             {filteredTalents.length === 0 ? (
-              <div className="bg-white border border-slate-200 rounded-lg p-12 text-center shadow-2xs">
-                <Users className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                <h3 className="text-sm font-semibold text-slate-900">
+              <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-12 text-center shadow-2xs">
+                <Users className="w-8 h-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                   Nenhum aluno encontrado com esses filtros
                 </h3>
-                <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
                   Tente ajustar os termos de busca ou limpar os filtros de turno e área.
                 </p>
               </div>
             ) : catalogView === "table" ? (
               /* Enterprise Data Table */
-              <div className="bg-white border border-slate-200 rounded-lg shadow-2xs overflow-hidden">
+              <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg shadow-2xs overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-800/40 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                         <th className="py-3 px-4">Candidato</th>
                         <th className="py-3 px-4">Localização &amp; Turno</th>
                         <th className="py-3 px-4">Áreas de Interesse</th>
@@ -1293,7 +1296,7 @@ export default function CompanyPortalPage() {
                         <th className="py-3 px-4 text-right">Ações</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                       {filteredTalents.map((talent) => {
                         const cleanPhone = talent.phone ? talent.phone.replace(/\D/g, "") : "";
                         const whatsappUrl = cleanPhone
@@ -1305,7 +1308,7 @@ export default function CompanyPortalPage() {
                         return (
                           <tr
                             key={talent.id}
-                            className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
+                            className="hover:bg-slate-50/80 dark:hover:bg-zinc-800/40 transition-colors group cursor-pointer"
                             onClick={() => setSelectedTalent(talent)}
                           >
                             <td className="py-3 px-4">
@@ -1314,30 +1317,30 @@ export default function CompanyPortalPage() {
                                   <img
                                     src={talent.user.avatarUrl}
                                     alt={talent.user.name}
-                                    className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
+                                    className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
                                   />
                                 ) : (
-                                  <div className="w-9 h-9 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs flex items-center justify-center border border-slate-200 shrink-0">
+                                  <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-semibold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
                                     {talent.user.name?.charAt(0) || "A"}
                                   </div>
                                 )}
                                 <div className="min-w-0">
-                                  <span className="font-semibold text-slate-900 group-hover:text-amber-700 block truncate max-w-[220px]">
+                                  <span className="font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-700 dark:group-hover:text-amber-400 block truncate max-w-[220px]">
                                     {talent.user.name}
                                   </span>
-                                  <span className="text-[11px] text-slate-500 block truncate max-w-[220px]">
+                                  <span className="text-[11px] text-slate-500 dark:text-zinc-400 block truncate max-w-[220px]">
                                     {talent.headline || "Jovem Aprendiz / Aluno"}
                                   </span>
                                 </div>
                               </div>
                             </td>
-                            <td className="py-3 px-4 text-slate-600">
+                            <td className="py-3 px-4 text-slate-600 dark:text-zinc-300">
                               <div className="flex items-center gap-1 font-medium">
-                                <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                                <MapPin className="w-3 h-3 text-slate-400 dark:text-zinc-500 shrink-0" />
                                 <span>{talent.city ? `${talent.city}${talent.state ? `/${talent.state}` : ""}` : "São Paulo/SP"}</span>
                               </div>
-                              <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-0.5">
-                                <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                              <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">
+                                <Clock className="w-3 h-3 text-slate-400 dark:text-zinc-500 shrink-0" />
                                 <span>{formatAvailability(talent.availability) || "Flexível"}</span>
                               </div>
                             </td>
@@ -1353,10 +1356,10 @@ export default function CompanyPortalPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleNavigateToFunnel(talent.id, talent.currentStage)}
-                                    className="h-8 w-8 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                                    className="h-8 w-8 rounded-lg border border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                                     title="Acompanhar no Funil de Contratação"
                                   >
-                                    <Kanban className="w-4 h-4 text-amber-700" />
+                                    <Kanban className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                                   </button>
                                 ) : (
                                   <button
@@ -1378,10 +1381,10 @@ export default function CompanyPortalPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleDownloadResume(talent)}
-                                    className="h-8 w-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                                    className="h-8 w-8 rounded-lg border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                                     title="Baixar Currículo PDF"
                                   >
-                                    <Download className="w-3.5 h-3.5 text-slate-500" />
+                                    <Download className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
                                   </button>
                                 )}
 
@@ -1390,10 +1393,10 @@ export default function CompanyPortalPage() {
                                     href={whatsappUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-8 w-8 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                                    className="h-8 w-8 rounded-lg border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                                     title="Conversar no WhatsApp"
                                   >
-                                    <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600" />
+                                    <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                                   </a>
                                 )}
                               </div>
@@ -1422,7 +1425,7 @@ export default function CompanyPortalPage() {
                     <div
                       key={talent.id}
                       onClick={() => setSelectedTalent(talent)}
-                      className="bg-white border border-slate-200 hover:border-slate-300 rounded-lg p-4 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between group cursor-pointer"
+                      className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 rounded-lg p-4 shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between group cursor-pointer"
                     >
                       <div>
                         {/* Header: Circular Avatar, Name & Stage Badge */}
@@ -1432,18 +1435,18 @@ export default function CompanyPortalPage() {
                               <img
                                 src={talent.user.avatarUrl}
                                 alt={talent.user.name}
-                                className="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"
+                                className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-200 shrink-0">
+                              <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
                                 {talent.user.name?.charAt(0) || "A"}
                               </div>
                             )}
                             <div className="min-w-0">
-                              <h3 className="text-sm font-semibold text-slate-900 truncate group-hover:text-amber-700 transition-colors">
+                              <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors">
                                 {talent.user.name}
                               </h3>
-                              <p className="text-xs text-slate-500 truncate mt-0.5">
+                              <p className="text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                                 {talent.headline || "Jovem Aprendiz / Aluno"}
                               </p>
                             </div>
@@ -1461,17 +1464,17 @@ export default function CompanyPortalPage() {
                         )}
 
                         {/* Location & Turno */}
-                        <div className="flex items-center gap-3 text-xs text-slate-500 mb-3 flex-wrap">
+                        <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400 mb-3 flex-wrap">
                           {talent.city && (
                             <span className="flex items-center gap-1">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                              <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                               {talent.city}
                               {talent.state ? `/${talent.state}` : ""}
                             </span>
                           )}
                           {talent.availability && (
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3.5 h-3.5 text-slate-400" />
+                              <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                               {formatAvailability(talent.availability)}
                             </span>
                           )}
@@ -1479,7 +1482,7 @@ export default function CompanyPortalPage() {
                       </div>
 
                       {/* Card Actions */}
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5" onClick={(e) => e.stopPropagation()}>
+                      <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1.5" onClick={(e) => e.stopPropagation()}>
                         {!talent.currentStage ? (
                           <button
                             type="button"
@@ -1499,10 +1502,10 @@ export default function CompanyPortalPage() {
                           <button
                             type="button"
                             onClick={() => handleNavigateToFunnel(talent.id, talent.currentStage)}
-                            className="flex-1 h-8 px-2.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                            className="flex-1 h-8 px-2.5 rounded-lg border border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                             title="Acompanhar este candidato no Funil de Contratação"
                           >
-                            <Kanban className="w-3.5 h-3.5 text-amber-700" />
+                            <Kanban className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
                             <span>Acompanhar no Funil</span>
                           </button>
                         )}
@@ -1511,10 +1514,10 @@ export default function CompanyPortalPage() {
                           <button
                             type="button"
                             onClick={() => handleDownloadResume(talent)}
-                            className="h-8 px-2.5 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                            className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                             title="Baixar Currículo PDF"
                           >
-                            <Download className="w-3.5 h-3.5 text-slate-500" />
+                            <Download className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
                           </button>
                         )}
 
@@ -1523,10 +1526,10 @@ export default function CompanyPortalPage() {
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="h-8 px-2 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                            className="h-8 px-2 rounded-lg border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                             title="Conversar no WhatsApp"
                           >
-                            <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600" />
+                            <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                           </a>
                         )}
                       </div>
@@ -1540,15 +1543,15 @@ export default function CompanyPortalPage() {
           /* TAB 2: PROCESSOS SELETIVOS (KANBAN PIPELINE - GUPY ATS STANDARD) */
           <div className="space-y-4">
             {/* Header info & Kanban Toolbar */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white border border-slate-200 rounded-lg p-3 shadow-2xs">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-3 shadow-2xs">
               <div>
-                <h1 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                <h1 className="text-lg font-bold text-slate-900 dark:text-zinc-100 tracking-tight flex items-center gap-2">
                   <span>Funil de Contratação</span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
                     {pipelineData?.counts?.total || 0} candidatos em processo
                   </span>
                 </h1>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                   Acompanhe e movimente os candidatos pelas etapas do processo seletivo da sua empresa.
                 </p>
               </div>
@@ -1556,19 +1559,19 @@ export default function CompanyPortalPage() {
               <div className="flex items-center gap-2.5 self-start sm:self-auto flex-wrap">
                 {/* Search within pipeline */}
                 <div className="relative w-44 sm:w-56">
-                  <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={pipelineSearch}
                     onChange={(e) => setPipelineSearch(e.target.value)}
                     placeholder="Filtrar candidatos no funil..."
-                    className="w-full h-8 pl-8 pr-6 rounded-md border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors bg-white"
+                    className="w-full h-8 pl-8 pr-6 rounded-md border border-slate-200 dark:border-zinc-800 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors bg-white dark:bg-zinc-950"
                   />
                   {pipelineSearch && (
                     <button
                       type="button"
                       onClick={() => setPipelineSearch("")}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -1576,14 +1579,14 @@ export default function CompanyPortalPage() {
                 </div>
 
                 {/* View switcher */}
-                <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                <div className="inline-flex rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 p-0.5">
                   <button
                     type="button"
                     onClick={() => setPipelineView("kanban")}
                     className={`px-2.5 py-1 rounded-md text-xs flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                       pipelineView === "kanban"
-                        ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                        : "text-slate-500 hover:text-slate-900 font-medium"
+                        ? "bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold"
+                        : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium"
                     }`}
                   >
                     <Kanban className="w-3.5 h-3.5" />
@@ -1594,8 +1597,8 @@ export default function CompanyPortalPage() {
                     onClick={() => setPipelineView("list")}
                     className={`px-2.5 py-1 rounded-md text-xs flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                       pipelineView === "list"
-                        ? "bg-white text-slate-900 shadow-2xs font-semibold"
-                        : "text-slate-500 hover:text-slate-900 font-medium"
+                        ? "bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold"
+                        : "text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium"
                     }`}
                   >
                     <List className="w-3.5 h-3.5" />
@@ -1615,7 +1618,7 @@ export default function CompanyPortalPage() {
                       key: "SAVED",
                       title: "TRIAGEM",
                       pillBg: "bg-sky-500 text-white",
-                      countColor: "text-sky-700",
+                      countColor: "text-sky-700 dark:text-sky-400",
                       icon: Bookmark,
                       candidates: pipelineData?.pipeline?.SAVED || [],
                     },
@@ -1623,7 +1626,7 @@ export default function CompanyPortalPage() {
                       key: "INTERVIEW",
                       title: "ENTREVISTA",
                       pillBg: "bg-amber-500 text-white",
-                      countColor: "text-amber-700",
+                      countColor: "text-amber-700 dark:text-amber-400",
                       icon: Clock,
                       candidates: pipelineData?.pipeline?.INTERVIEW || [],
                     },
@@ -1631,7 +1634,7 @@ export default function CompanyPortalPage() {
                       key: "HIRED",
                       title: "CONTRATADOS",
                       pillBg: "bg-emerald-600 text-white",
-                      countColor: "text-emerald-700",
+                      countColor: "text-emerald-700 dark:text-emerald-400",
                       icon: CheckCircle2,
                       candidates: pipelineData?.pipeline?.HIRED || [],
                     },
@@ -1639,7 +1642,7 @@ export default function CompanyPortalPage() {
                       key: "ARCHIVED",
                       title: "ARQUIVADOS",
                       pillBg: "bg-slate-600 text-white",
-                      countColor: "text-slate-700",
+                      countColor: "text-slate-700 dark:text-zinc-400",
                       icon: Archive,
                       candidates: pipelineData?.pipeline?.ARCHIVED || [],
                     },
@@ -1659,10 +1662,10 @@ export default function CompanyPortalPage() {
                     return (
                       <div
                         key={column.key}
-                        className="bg-slate-100/70 border border-slate-200/80 rounded-xl p-2.5 flex flex-col min-h-[640px] shadow-2xs"
+                        className="bg-slate-100/70 dark:bg-zinc-900/60 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-2.5 flex flex-col min-h-[640px] shadow-2xs"
                       >
                         {/* ClickUp Column Header */}
-                        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/60 px-1">
+                        <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/60 dark:border-zinc-800 px-1">
                           <div className="flex items-center gap-2">
                             <span
                               className={`px-2.5 py-1 rounded text-[11px] font-bold tracking-wider uppercase inline-flex items-center gap-1.5 shadow-2xs ${column.pillBg}`}
@@ -1678,7 +1681,7 @@ export default function CompanyPortalPage() {
                           <button
                             type="button"
                             onClick={() => setActiveTab("catalog")}
-                            className="w-6 h-6 rounded hover:bg-slate-200/70 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                            className="w-6 h-6 rounded hover:bg-slate-200/70 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center transition-colors cursor-pointer"
                             title="Adicionar candidatos"
                           >
                             <Plus className="w-3.5 h-3.5" />
@@ -1697,29 +1700,29 @@ export default function CompanyPortalPage() {
                                 <div
                                   className={`h-28 rounded-xl border border-dashed transition-all duration-150 flex flex-col items-center justify-center text-center p-3 pointer-events-none mb-3 ${
                                     snapshot.isDraggingOver
-                                      ? "border-slate-300 bg-slate-200/60 text-slate-700"
-                                      : "border-slate-200 bg-white/40 text-slate-400"
+                                      ? "border-slate-300 dark:border-zinc-600 bg-slate-200/60 dark:bg-zinc-800/60 text-slate-700 dark:text-zinc-200"
+                                      : "border-slate-200 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/40 text-slate-400 dark:text-zinc-500"
                                   }`}
                                 >
                                   <Users
                                     className={`w-5 h-5 mb-1 ${
                                       snapshot.isDraggingOver
-                                        ? "text-slate-600"
-                                        : "text-slate-300"
+                                        ? "text-slate-600 dark:text-zinc-300"
+                                        : "text-slate-300 dark:text-zinc-600"
                                     }`}
                                   />
                                   <p
                                     className={`text-xs font-semibold ${
                                       snapshot.isDraggingOver
-                                        ? "text-slate-800"
-                                        : "text-slate-500"
+                                        ? "text-slate-800 dark:text-zinc-100"
+                                        : "text-slate-500 dark:text-zinc-400"
                                     }`}
                                   >
                                     {snapshot.isDraggingOver
                                       ? "Soltar candidato aqui"
                                       : "Nenhum candidato"}
                                   </p>
-                                  <p className="text-[10px] text-slate-400 mt-0.5">
+                                  <p className="text-[10px] text-slate-400 dark:text-zinc-500 mt-0.5">
                                     {snapshot.isDraggingOver
                                       ? "Mover para esta etapa"
                                       : "Arraste cards para esta etapa"}
@@ -1764,17 +1767,17 @@ export default function CompanyPortalPage() {
                                                 relative rounded-lg border p-3.5 space-y-2.5 transition-all duration-200 ease-out group
                                                 ${
                                                   isActivelyDragging
-                                                    ? "rotate-2 scale-[1.03] shadow-2xl border-slate-300 bg-white ring-1 ring-slate-900/10"
+                                                    ? "rotate-2 scale-[1.03] shadow-2xl border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 ring-1 ring-slate-900/10 dark:ring-white/10"
                                                     : isHighlighted
-                                                    ? "border-amber-400 bg-amber-50/80 ring-2 ring-amber-400/40 shadow-md"
-                                                    : "bg-white border-slate-200/90 shadow-2xs hover:shadow-md hover:border-slate-300"
+                                                    ? "border-amber-400 dark:border-amber-500/60 bg-amber-50/80 dark:bg-amber-500/15 ring-2 ring-amber-400/40 shadow-md"
+                                                    : "bg-white dark:bg-zinc-900 border-slate-200/90 dark:border-zinc-800 shadow-2xs hover:shadow-md hover:border-slate-300 dark:hover:border-zinc-700"
                                                 }
                                               `}
                                             >
                                           {/* ClickUp Card Title & Grip */}
                                           <div className="flex items-start gap-2">
                                             <div
-                                              className="text-slate-300 group-hover:text-slate-500 transition-colors shrink-0 mt-0.5"
+                                              className="text-slate-300 dark:text-zinc-600 group-hover:text-slate-500 dark:group-hover:text-zinc-400 transition-colors shrink-0 mt-0.5"
                                               title="Arraste para mover de etapa"
                                             >
                                               <GripVertical className="w-3.5 h-3.5" />
@@ -1783,38 +1786,38 @@ export default function CompanyPortalPage() {
                                               <img
                                                 src={talent.user.avatarUrl}
                                                 alt={talent.user.name}
-                                                className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0 mt-0.5"
+                                                className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0 mt-0.5"
                                               />
                                             ) : (
-                                              <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-200 shrink-0 mt-0.5">
+                                              <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0 mt-0.5">
                                                 {talent.user.name?.charAt(0) || "A"}
                                               </div>
                                             )}
                                             <div className="min-w-0 flex-1">
-                                              <h4 className="text-sm font-semibold text-slate-900 group-hover:text-amber-600 transition-colors truncate">
+                                              <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">
                                                 {talent.user.name}
                                               </h4>
-                                              <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">
+                                              <p className="text-xs text-slate-500 dark:text-zinc-400 line-clamp-1 mt-0.5">
                                                 {talent.headline || "Jovem Aprendiz"}
                                               </p>
                                             </div>
                                           </div>
 
                                           {/* ClickUp Micro-Metadata Row (Priority Flag + Location + Turno) */}
-                                          <div className="flex items-center gap-2.5 text-[11px] text-slate-500 flex-wrap">
+                                          <div className="flex items-center gap-2.5 text-[11px] text-slate-500 dark:text-zinc-400 flex-wrap">
                                             {/* Priority Flag */}
                                             {item.stage === "INTERVIEW" ? (
-                                              <span className="inline-flex items-center gap-1 font-medium text-amber-700">
+                                              <span className="inline-flex items-center gap-1 font-medium text-amber-700 dark:text-amber-400">
                                                 <Flag className="w-3 h-3 text-amber-500 fill-amber-500" />
                                                 <span>Entrevista</span>
                                               </span>
                                             ) : item.stage === "HIRED" ? (
-                                              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                                              <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
                                                 <Flag className="w-3 h-3 text-emerald-600 fill-emerald-600" />
                                                 <span>Contratado</span>
                                               </span>
                                             ) : (
-                                              <span className="inline-flex items-center gap-1 text-slate-500">
+                                              <span className="inline-flex items-center gap-1 text-slate-500 dark:text-zinc-400">
                                                 <Flag className="w-3 h-3 text-sky-500 fill-sky-500" />
                                                 <span>Radar</span>
                                               </span>
@@ -1822,7 +1825,7 @@ export default function CompanyPortalPage() {
 
                                             {talent.city && (
                                               <span className="inline-flex items-center gap-1">
-                                                <MapPin className="w-3 h-3 text-slate-400" />
+                                                <MapPin className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
                                                 <span className="truncate max-w-[105px]">
                                                   {talent.city}
                                                   {talent.state ? `/${talent.state}` : ""}
@@ -1832,7 +1835,7 @@ export default function CompanyPortalPage() {
 
                                             {talent.availability && (
                                               <span className="inline-flex items-center gap-1">
-                                                <Clock className="w-3 h-3 text-slate-400" />
+                                                <Clock className="w-3 h-3 text-slate-400 dark:text-zinc-500" />
                                                 <span>{formatAvailability(talent.availability)}</span>
                                               </span>
                                             )}
@@ -1860,7 +1863,7 @@ export default function CompanyPortalPage() {
                                                 );
                                               })}
                                               {talent.areasOfInterest.length > 2 && (
-                                                <span className="text-[10px] text-slate-400 px-1 py-0.5">
+                                                <span className="text-[10px] text-slate-400 dark:text-zinc-500 px-1 py-0.5">
                                                   +{talent.areasOfInterest.length - 2}
                                                 </span>
                                               )}
@@ -1869,16 +1872,16 @@ export default function CompanyPortalPage() {
 
                                           {/* Recruiter Notes (ClickUp description snippet) */}
                                           {item.notes && (
-                                            <div className="bg-amber-50/70 border border-amber-200/70 rounded-md p-2 text-[11px] text-amber-900/90 flex items-start gap-1.5">
-                                              <StickyNote className="w-3 h-3 text-amber-600 shrink-0 mt-0.5" />
+                                            <div className="bg-amber-50/70 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20 rounded-md p-2 text-[11px] text-amber-900/90 dark:text-amber-200/90 flex items-start gap-1.5">
+                                              <StickyNote className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                                               <p className="line-clamp-2 italic">{item.notes}</p>
                                             </div>
                                           )}
 
                                           {/* Hired role celebration badge */}
                                           {item.stage === "HIRED" && item.hiredRole && (
-                                            <div className="bg-emerald-50 border border-emerald-200 rounded-md p-1.5 text-[11px] text-emerald-900 flex items-center gap-1.5 font-medium">
-                                              <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                            <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-md p-1.5 text-[11px] text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5 font-medium">
+                                              <Award className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                               <span className="truncate">Cargo: {item.hiredRole}</span>
                                             </div>
                                           )}
@@ -1886,7 +1889,7 @@ export default function CompanyPortalPage() {
                                           {/* ClickUp-Style Action Strip (Quick CV & WhatsApp) */}
                                           {(talent.resumeUrl || whatsappUrl) && (
                                             <div
-                                              className="pt-2 border-t border-slate-100 flex items-center justify-end gap-1.5"
+                                              className="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-1.5"
                                               onClick={(e) => e.stopPropagation()}
                                               onMouseDown={(e) => e.stopPropagation()}
                                             >
@@ -1895,7 +1898,7 @@ export default function CompanyPortalPage() {
                                                 <button
                                                   type="button"
                                                   onClick={() => handleDownloadResume(talent)}
-                                                  className="h-7 px-2 rounded-md border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
+                                                  className="h-7 px-2 rounded-md border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
                                                   title="Baixar Currículo PDF"
                                                 >
                                                   <Download className="w-3 h-3" />
@@ -1909,10 +1912,10 @@ export default function CompanyPortalPage() {
                                                   href={whatsappUrl}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="h-7 px-2 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
+                                                  className="h-7 px-2 rounded-md border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
                                                   title="WhatsApp Direto"
                                                 >
-                                                  <WhatsAppIcon className="w-3 h-3 text-emerald-600" />
+                                                  <WhatsAppIcon className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                                   <span>WhatsApp</span>
                                                 </a>
                                               )}
@@ -1934,7 +1937,7 @@ export default function CompanyPortalPage() {
                         <button
                           type="button"
                           onClick={() => setActiveTab("catalog")}
-                          className="mt-2.5 w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-200 hover:border-slate-300 hover:bg-white text-xs font-medium text-slate-400 hover:text-slate-700 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                          className="mt-2.5 w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-900 text-xs font-medium text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Adicionar Candidato</span>
@@ -1980,14 +1983,14 @@ export default function CompanyPortalPage() {
                         onClick={() => setPipelineFilter(item.key as any)}
                         className={`h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-2 border transition-colors duration-150 cursor-pointer whitespace-nowrap shadow-2xs ${
                           active
-                            ? "bg-slate-900 border-slate-900 text-white"
-                            : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                            ? "bg-slate-900 dark:bg-zinc-100 border-slate-900 dark:border-zinc-100 text-white dark:text-zinc-900"
+                            : "bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800"
                         }`}
                       >
                         <span>{item.label}</span>
                         <span
                           className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold transition-colors duration-150 ${
-                            active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                            active ? "bg-white/20 dark:bg-zinc-900/15 text-white dark:text-zinc-900" : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400"
                           }`}
                         >
                           {item.count}
@@ -1999,12 +2002,12 @@ export default function CompanyPortalPage() {
 
                 {/* Candidate List Cards */}
                 {pipelineCandidates.length === 0 ? (
-                  <div className="bg-white border border-slate-200 rounded-lg p-12 text-center shadow-2xs">
-                    <Briefcase className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-                    <h3 className="text-sm font-semibold text-slate-900">
+                  <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg p-12 text-center shadow-2xs">
+                    <Briefcase className="w-8 h-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                       Nenhum candidato nesta etapa
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
                       Navegue pelo Banco de Talentos para adicionar alunos ao seu processo seletivo.
                     </p>
                   </div>
@@ -2028,8 +2031,8 @@ export default function CompanyPortalPage() {
                           onClick={() => openTalent(talent, item)}
                           className={`relative border rounded-lg p-4 transition-[background-color,border-color,box-shadow] duration-300 flex flex-col justify-between cursor-pointer group ${
                             isHighlighted
-                              ? "border-amber-400 bg-amber-50/80 ring-2 ring-amber-400/40 shadow-md"
-                              : "bg-white border-slate-200 hover:border-slate-300 shadow-2xs"
+                              ? "border-amber-400 dark:border-amber-500/60 bg-amber-50/80 dark:bg-amber-500/15 ring-2 ring-amber-400/40 shadow-md"
+                              : "bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 shadow-2xs"
                           }`}
                         >
                           <div>
@@ -2039,18 +2042,18 @@ export default function CompanyPortalPage() {
                                   <img
                                     src={talent.user.avatarUrl}
                                     alt={talent.user.name}
-                                    className="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0"
+                                    className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
                                   />
                                 ) : (
-                                  <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-200 shrink-0">
+                                  <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
                                     {talent.user.name?.charAt(0) || "A"}
                                   </div>
                                 )}
                                 <div className="min-w-0">
-                                  <h4 className="text-sm font-semibold text-slate-900 truncate group-hover:text-amber-700">
+                                  <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate group-hover:text-amber-700 dark:group-hover:text-amber-400">
                                     {talent.user.name}
                                   </h4>
-                                  <p className="text-xs text-slate-500 truncate mt-0.5">
+                                  <p className="text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                                     {talent.headline || "Jovem Aprendiz"}
                                   </p>
                                 </div>
@@ -2067,31 +2070,31 @@ export default function CompanyPortalPage() {
                             )}
 
                             {item.stage === "HIRED" && item.hiredRole && (
-                              <div className="bg-emerald-50 border border-emerald-200 rounded p-1.5 mb-2 text-xs text-emerald-900 flex items-center gap-1.5 font-medium">
-                                <Award className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                              <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded p-1.5 mb-2 text-xs text-emerald-900 dark:text-emerald-300 flex items-center gap-1.5 font-medium">
+                                <Award className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                 <span>Cargo: <strong>{item.hiredRole}</strong></span>
                               </div>
                             )}
 
                             {item.notes ? (
-                              <div className="bg-slate-50 rounded p-2 border border-slate-200 text-xs text-slate-600 mb-2 leading-relaxed">
-                                <span className="font-semibold text-slate-500 block mb-0.5 text-[10px] uppercase tracking-wider">
+                              <div className="bg-slate-50 dark:bg-zinc-800/60 rounded p-2 border border-slate-200 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-300 mb-2 leading-relaxed">
+                                <span className="font-semibold text-slate-500 dark:text-zinc-400 block mb-0.5 text-[10px] uppercase tracking-wider">
                                   Anotação Interna:
                                 </span>
                                 {item.notes}
                               </div>
                             ) : null}
 
-                            <div className="flex items-center gap-3 text-xs text-slate-500 mb-3 flex-wrap">
+                            <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400 mb-3 flex-wrap">
                               {talent.city && (
                                 <span className="flex items-center gap-1">
-                                  <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                                  <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                                   {talent.city}
                                 </span>
                               )}
                               {talent.availability && (
                                 <span className="flex items-center gap-1">
-                                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+                                  <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                                   {formatAvailability(talent.availability)}
                                 </span>
                               )}
@@ -2099,13 +2102,13 @@ export default function CompanyPortalPage() {
                           </div>
 
                           {/* Actions */}
-                          <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5" onClick={(e) => e.stopPropagation()}>
+                          <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-1.5" onClick={(e) => e.stopPropagation()}>
                             <button
                               type="button"
                               onClick={() => openTalent(talent, item)}
-                              className="flex-1 h-8 px-3 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                              className="flex-1 h-8 px-3 rounded-lg border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                             >
-                              <Eye className="w-3.5 h-3.5 text-slate-400" />
+                              <Eye className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
                               <span>Gerenciar Candidato</span>
                             </button>
 
@@ -2113,10 +2116,10 @@ export default function CompanyPortalPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDownloadResume(talent)}
-                                className="h-8 px-2.5 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                                className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                                 title="Baixar Currículo PDF"
                               >
-                                <Download className="w-3.5 h-3.5 text-slate-500" />
+                                <Download className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
                               </button>
                             )}
 
@@ -2125,10 +2128,10 @@ export default function CompanyPortalPage() {
                                 href={whatsappUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="h-8 px-2.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
+                                className="h-8 px-2.5 rounded-lg border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition-colors flex items-center justify-center cursor-pointer shadow-2xs"
                                 title="Conversar no WhatsApp"
                               >
-                                <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600" />
+                                <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                               </a>
                             )}
                           </div>
@@ -2170,16 +2173,16 @@ export default function CompanyPortalPage() {
           isOpen={true}
           onClose={() => !isHiringSubmitting && handleCancelHiringModal()}
         >
-          <div className="bg-white rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200/80 text-left space-y-5 relative">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200/80 dark:border-zinc-800 text-left space-y-5 relative">
             <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border bg-emerald-50 text-emerald-600 border-emerald-200/60">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-500/20">
                 <Award className="h-5 w-5" />
               </div>
               <div className="space-y-1 min-w-0 flex-1">
-                <h2 className="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-snug">
                   Confirmar Contratação
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                   Parabéns pela contratação! Informe o cargo de <strong>{pendingHiring.talent?.user?.name}</strong> para registrar no histórico da sua empresa.
                 </p>
               </div>
@@ -2187,7 +2190,7 @@ export default function CompanyPortalPage() {
 
             {/* Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 block">
+              <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 block">
                 Cargo Contratado <span className="text-rose-500">*</span>
               </label>
               <input
@@ -2201,17 +2204,17 @@ export default function CompanyPortalPage() {
                   }
                 }}
                 placeholder="Ex: Jovem Aprendiz Administrativo"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950 hover:bg-white dark:hover:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
               />
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
               <button
                 type="button"
                 onClick={handleCancelHiringModal}
                 disabled={isHiringSubmitting}
-                className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+                className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Cancelar
               </button>

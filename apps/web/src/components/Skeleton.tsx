@@ -15,7 +15,7 @@ const Skeleton: React.FC<SkeletonProps> = ({ className = '', variant = 'rectangl
     return (
         <div 
             className={`
-                bg-slate-200/60
+                bg-slate-200/60 dark:bg-zinc-800/70
                 animate-shimmer 
                 ${variantClasses[variant]} 
                 ${className}

@@ -81,7 +81,7 @@ interface Turma {
 
 
 const TalentSkeleton = () => (
-    <tr className="border-b border-slate-100 last:border-0">
+    <tr className="border-b border-slate-100 dark:border-zinc-800 last:border-0">
         <td className="px-5 py-3.5">
             <div className="flex items-center gap-3">
                 <Skeleton className="h-9 w-9" variant="circle" />
@@ -121,7 +121,7 @@ const TalentSkeleton = () => (
 );
 
 const UserSkeleton = () => (
-    <tr className="border-b border-border last:border-0">
+    <tr className="border-b border-border dark:border-zinc-800 last:border-0">
         <td className="px-8 py-6">
             <div className="flex items-center gap-4">
                 <Skeleton className="h-10 w-10" variant="circle" />
@@ -138,7 +138,7 @@ const UserSkeleton = () => (
 );
 
 const UserCardSkeleton = () => (
-    <div className="bg-card border border-border rounded-3xl p-6 shadow-sm space-y-6">
+    <div className="bg-card dark:bg-zinc-900 border border-border dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-6">
         <div className="flex items-center gap-4">
             <Skeleton className="h-12 w-12 shrink-0" variant="circle" />
             <div className="space-y-2 flex-1">
@@ -146,7 +146,7 @@ const UserCardSkeleton = () => (
                 <Skeleton className="h-3 w-1/2" variant="rectangle" />
             </div>
         </div>
-        <div className="space-y-4 pt-4 border-t border-white/5">
+        <div className="space-y-4 pt-4 border-t border-white/5 dark:border-zinc-800">
             <div className="flex justify-between items-center">
                 <Skeleton className="h-3 w-8" variant="rectangle" />
                 <Skeleton className="h-8 w-24" variant="rounded" />
@@ -157,7 +157,7 @@ const UserCardSkeleton = () => (
 );
 
 const TalentCardSkeleton = () => (
-    <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 overflow-hidden">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 overflow-hidden">
         <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0 flex-1">
                 <Skeleton className="h-11 w-11 shrink-0" variant="circle" />
@@ -168,11 +168,11 @@ const TalentCardSkeleton = () => (
             </div>
             <Skeleton className="h-6 w-16 shrink-0" variant="rounded" />
         </div>
-        <div className="space-y-2.5 pt-3 border-t border-slate-100">
+        <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
             <Skeleton className="h-4 w-full" variant="rectangle" />
             <Skeleton className="h-4 w-3/4" variant="rectangle" />
         </div>
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+        <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2">
             <Skeleton className="h-8 w-20" variant="rounded" />
             <Skeleton className="h-8 w-20" variant="rounded" />
         </div>
@@ -180,7 +180,7 @@ const TalentCardSkeleton = () => (
 );
 
 const CategorySkeleton = () => (
-    <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-4">
+    <div className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs space-y-4">
         <div className="flex items-start justify-between">
             <Skeleton className="h-10 w-10" variant="rounded" />
             <Skeleton className="h-6 w-14" variant="rounded" />
@@ -189,7 +189,7 @@ const CategorySkeleton = () => (
             <Skeleton className="h-5 w-28" variant="rounded" />
             <Skeleton className="h-3 w-20" variant="rectangle" />
         </div>
-        <div className="pt-4 border-t border-slate-100 space-y-2">
+        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 space-y-2">
             <Skeleton className="h-3 w-24" variant="rectangle" />
             <div className="flex gap-1.5">
                 <Skeleton className="h-5 w-16" variant="rounded" />
@@ -200,7 +200,7 @@ const CategorySkeleton = () => (
 );
 
 const StatSkeleton = () => (
-    <div className="p-5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
+    <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex items-center justify-between">
         <div className="space-y-2">
             <Skeleton className="h-3 w-16" variant="rectangle" />
             <Skeleton className="h-7 w-20" variant="rounded" />
@@ -210,13 +210,13 @@ const StatSkeleton = () => (
 );
 
 const FilterSkeleton = () => (
-    <Skeleton className="h-10 w-32 border border-slate-200/50" variant="rounded" />
+    <Skeleton className="h-10 w-32 border border-slate-200/50 dark:border-zinc-800" variant="rounded" />
 );
 
 
 
 const ActivitySkeleton = () => (
-    <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100">
+    <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-100 dark:border-zinc-800">
         <div className="flex items-center gap-4">
             <Skeleton className="h-10 w-10" variant="circle" />
             <div className="space-y-2">
@@ -229,8 +229,8 @@ const ActivitySkeleton = () => (
 );
 
 const AuditSkeleton = () => (
-    <div className="relative pl-6 border-l border-slate-200 pb-5 last:pb-0">
-        <div className="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full bg-slate-200 ring-4 ring-white" />
+    <div className="relative pl-6 border-l border-slate-200 dark:border-zinc-800 pb-5 last:pb-0">
+        <div className="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full bg-slate-200 dark:bg-zinc-700 ring-4 ring-white dark:ring-zinc-900" />
         <Skeleton className="h-3 w-16 mb-2" variant="rectangle" />
         <Skeleton className="h-4 w-48" variant="rounded" />
     </div>
@@ -942,50 +942,50 @@ export default function AdminDashboard() {
         <div className="space-y-8 w-full pb-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
                         Administração
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
                         Gestão central do ecossistema Brilha Mais.
                     </p>
                 </div>
 
-                <div className="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/60 self-start sm:self-auto overflow-x-auto max-w-full">
+                <div className="inline-flex p-1 bg-slate-100 dark:bg-zinc-900 rounded-xl border border-slate-200/60 dark:border-zinc-800 self-start sm:self-auto overflow-x-auto max-w-full">
                     <button
                         onClick={() => handleTabChange('overview')}
-                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'overview' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'overview' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                     >
                         Visão Geral
                     </button>
                     <button
                         onClick={() => handleTabChange('areas')}
-                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'areas' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'areas' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                     >
                         Áreas
                     </button>
                     <button
                         onClick={() => handleTabChange('turmas')}
-                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'turmas' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'turmas' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                     >
                         Turmas
                     </button>
                     <button
                         onClick={() => handleTabChange('users')}
-                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'users' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'users' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                     >
                         Usuários
                     </button>
                     
                     <button
                         onClick={() => handleTabChange('talents')}
-                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'talents' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'talents' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                     >
                         Banco de Talentos
                     </button>
                     {isSuperAdminOrGlobal && (
                         <button
                             onClick={() => handleTabChange('locations')}
-                            className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'locations' ? 'bg-white text-slate-900 font-semibold shadow-2xs' : 'text-slate-600 hover:text-slate-900 font-medium'}`}
+                            className={`px-3 py-1.5 rounded-lg text-xs transition-all whitespace-nowrap ${activeTab === 'locations' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'}`}
                         >
                             Localidades
                         </button>
@@ -1012,16 +1012,16 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    <div className="bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xs overflow-hidden">
-                        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                            <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xs overflow-hidden">
+                        <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                            <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <LucideShield className="h-4.5 w-4.5" />
                             </div>
                             <div>
-                                <h2 className="text-base font-semibold text-slate-900 leading-tight">
+                                <h2 className="text-base font-semibold text-slate-900 dark:text-zinc-100 leading-tight">
                                     Auditoria
                                 </h2>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     Histórico de ações e eventos do sistema.
                                 </p>
                             </div>
@@ -1037,24 +1037,24 @@ export default function AdminDashboard() {
                             <div>
                                 <div className="space-y-0">
                                     {auditLogs.map((log, idx) => (
-                                        <div key={idx} className="relative pl-6 border-l border-slate-200 pb-5 last:pb-0 group min-w-0">
-                                            <div className="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full bg-amber-500 ring-4 ring-white" />
+                                        <div key={idx} className="relative pl-6 border-l border-slate-200 dark:border-zinc-800 pb-5 last:pb-0 group min-w-0">
+                                            <div className="absolute -left-1.5 top-1.5 h-3 w-3 rounded-full bg-amber-500 ring-4 ring-white dark:ring-zinc-900" />
 
                                             <div className="space-y-1 min-w-0">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-xs text-slate-400 font-medium">
+                                                    <span className="text-xs text-slate-400 dark:text-zinc-500 font-medium">
                                                         {timeAgo(log.time)}
                                                     </span>
                                                 </div>
                                                 <div className="text-sm leading-relaxed min-w-0">
-                                                    <span className="font-semibold text-slate-900">
+                                                    <span className="font-semibold text-slate-900 dark:text-zinc-100">
                                                         {log.user}
                                                     </span>
-                                                    <span className="text-slate-500 font-normal">
+                                                    <span className="text-slate-500 dark:text-zinc-400 font-normal">
                                                         {' '}— {log.action}:{' '}
                                                     </span>
                                                     <span
-                                                        className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200/60 max-w-full truncate align-middle"
+                                                        className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-medium border border-slate-200/60 dark:border-zinc-700 max-w-full truncate align-middle"
                                                         title={log.entity}
                                                     >
                                                         <span className="truncate">{log.entity}</span>
@@ -1066,11 +1066,11 @@ export default function AdminDashboard() {
                                 </div>
 
                                 {auditLogs.length >= auditLimit && (
-                                    <div className="flex justify-center pt-6 mt-6 border-t border-slate-100">
+                                    <div className="flex justify-center pt-6 mt-6 border-t border-slate-100 dark:border-zinc-800">
                                         <button
                                             onClick={handleLoadMoreAudit}
                                             disabled={isLoadingMoreAudit}
-                                            className="h-9 px-4 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-700 font-medium text-xs shadow-2xs transition-colors flex items-center gap-2 disabled:opacity-50"
+                                            className="h-9 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 font-medium text-xs shadow-2xs transition-colors flex items-center gap-2 disabled:opacity-50"
                                         >
                                             {isLoadingMoreAudit ? (
                                                 <>
@@ -1085,9 +1085,9 @@ export default function AdminDashboard() {
                                 )}
                             </div>
                         ) : (
-                            <div className="text-center py-12 bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
-                                <LucideShield className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <p className="text-xs font-medium text-slate-500">Nenhum registro de auditoria disponível.</p>
+                            <div className="text-center py-12 bg-slate-50/50 dark:bg-zinc-950/60 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
+                                <LucideShield className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Nenhum registro de auditoria disponível.</p>
                             </div>
                         )}
                     </div>
@@ -1103,8 +1103,8 @@ export default function AdminDashboard() {
                 >
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
-                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Gestão de Localidades</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Polos regionais e unidades de atendimento cadastradas.</p>
+                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Gestão de Localidades</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Polos regionais e unidades de atendimento cadastradas.</p>
                         </div>
                         <button
                             onClick={() => { setEditingLocation(null); setLocationName(""); setIsLocationModalOpen(true); }}
@@ -1117,20 +1117,20 @@ export default function AdminDashboard() {
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                         {locations.length === 0 ? (
-                            <div className="col-span-full py-12 px-4 text-center bg-white border border-slate-200/80 rounded-2xl">
-                                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                            <div className="col-span-full py-12 px-4 text-center bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl">
+                                <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/60 dark:border-zinc-700 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                                     <LucideMapPin className="h-6 w-6" />
                                 </div>
-                                <h3 className="text-sm font-semibold text-slate-900">Nenhuma localidade cadastrada</h3>
-                                <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Nenhuma localidade cadastrada</h3>
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
                                     Cadastre a primeira localidade clicando em "Nova Localidade" acima.
                                 </p>
                             </div>
                         ) : locations.map(loc => (
-                            <div key={loc.id} className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all shadow-2xs flex flex-col justify-between group">
+                            <div key={loc.id} className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-2xs flex flex-col justify-between group">
                                 <div>
                                     <div className="flex items-start justify-between gap-3 mb-4">
-                                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                             <LucideMapPin className="h-5 w-5" />
                                         </div>
                                         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
@@ -1140,14 +1140,14 @@ export default function AdminDashboard() {
                                                     setLocationName(loc.name);
                                                     setIsLocationModalOpen(true);
                                                 }}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                                 title="Editar Localidade"
                                             >
                                                 <LucideEdit2 className="h-4 w-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteLocation(loc.id)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                 title="Excluir Localidade"
                                             >
                                                 <LucideTrash2 className="h-4 w-4" />
@@ -1155,27 +1155,27 @@ export default function AdminDashboard() {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-base font-semibold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug">
                                         {loc.name}
                                     </h3>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-slate-100">
-                                    <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
-                                        <span className="text-[11px] font-medium text-slate-400 block">Alunos</span>
-                                        <span className="text-sm font-semibold text-slate-900">{loc.counts?.students || 0}</span>
+                                <div className="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-slate-100 dark:border-zinc-800">
+                                    <div className="p-2.5 rounded-xl bg-slate-50/80 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800">
+                                        <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-400 block">Alunos</span>
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{loc.counts?.students || 0}</span>
                                     </div>
-                                    <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
-                                        <span className="text-[11px] font-medium text-slate-400 block">Instrutores</span>
-                                        <span className="text-sm font-semibold text-slate-900">{loc.counts?.instructors || 0}</span>
+                                    <div className="p-2.5 rounded-xl bg-slate-50/80 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800">
+                                        <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-400 block">Instrutores</span>
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{loc.counts?.instructors || 0}</span>
                                     </div>
-                                    <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
-                                        <span className="text-[11px] font-medium text-slate-400 block">Admins</span>
-                                        <span className="text-sm font-semibold text-slate-900">{loc.counts?.admins || 0}</span>
+                                    <div className="p-2.5 rounded-xl bg-slate-50/80 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800">
+                                        <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-400 block">Admins</span>
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{loc.counts?.admins || 0}</span>
                                     </div>
-                                    <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60">
-                                        <span className="text-[11px] font-medium text-slate-400 block">Turmas</span>
-                                        <span className="text-sm font-semibold text-slate-900">{loc._count?.turmas || 0}</span>
+                                    <div className="p-2.5 rounded-xl bg-slate-50/80 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800">
+                                        <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-400 block">Turmas</span>
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{loc._count?.turmas || 0}</span>
                                     </div>
                                 </div>
                             </div>
@@ -1188,8 +1188,8 @@ export default function AdminDashboard() {
                 <div className="space-y-6">
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
-                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Áreas de Conhecimento</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Categorias para organização de cursos e instrutores.</p>
+                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Áreas de Conhecimento</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Categorias para organização de cursos e instrutores.</p>
                         </div>
                         <button
                             onClick={() => { setEditingCategory(null); setCategoryName(""); setCategoryIcon("LucideLayoutGrid"); setIsCategoryModalOpen(true); }}
@@ -1207,10 +1207,10 @@ export default function AdminDashboard() {
                                 <CategorySkeleton />
                             </>
                         ) : filteredCategories.map(area => (
-                            <div key={area.id} className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all shadow-2xs flex flex-col justify-between group">
+                            <div key={area.id} className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-2xs flex flex-col justify-between group">
                                 <div>
                                     <div className="flex items-start justify-between gap-3 mb-4">
-                                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                             {getIconComponent(area.icon || "LucideLayoutGrid", "h-5 w-5")}
                                         </div>
                                         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
@@ -1221,14 +1221,14 @@ export default function AdminDashboard() {
                                                     setCategoryIcon(area.icon || "LucideLayoutGrid");
                                                     setIsCategoryModalOpen(true);
                                                 }}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                                 title="Editar Área"
                                             >
                                                 <LucideEdit2 className="h-4 w-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteCategory(area.id)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                 title="Excluir Área"
                                             >
                                                 <LucideTrash2 className="h-4 w-4" />
@@ -1236,24 +1236,24 @@ export default function AdminDashboard() {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-base font-semibold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug">
                                         {area.name}
                                     </h3>
-                                    <p className="text-xs text-slate-400 mt-0.5">
+                                    <p className="text-xs text-slate-400 dark:text-zinc-500 mt-0.5">
                                         {area._count?.courses || 0} {(area._count?.courses === 1) ? 'curso cadastrado' : 'cursos cadastrados'}
                                     </p>
                                 </div>
 
-                                <div className="pt-4 mt-4 border-t border-slate-100 space-y-2">
-                                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
+                                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-zinc-800 space-y-2">
+                                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400 block">
                                         Instrutores Atribuídos
                                     </span>
                                     <div className="flex flex-wrap gap-1.5">
                                         {area.instructors && area.instructors.length > 0 ? area.instructors.map((ins, idx) => (
-                                            <span key={idx} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 text-slate-700 border border-slate-200/60 text-xs font-medium">
+                                            <span key={idx} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
                                                 {ins.user.name}
                                             </span>
-                                        )) : <span className="text-xs text-slate-400 italic">Nenhum instrutor atribuído</span>}
+                                        )) : <span className="text-xs text-slate-400 dark:text-zinc-500 italic">Nenhum instrutor atribuído</span>}
                                     </div>
                                 </div>
                             </div>
@@ -1271,8 +1271,8 @@ export default function AdminDashboard() {
                 >
                     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
-                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Gestão de Turmas</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Gerencie as turmas, áreas vinculadas e localidades de atendimento.</p>
+                            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">Gestão de Turmas</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Gerencie as turmas, áreas vinculadas e localidades de atendimento.</p>
                         </div>
                         <button
                             onClick={() => { setEditingTurma(null); setTurmaName(""); setTurmaDescription(""); setTempLocationId(null); setIsTurmaModalOpen(true); }}
@@ -1284,22 +1284,22 @@ export default function AdminDashboard() {
                     </div>
 
                     {/* Toolbar */}
-                    <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
                             <div className="relative flex-1 max-w-md">
-                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-zinc-500" />
                                 <input
                                     type="text"
                                     placeholder="Buscar turmas..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                    className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 />
                             </div>
 
                             <div className="flex flex-wrap gap-2 items-center">
                                 {userLocationId === undefined && currentUserRole === null ? (
-                                    <div className="h-9 w-32 bg-slate-100 rounded-lg animate-pulse" />
+                                    <div className="h-9 w-32 bg-slate-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
                                 ) : isSuperAdminOrGlobal && (
                                     <FilterSelect
                                         icon={LucideMapPin}
@@ -1312,9 +1312,9 @@ export default function AdminDashboard() {
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                            <span className="text-xs text-slate-500">
-                                Total: <strong className="text-slate-900 font-semibold">{filteredTurmas.length}</strong> {filteredTurmas.length === 1 ? 'turma' : 'turmas'}
+                        <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-zinc-800">
+                            <span className="text-xs text-slate-500 dark:text-zinc-400">
+                                Total: <strong className="text-slate-900 dark:text-zinc-100 font-semibold">{filteredTurmas.length}</strong> {filteredTurmas.length === 1 ? 'turma' : 'turmas'}
                             </span>
                         </div>
                     </div>
@@ -1328,26 +1328,26 @@ export default function AdminDashboard() {
                                 <CategorySkeleton />
                             </>
                         ) : filteredTurmas.length === 0 ? (
-                            <div className="col-span-full py-12 px-4 text-center bg-white border border-slate-200/80 rounded-2xl">
-                                <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                            <div className="col-span-full py-12 px-4 text-center bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl">
+                                <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/60 dark:border-zinc-700 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                                     <LucideUsers className="h-6 w-6" />
                                 </div>
-                                <h3 className="text-sm font-semibold text-slate-900">Nenhuma turma encontrada</h3>
-                                <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Nenhuma turma encontrada</h3>
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
                                     {searchQuery ? 'Tente ajustar os filtros de busca para encontrar o que procura.' : 'Cadastre a primeira turma clicando no botão "Nova Turma" acima.'}
                                 </p>
                             </div>
                         ) : filteredTurmas.map(turma => (
-                            <div key={turma.id} className="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all shadow-2xs flex flex-col justify-between group">
+                            <div key={turma.id} className="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-all shadow-2xs flex flex-col justify-between group">
                                 <div>
                                     <div className="flex items-start justify-between gap-3 mb-4">
-                                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                             <LucideUsers className="h-5 w-5" />
                                         </div>
                                         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
                                             <button
                                                 onClick={() => handleOpenTurmaAreaModal(turma)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
                                                 title="Gerenciar Áreas da Turma"
                                             >
                                                 <LucideLayoutGrid className="h-4 w-4" />
@@ -1360,14 +1360,14 @@ export default function AdminDashboard() {
                                                     setTempLocationId(turma.locationId || null);
                                                     setIsTurmaModalOpen(true);
                                                 }}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                                 title="Editar Turma"
                                             >
                                                 <LucideEdit2 className="h-4 w-4" />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteTurma(turma.id)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+                                                className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                 title="Excluir Turma"
                                             >
                                                 <LucideTrash2 className="h-4 w-4" />
@@ -1375,38 +1375,38 @@ export default function AdminDashboard() {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-base font-semibold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug">
                                         {turma.name}
                                     </h3>
-                                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                                    <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 line-clamp-2">
                                         {turma.description || "Sem descrição informada."}
                                     </p>
 
                                     <div className="mt-3.5 space-y-1.5">
-                                        <span className="text-[11px] font-medium text-slate-400 block">Áreas vinculadas:</span>
+                                        <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-400 block">Áreas vinculadas:</span>
                                         <div className="flex flex-wrap gap-1.5">
                                             {turma.areas && turma.areas.length > 0 ? (
                                                 turma.areas.map((a, i) => (
-                                                    <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-medium">
+                                                    <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-xs font-medium">
                                                         {a.category.name}
                                                     </span>
                                                 ))
                                             ) : (
-                                                <span className="text-xs text-slate-400 italic">Nenhuma área vinculada</span>
+                                                <span className="text-xs text-slate-400 dark:text-zinc-500 italic">Nenhuma área vinculada</span>
                                             )}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-slate-500">
+                                <div className="pt-4 mt-5 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs text-slate-500 dark:text-zinc-400">
                                     <div className="flex items-center gap-1.5">
-                                        <LucideUsers className="h-3.5 w-3.5 text-slate-400" />
-                                        <span className="font-medium text-slate-700">{turma._count?.users || 0}</span>
-                                        <span className="text-slate-400">{(turma._count?.users === 1) ? 'aluno' : 'alunos'}</span>
+                                        <LucideUsers className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
+                                        <span className="font-medium text-slate-700 dark:text-zinc-200">{turma._count?.users || 0}</span>
+                                        <span className="text-slate-400 dark:text-zinc-500">{(turma._count?.users === 1) ? 'aluno' : 'alunos'}</span>
                                     </div>
 
-                                    <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 border border-slate-200/60 text-[11px] text-slate-600">
-                                        <LucideMapPin className="h-3 w-3 text-slate-400 shrink-0" />
+                                    <div className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-50 dark:bg-zinc-800 border border-slate-200/60 dark:border-zinc-700 text-[11px] text-slate-600 dark:text-zinc-300">
+                                        <LucideMapPin className="h-3 w-3 text-slate-400 dark:text-zinc-500 shrink-0" />
                                         <span className="truncate max-w-[120px]">{turma.location?.name || 'Unidade Geral'}</span>
                                     </div>
                                 </div>
@@ -1424,19 +1424,19 @@ export default function AdminDashboard() {
                     className="space-y-6"
                 >
                     {/* Desktop Table View */}
-                    <div className="hidden xl:block bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden relative z-20">
+                    <div className="hidden xl:block bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden relative z-20">
                         {/* Header Interno com Filtros */}
-                        <div className="p-3.5 border-b border-slate-100 bg-slate-50/50">
+                        <div className="p-3.5 border-b border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60">
                             <div className="flex items-center justify-between gap-4">
                                 <div className="flex flex-col md:flex-row gap-2.5 items-center flex-1">
                                     <div className="relative w-full md:w-64">
-                                        <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                                        <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                         <input
                                             type="text"
                                             placeholder="Buscar usuários..."
                                             value={searchQuery}
                                             onChange={(e) => setSearchQuery(e.target.value)}
-                                            className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                            className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                         />
                                     </div>
 
@@ -1488,8 +1488,8 @@ export default function AdminDashboard() {
                                 </div>
 
                                 <div className="hidden md:flex items-center shrink-0">
-                                    <span className="text-xs text-slate-500">
-                                        Total: <strong className="text-slate-900 font-semibold">{filteredUsers.length}</strong> {filteredUsers.length === 1 ? 'usuário' : 'usuários'}
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
+                                        Total: <strong className="text-slate-900 dark:text-zinc-100 font-semibold">{filteredUsers.length}</strong> {filteredUsers.length === 1 ? 'usuário' : 'usuários'}
                                     </span>
                                 </div>
                             </div>
@@ -1498,7 +1498,7 @@ export default function AdminDashboard() {
                         <div className="w-full overflow-x-auto custom-scrollbar">
                             <table className="w-full text-left min-w-[1000px]">
                                 <thead>
-                                    <tr className="border-b border-slate-200/80 text-xs font-semibold text-slate-600 bg-slate-50/75">
+                                    <tr className="border-b border-slate-200/80 dark:border-zinc-800 text-xs font-semibold text-slate-600 dark:text-zinc-400 bg-slate-50/75 dark:bg-zinc-950/60">
                                         <th className="px-5 py-3 w-[26%] min-w-[200px]">Usuário</th>
                                         <th className="px-5 py-3 w-[14%]">Função</th>
                                         <th className="px-5 py-3 w-[18%]">Turmas</th>
@@ -1515,7 +1515,7 @@ export default function AdminDashboard() {
                                             <UserSkeleton />
                                         </>
                                     ) : filteredUsers.length > 0 ? filteredUsers.map((user) => (
-                                        <tr key={user.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors">
+                                        <tr key={user.id} className="border-b border-slate-100 dark:border-zinc-800 last:border-0 hover:bg-slate-50/60 dark:hover:bg-zinc-800/40 transition-colors">
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
                                                     <button 
@@ -1524,7 +1524,7 @@ export default function AdminDashboard() {
                                                             url: user.avatarUrl?.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`, 
                                                             name: user.name || '' 
                                                         })}
-                                                        className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 border border-slate-200/80 bg-slate-100 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 hover:ring-2 hover:ring-amber-400/20 transition-all"
+                                                        className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 hover:ring-2 hover:ring-amber-400/20 transition-all"
                                                         title="Clique para visualizar ou alterar foto"
                                                     >
                                                         {user.avatarUrl
@@ -1542,7 +1542,7 @@ export default function AdminDashboard() {
                                                         {editingNameFor === user.id ? (
                                                             <input
                                                                 autoFocus
-                                                                className="font-medium bg-white border border-amber-500 rounded px-1.5 py-0.5 outline-none text-xs w-40 text-slate-900"
+                                                                className="font-medium bg-white dark:bg-zinc-950 border border-amber-500 rounded px-1.5 py-0.5 outline-none text-xs w-40 text-slate-900 dark:text-zinc-100"
                                                                 value={editingNameValue}
                                                                 onChange={e => setEditingNameValue(e.target.value)}
                                                                 onBlur={async () => {
@@ -1555,12 +1555,12 @@ export default function AdminDashboard() {
                                                                 onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setEditingNameFor(null); }}
                                                             />
                                                         ) : (
-                                                            <p className="font-semibold text-sm text-slate-900 cursor-pointer hover:text-amber-600 transition-colors flex items-center gap-1.5 leading-snug group/name" onClick={() => { setEditingNameFor(user.id); setEditingNameValue(user.name || ''); }}>
+                                                            <p className="font-semibold text-sm text-slate-900 dark:text-zinc-100 cursor-pointer hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 leading-snug group/name" onClick={() => { setEditingNameFor(user.id); setEditingNameValue(user.name || ''); }}>
                                                                 <span className="truncate">{user.name}</span>
-                                                                <LucidePencil className="h-3 w-3 text-slate-400 opacity-0 group-hover/name:opacity-100 transition-opacity shrink-0" />
+                                                                <LucidePencil className="h-3 w-3 text-slate-400 dark:text-zinc-500 opacity-0 group-hover/name:opacity-100 transition-opacity shrink-0" />
                                                             </p>
                                                         )}
-                                                        <p className="text-xs text-slate-400 truncate">{user.email}</p>
+                                                        <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{user.email}</p>
                                                     </div>
                                                 </div>
                                             </td>
@@ -1585,21 +1585,21 @@ export default function AdminDashboard() {
                                                 ) : (
                                                     <div className="flex flex-wrap items-center gap-1.5">
                                                         {user.turmas?.map((t, i) => (
-                                                            <span key={`turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60 text-xs font-medium">
+                                                            <span key={`turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
                                                                 {t.name}
                                                             </span>
                                                         ))}
                                                         {user.role !== 'ADMIN' && user.role !== 'SUPER_ADMIN' && (
                                                             <button
                                                                 onClick={() => handleOpenTurmaModal(user)}
-                                                                className="h-6 w-6 rounded-md border border-dashed border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors inline-flex items-center justify-center shrink-0"
+                                                                className="h-6 w-6 rounded-md border border-dashed border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 transition-colors inline-flex items-center justify-center shrink-0"
                                                                 title="Gerenciar Turmas"
                                                             >
                                                                 <LucidePlus className="h-3 w-3" />
                                                             </button>
                                                         )}
                                                         {(!user.turmas || user.turmas.length === 0) && (user.role === 'ADMIN' || user.role === 'SUPER_ADMIN') && (
-                                                            <span className="text-xs text-slate-400 italic">Acesso Geral</span>
+                                                            <span className="text-xs text-slate-400 dark:text-zinc-500 italic">Acesso Geral</span>
                                                         )}
                                                     </div>
                                                 )}
@@ -1611,22 +1611,22 @@ export default function AdminDashboard() {
                                                             <LoadingSpinner size="xs" />
                                                         </div>
                                                     ) : user.role === 'SUPER_ADMIN' ? (
-                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/60 text-xs font-medium">
+                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium">
                                                             Super Admin
                                                         </span>
                                                     ) : user.role === 'ADMIN' ? (
-                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/60 text-xs font-medium">
+                                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-500/20 text-xs font-medium">
                                                             Acesso Geral
                                                         </span>
                                                     ) : (
                                                         <>
                                                             {user.role === 'INSTRUCTOR' && user.assignedAreas.map((a, i) => (
-                                                                <span key={`ins-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/60 text-xs font-medium">
+                                                                <span key={`ins-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium">
                                                                     {a.category.name}
                                                                 </span>
                                                             ))}
                                                             {user.role === 'STUDENT' && user.turmas?.map(t => t.areas?.map((a, i) => (
-                                                                <span key={`stu-${t.id}-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-medium">
+                                                                <span key={`stu-${t.id}-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-xs font-medium">
                                                                     {a.category.name}
                                                                 </span>
                                                             )))}
@@ -1636,7 +1636,7 @@ export default function AdminDashboard() {
                                                     {user.role === 'INSTRUCTOR' && (
                                                         <button
                                                             onClick={() => handleOpenAreaModal(user)}
-                                                            className="h-6 w-6 rounded-md border border-dashed border-slate-200 hover:border-amber-300 hover:bg-amber-50 text-slate-400 hover:text-amber-600 transition-colors inline-flex items-center justify-center shrink-0"
+                                                            className="h-6 w-6 rounded-md border border-dashed border-slate-200 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-400 dark:text-zinc-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors inline-flex items-center justify-center shrink-0"
                                                             title="Gerenciar Áreas"
                                                         >
                                                             <LucidePlus className="h-3 w-3" />
@@ -1655,7 +1655,7 @@ export default function AdminDashboard() {
                                                             options={locations}
                                                         />
                                                     ) : (
-                                                        <span className="text-xs text-slate-500 font-medium">
+                                                        <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
                                                             {user.location?.name || 'Global'}
                                                         </span>
                                                     )}
@@ -1669,7 +1669,7 @@ export default function AdminDashboard() {
                                                                 setSelectedUser(user);
                                                                 setIsMaterialsModalOpen(true);
                                                             }}
-                                                            className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors"
+                                                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors"
                                                             title="Materiais do Aluno"
                                                         >
                                                             <LucideFolder className="h-4 w-4" />
@@ -1677,7 +1677,7 @@ export default function AdminDashboard() {
                                                     )}
                                                     <button
                                                         onClick={() => handleDeleteUser(user.id)}
-                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                                        className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                         title="Excluir Usuário"
                                                     >
                                                         <LucideTrash2 className="h-4 w-4" />
@@ -1687,7 +1687,7 @@ export default function AdminDashboard() {
                                         </tr>
                                     )) : (
                                         <tr>
-                                            <td colSpan={6} className="px-5 py-12 text-center text-slate-400 text-xs">
+                                            <td colSpan={6} className="px-5 py-12 text-center text-slate-400 dark:text-zinc-500 text-xs">
                                                 Nenhum usuário encontrado para a busca atual.
                                             </td>
                                         </tr>
@@ -1699,21 +1699,21 @@ export default function AdminDashboard() {
 
                     {/* Mobile Card List */}
                     <div className="xl:hidden space-y-4">
-                        <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs space-y-3">
+                        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 shadow-2xs space-y-3">
                             <div className="relative">
-                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                 <input
                                     type="text"
                                     placeholder="Buscar usuários..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                    className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 />
                             </div>
 
                             <div className="space-y-2">
                                 {userLocationId === undefined && currentUserRole === null ? (
-                                    <div className="h-9 w-full bg-slate-100 rounded-lg animate-pulse" />
+                                    <div className="h-9 w-full bg-slate-100 dark:bg-zinc-800 rounded-lg animate-pulse" />
                                 ) : isSuperAdminOrGlobal && (
                                     <FilterSelect
                                         icon={LucideMapPin}
@@ -1760,7 +1760,7 @@ export default function AdminDashboard() {
                                 <UserCardSkeleton />
                             </>
                         ) : filteredUsers.length > 0 ? filteredUsers.map((user) => (
-                            <div key={user.id} className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4">
+                            <div key={user.id} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs space-y-4">
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="flex items-center gap-3 min-w-0">
                                         <button 
@@ -1769,7 +1769,7 @@ export default function AdminDashboard() {
                                                 url: user.avatarUrl?.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`, 
                                                 name: user.name || '' 
                                             })}
-                                            className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 border border-slate-200/80 bg-slate-100 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 transition-all"
+                                            className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 transition-all"
                                         >
                                             {user.avatarUrl
                                                 ? <img src={user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`} alt={user.name || ''} className={`h-full w-full object-cover ${isUpdatingAvatarFor === user.id ? 'opacity-30 blur-[2px]' : ''}`} referrerPolicy="no-referrer" />
@@ -1786,7 +1786,7 @@ export default function AdminDashboard() {
                                             {editingNameFor === user.id ? (
                                                 <input
                                                     autoFocus
-                                                    className="font-semibold text-base bg-white border border-amber-500 rounded px-1.5 py-0.5 outline-none text-slate-900 w-full mb-1"
+                                                    className="font-semibold text-base bg-white dark:bg-zinc-950 border border-amber-500 rounded px-1.5 py-0.5 outline-none text-slate-900 dark:text-zinc-100 w-full mb-1"
                                                     value={editingNameValue}
                                                     onChange={e => setEditingNameValue(e.target.value)}
                                                     onBlur={async () => {
@@ -1799,12 +1799,12 @@ export default function AdminDashboard() {
                                                     onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setEditingNameFor(null); }}
                                                 />
                                             ) : (
-                                                <h3 className="font-semibold text-sm text-slate-900 truncate leading-snug cursor-pointer hover:text-amber-600 transition-colors flex items-center gap-1.5 group/name" onClick={() => { setEditingNameFor(user.id); setEditingNameValue(user.name || ''); }}>
+                                                <h3 className="font-semibold text-sm text-slate-900 dark:text-zinc-100 truncate leading-snug cursor-pointer hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 group/name" onClick={() => { setEditingNameFor(user.id); setEditingNameValue(user.name || ''); }}>
                                                     <span className="truncate">{user.name}</span>
                                                     <LucidePencil className="h-3 w-3 opacity-0 group-hover/name:opacity-50 transition-opacity shrink-0" />
                                                 </h3>
                                             )}
-                                            <p className="text-xs text-slate-400 truncate">{user.email}</p>
+                                            <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{user.email}</p>
                                         </div>
                                     </div>
 
@@ -1815,52 +1815,52 @@ export default function AdminDashboard() {
                                     />
                                 </div>
 
-                                <div className="space-y-3 pt-3 border-t border-slate-100 text-xs">
+                                <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-zinc-800 text-xs">
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="text-slate-400 font-medium">Turmas:</span>
+                                        <span className="text-slate-400 dark:text-zinc-400 font-medium">Turmas:</span>
                                         <div className="flex flex-wrap items-center justify-end gap-1.5">
                                             {user.turmas?.map((t, i) => (
-                                                <span key={`turma-mb-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60 text-xs font-medium">
+                                                <span key={`turma-mb-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
                                                     {t.name}
                                                 </span>
                                             ))}
                                             {user.role !== 'ADMIN' && (
                                                 <button
                                                     onClick={() => handleOpenTurmaModal(user)}
-                                                    className="h-5 px-2 rounded-md border border-dashed border-slate-200 hover:border-slate-300 text-slate-500 text-[11px] inline-flex items-center gap-1 transition-colors"
+                                                    className="h-5 px-2 rounded-md border border-dashed border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 text-slate-500 dark:text-zinc-400 text-[11px] inline-flex items-center gap-1 transition-colors"
                                                 >
                                                     <LucidePlus className="h-3 w-3" /> Gerenciar
                                                 </button>
                                             )}
                                             {(!user.turmas || user.turmas.length === 0) && user.role === 'ADMIN' && (
-                                                <span className="text-slate-400 italic">Acesso Global</span>
+                                                <span className="text-slate-400 dark:text-zinc-500 italic">Acesso Global</span>
                                             )}
                                         </div>
                                     </div>
 
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="text-slate-400 font-medium">Áreas:</span>
+                                        <span className="text-slate-400 dark:text-zinc-400 font-medium">Áreas:</span>
                                         <div className="flex flex-wrap items-center justify-end gap-1.5">
                                             {user.role === 'ADMIN' ? (
-                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/60 text-xs font-medium">
+                                                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-200/60 dark:border-purple-500/20 text-xs font-medium">
                                                     Acesso Geral
                                                 </span>
                                             ) : (
                                                 <>
                                                     {user.role === 'INSTRUCTOR' && user.assignedAreas.map((a, i) => (
-                                                        <span key={`ins-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/60 text-xs font-medium">
+                                                        <span key={`ins-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium">
                                                             {a.category.name}
                                                         </span>
                                                     ))}
                                                     {user.role === 'STUDENT' && user.turmas?.map(t => t.areas?.map((a, i) => (
-                                                        <span key={`stu-mb-${t.id}-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-medium">
+                                                        <span key={`stu-mb-${t.id}-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-xs font-medium">
                                                             {a.category.name}
                                                         </span>
                                                     )))}
                                                     {user.role === 'INSTRUCTOR' && (
                                                         <button
                                                             onClick={() => handleOpenAreaModal(user)}
-                                                            className="h-5 px-2 rounded-md border border-dashed border-slate-200 hover:border-amber-300 text-slate-500 text-[11px] inline-flex items-center gap-1 transition-colors"
+                                                            className="h-5 px-2 rounded-md border border-dashed border-slate-200 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 text-slate-500 dark:text-zinc-400 text-[11px] inline-flex items-center gap-1 transition-colors"
                                                         >
                                                             <LucidePlus className="h-3 w-3" /> Áreas
                                                         </button>
@@ -1871,7 +1871,7 @@ export default function AdminDashboard() {
                                     </div>
 
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="text-slate-400 font-medium">Localidade:</span>
+                                        <span className="text-slate-400 dark:text-zinc-400 font-medium">Localidade:</span>
                                         {isSuperAdminOrGlobal && user.role !== 'SUPER_ADMIN' ? (
                                             <LocationSelect
                                                 value={user.locationId || null}
@@ -1879,38 +1879,38 @@ export default function AdminDashboard() {
                                                 options={locations}
                                             />
                                         ) : (
-                                            <span className="text-xs text-slate-600 font-medium">
+                                            <span className="text-xs text-slate-600 dark:text-zinc-300 font-medium">
                                                 {user.location?.name || 'Global'}
                                             </span>
                                         )}
                                     </div>
                                 </div>
 
-                                <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                                <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2">
                                     {user.role === 'STUDENT' && (
                                         <button
                                             onClick={() => {
                                                 setSelectedUser(user);
                                                 setIsMaterialsModalOpen(true);
                                             }}
-                                            className="h-8 px-3 rounded-lg border border-slate-200/80 hover:bg-amber-50 hover:border-amber-200 text-slate-600 hover:text-amber-700 text-xs font-medium transition-colors flex items-center gap-1.5"
+                                            className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-800 hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:border-amber-200 dark:hover:border-amber-500/30 text-slate-600 dark:text-zinc-300 hover:text-amber-700 dark:hover:text-amber-300 text-xs font-medium transition-colors flex items-center gap-1.5"
                                         >
                                             <LucideFolder className="h-3.5 w-3.5" /> Materiais
                                         </button>
                                     )}
                                     <button
                                         onClick={() => handleDeleteUser(user.id)}
-                                        className="h-8 px-3 rounded-lg border border-slate-200/80 hover:bg-red-50 hover:border-red-200 text-slate-600 hover:text-red-600 text-xs font-medium transition-colors flex items-center gap-1.5"
+                                        className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-800 hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-500/30 text-slate-600 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 text-xs font-medium transition-colors flex items-center gap-1.5"
                                     >
                                         <LucideTrash2 className="h-3.5 w-3.5" /> Excluir
                                     </button>
                                 </div>
                             </div>
                         )) : (
-                            <div className="bg-white border border-slate-200/80 rounded-2xl p-12 text-center shadow-2xs">
-                                <LucideSearch className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <h3 className="text-sm font-semibold text-slate-900">Nenhum usuário encontrado</h3>
-                                <p className="text-xs text-slate-400 mt-1">A busca por "{searchQuery}" não retornou resultados.</p>
+                            <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-12 text-center shadow-2xs">
+                                <LucideSearch className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Nenhum usuário encontrado</h3>
+                                <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">A busca por "{searchQuery}" não retornou resultados.</p>
                             </div>
                         )}
                     </div>
@@ -1960,19 +1960,19 @@ export default function AdminDashboard() {
                     </div>
 
                     {/* Desktop Table View */}
-                    <div className="hidden xl:block bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden relative z-20">
+                    <div className="hidden xl:block bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden relative z-20">
                         {/* Header Interno com Filtros */}
-                        <div className="p-3.5 border-b border-slate-100 bg-slate-50/50">
+                        <div className="p-3.5 border-b border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60">
                             <div className="flex flex-col md:flex-row gap-2.5 items-center justify-between">
                                 <div className="flex flex-col md:flex-row gap-2.5 items-center flex-1 w-full md:w-auto">
                                     <div className="relative w-full md:w-72">
-                                        <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                                        <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                         <input
                                             type="text"
                                             placeholder="Buscar por nome, e-mail, cidade ou objetivo..."
                                             value={talentSearchQuery}
                                             onChange={(e) => setTalentSearchQuery(e.target.value)}
-                                            className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                            className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                         />
                                     </div>
 
@@ -2011,8 +2011,8 @@ export default function AdminDashboard() {
                                 </div>
 
                                 <div className="hidden md:flex items-center shrink-0">
-                                    <span className="text-xs text-slate-500">
-                                        Total: <strong className="text-slate-900 font-semibold">{filteredTalents.length}</strong> {filteredTalents.length === 1 ? 'talento' : 'talentos'}
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
+                                        Total: <strong className="text-slate-900 dark:text-zinc-100 font-semibold">{filteredTalents.length}</strong> {filteredTalents.length === 1 ? 'talento' : 'talentos'}
                                     </span>
                                 </div>
                             </div>
@@ -2022,7 +2022,7 @@ export default function AdminDashboard() {
                         <div className="w-full overflow-x-auto custom-scrollbar">
                             <table className="w-full text-left min-w-[1000px]">
                                 <thead>
-                                    <tr className="border-b border-slate-200/80 text-xs font-semibold text-slate-600 bg-slate-50/75">
+                                    <tr className="border-b border-slate-200/80 dark:border-zinc-800 text-xs font-semibold text-slate-600 dark:text-zinc-400 bg-slate-50/75 dark:bg-zinc-950/60">
                                         <th className="px-5 py-3 w-[26%]">Aluno</th>
                                         <th className="px-5 py-3 w-[18%]">Turma(s)</th>
                                         <th className="px-5 py-3 w-[26%]">Objetivo / Áreas</th>
@@ -2041,11 +2041,11 @@ export default function AdminDashboard() {
                                     ) : filteredTalents.length === 0 ? (
                                         <tr>
                                             <td colSpan={6} className="p-12 text-center">
-                                                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                                                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                                                     <LucideBriefcase className="w-6 h-6" />
                                                 </div>
-                                                <h3 className="text-sm font-semibold text-slate-900">Nenhum talento encontrado</h3>
-                                                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Nenhum talento encontrado</h3>
+                                                <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-sm mx-auto mt-1">
                                                     Nenhum aluno corresponde aos filtros selecionados.
                                                 </p>
                                             </td>
@@ -2054,10 +2054,10 @@ export default function AdminDashboard() {
                                         filteredTalents.map((talent) => {
                                             const phoneDigits = talent.phone?.replace(/\D/g, '') || '';
                                             return (
-                                                <tr key={talent.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors">
+                                                <tr key={talent.id} className="border-b border-slate-100 dark:border-zinc-800 last:border-0 hover:bg-slate-50/60 dark:hover:bg-zinc-800/40 transition-colors">
                                                     <td className="px-5 py-3.5">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 border border-slate-200/80 bg-slate-100 shrink-0 overflow-hidden shadow-2xs">
+                                                            <div className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs">
                                                                 {talent.user?.avatarUrl ? (
                                                                     <img
                                                                         src={talent.user.avatarUrl.startsWith('http') ? talent.user.avatarUrl : `${API_URL}${talent.user.avatarUrl}`}
@@ -2070,15 +2070,15 @@ export default function AdminDashboard() {
                                                                 )}
                                                             </div>
                                                             <div className="min-w-0">
-                                                                <p className="font-semibold text-slate-900 truncate text-xs sm:text-sm">
+                                                                <p className="font-semibold text-slate-900 dark:text-zinc-100 truncate text-xs sm:text-sm">
                                                                     {talent.user?.name || 'Aluno'}
                                                                 </p>
-                                                                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate mt-0.5">
+                                                                <div className="flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-zinc-500 truncate mt-0.5">
                                                                     <span className="truncate">{talent.user?.email}</span>
                                                                     {talent.city && (
                                                                         <>
-                                                                            <span className="text-slate-300">•</span>
-                                                                            <span className="text-slate-500 font-medium shrink-0">{talent.city}{talent.state ? `/${talent.state}` : ''}</span>
+                                                                            <span className="text-slate-300 dark:text-zinc-600">•</span>
+                                                                            <span className="text-slate-500 dark:text-zinc-400 font-medium shrink-0">{talent.city}{talent.state ? `/${talent.state}` : ''}</span>
                                                                         </>
                                                                     )}
                                                                 </div>
@@ -2089,35 +2089,35 @@ export default function AdminDashboard() {
                                                         <div className="flex flex-wrap items-center gap-1.5">
                                                             {talent.user?.turmas && talent.user.turmas.length > 0 ? (
                                                                 talent.user.turmas.map((t: any, i: number) => (
-                                                                    <span key={`turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60 text-xs font-medium">
+                                                                    <span key={`turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
                                                                         {t.name}
                                                                     </span>
                                                                 ))
                                                             ) : (
-                                                                <span className="text-slate-400 italic text-xs">Sem turma</span>
+                                                                <span className="text-slate-400 dark:text-zinc-500 italic text-xs">Sem turma</span>
                                                             )}
                                                         </div>
                                                     </td>
                                                     <td className="px-5 py-3.5">
                                                         <div className="space-y-1.5 max-w-sm">
                                                             {talent.headline ? (
-                                                                <p className="font-medium text-slate-800 text-xs truncate leading-snug" title={talent.headline}>
+                                                                <p className="font-medium text-slate-800 dark:text-zinc-200 text-xs truncate leading-snug" title={talent.headline}>
                                                                     {talent.headline}
                                                                 </p>
                                                             ) : (
-                                                                <p className="text-slate-400 text-xs italic">
+                                                                <p className="text-slate-400 dark:text-zinc-500 text-xs italic">
                                                                     Objetivo não informado
                                                                 </p>
                                                             )}
                                                             {talent.areasOfInterest && talent.areasOfInterest.length > 0 && (
                                                                 <div className="flex flex-wrap gap-1">
                                                                     {talent.areasOfInterest.slice(0, 3).map((a: string, idx: number) => (
-                                                                        <span key={idx} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 text-[10px] font-medium border border-slate-200/60">
+                                                                        <span key={idx} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-[10px] font-medium border border-slate-200/60 dark:border-zinc-700">
                                                                             {a}
                                                                         </span>
                                                                     ))}
                                                                     {talent.areasOfInterest.length > 3 && (
-                                                                        <span className="text-[10px] text-slate-400 self-center font-medium">
+                                                                        <span className="text-[10px] text-slate-400 dark:text-zinc-500 self-center font-medium">
                                                                             +{talent.areasOfInterest.length - 3}
                                                                         </span>
                                                                     )}
@@ -2133,13 +2133,13 @@ export default function AdminDashboard() {
                                                                         href={talent.resumeUrl}
                                                                         target="_blank"
                                                                         rel="noreferrer"
-                                                                        className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-[#F19B0A] hover:text-[#D98B08] border border-zinc-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
+                                                                        className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-[#F19B0A] hover:text-[#D98B08] dark:hover:text-amber-300 border border-zinc-200/80 dark:border-zinc-800 hover:border-amber-300 dark:hover:border-amber-500/30 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
                                                                     >
                                                                         <LucideDownload className="w-4 h-4 text-[#F19B0A] group-hover:scale-105 transition-transform" />
                                                                     </a>
                                                                 </Tooltip>
                                                             ) : (
-                                                                <span className="text-slate-300 text-xs">
+                                                                <span className="text-slate-300 dark:text-zinc-600 text-xs">
                                                                     —
                                                                 </span>
                                                             )}
@@ -2162,8 +2162,8 @@ export default function AdminDashboard() {
                                                                             </div>
                                                                         }
                                                                     >
-                                                                        <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 hover:border-emerald-300 shadow-2xs">
-                                                                            <LucideShieldCheck className="w-4 h-4 text-emerald-600" />
+                                                                        <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/20 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300 dark:hover:border-emerald-500/30 shadow-2xs">
+                                                                            <LucideShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                                                                         </div>
                                                                     </Tooltip>
                                                                 ) : (
@@ -2180,8 +2180,8 @@ export default function AdminDashboard() {
                                                                             </div>
                                                                         }
                                                                     >
-                                                                        <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center cursor-help transition-all hover:bg-amber-100 hover:border-amber-300 shadow-2xs">
-                                                                            <LucideAlertTriangle className="w-4 h-4 text-amber-600" />
+                                                                        <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200/80 dark:border-amber-500/20 flex items-center justify-center cursor-help transition-all hover:bg-amber-100 dark:hover:bg-amber-500/20 hover:border-amber-300 dark:hover:border-amber-500/30 shadow-2xs">
+                                                                            <LucideAlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                                                                         </div>
                                                                     </Tooltip>
                                                                 )
@@ -2199,8 +2199,8 @@ export default function AdminDashboard() {
                                                                         </div>
                                                                     }
                                                                 >
-                                                                    <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 hover:border-emerald-300 shadow-2xs">
-                                                                        <LucideShieldCheck className="w-4 h-4 text-emerald-600" />
+                                                                    <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/20 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300 dark:hover:border-emerald-500/30 shadow-2xs">
+                                                                        <LucideShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                                                                     </div>
                                                                 </Tooltip>
                                                             ) : (
@@ -2217,8 +2217,8 @@ export default function AdminDashboard() {
                                                                         </div>
                                                                     }
                                                                 >
-                                                                    <div className="w-8 h-8 rounded-xl bg-slate-50 text-slate-400 border border-slate-200/80 flex items-center justify-center cursor-help transition-all hover:bg-slate-100 hover:border-slate-300 shadow-2xs">
-                                                                        <LucideAlertTriangle className="w-4 h-4 text-slate-400" />
+                                                                    <div className="w-8 h-8 rounded-xl bg-slate-50 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center cursor-help transition-all hover:bg-slate-100 dark:hover:bg-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 shadow-2xs">
+                                                                        <LucideAlertTriangle className="w-4 h-4 text-slate-400 dark:text-zinc-500" />
                                                                     </div>
                                                                 </Tooltip>
                                                             )}
@@ -2232,7 +2232,7 @@ export default function AdminDashboard() {
                                                                         href={`https://wa.me/55${phoneDigits}?text=${encodeURIComponent(`Olá ${talent.user?.name || ''}, tudo bem? Aqui é da coordenação do Projeto Brilha Mais sobre uma oportunidade de vaga.`)}`}
                                                                         target="_blank"
                                                                         rel="noreferrer"
-                                                                        className="w-8 h-8 rounded-xl bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 border border-zinc-200/80 hover:border-emerald-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
+                                                                        className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-slate-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 border border-zinc-200/80 dark:border-zinc-800 hover:border-emerald-300 dark:hover:border-emerald-500/30 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
                                                                     >
                                                                         <LucidePhone className="w-4 h-4 group-hover:scale-105 transition-transform" />
                                                                     </a>
@@ -2245,7 +2245,7 @@ export default function AdminDashboard() {
                                                                         setSelectedTalent(talent);
                                                                         setIsTalentModalOpen(true);
                                                                     }}
-                                                                    className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
+                                                                    className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-800 hover:border-amber-300 dark:hover:border-amber-500/30 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
                                                                 >
                                                                     <LucideEye className="w-4 h-4 group-hover:scale-105 transition-transform" />
                                                                 </button>
@@ -2263,15 +2263,15 @@ export default function AdminDashboard() {
 
                     {/* Mobile Card List */}
                     <div className="xl:hidden space-y-4">
-                        <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs space-y-3">
+                        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 shadow-2xs space-y-3">
                             <div className="relative">
-                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                                <LucideSearch className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                 <input
                                     type="text"
                                     placeholder="Buscar por nome, e-mail, cidade ou objetivo..."
                                     value={talentSearchQuery}
                                     onChange={(e) => setTalentSearchQuery(e.target.value)}
-                                    className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                    className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 />
                             </div>
 
@@ -2318,10 +2318,10 @@ export default function AdminDashboard() {
                             filteredTalents.map((talent) => {
                                 const phoneDigits = talent.phone?.replace(/\D/g, '') || '';
                                 return (
-                                    <div key={talent.id} className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4">
+                                    <div key={talent.id} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs space-y-4">
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex items-center gap-3 min-w-0 flex-1">
-                                                <div className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 border border-slate-200/80 bg-slate-100 shrink-0 overflow-hidden shadow-2xs">
+                                                <div className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs">
                                                     {talent.user?.avatarUrl ? (
                                                         <img
                                                             src={talent.user.avatarUrl.startsWith('http') ? talent.user.avatarUrl : `${API_URL}${talent.user.avatarUrl}`}
@@ -2334,10 +2334,10 @@ export default function AdminDashboard() {
                                                     )}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
-                                                    <h3 className="font-semibold text-sm text-slate-900 truncate leading-snug">
+                                                    <h3 className="font-semibold text-sm text-slate-900 dark:text-zinc-100 truncate leading-snug">
                                                         {talent.user?.name || 'Aluno'}
                                                     </h3>
-                                                    <p className="text-xs text-slate-400 truncate mt-0.5">
+                                                    <p className="text-xs text-slate-400 dark:text-zinc-500 truncate mt-0.5">
                                                         {talent.user?.email}
                                                         {talent.city && ` • ${talent.city}${talent.state ? `/${talent.state}` : ''}`}
                                                     </p>
@@ -2348,50 +2348,50 @@ export default function AdminDashboard() {
                                             <div className="shrink-0">
                                                 {talent.isMinor ? (
                                                     talent.minorApproved ? (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                                                            <LucideShieldCheck className="w-3 h-3 text-emerald-600" />
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/20">
+                                                            <LucideShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                                             Liberado
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
-                                                            <LucideAlertTriangle className="w-3 h-3 text-amber-600" />
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/20">
+                                                            <LucideAlertTriangle className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                                                             Pendente
                                                         </span>
                                                     )
                                                 ) : talent.isAvailable ? (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/20">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
                                                         Disponível
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-zinc-500" />
                                                         Pausado
                                                     </span>
                                                 )}
                                             </div>
                                         </div>
 
-                                        <div className="space-y-2.5 pt-3 border-t border-slate-100 text-xs">
+                                        <div className="space-y-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800 text-xs">
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="text-slate-400 font-medium">Turma(s):</span>
+                                                <span className="text-slate-400 dark:text-zinc-400 font-medium">Turma(s):</span>
                                                 <div className="flex flex-wrap items-center justify-end gap-1.5">
                                                     {talent.user?.turmas && talent.user.turmas.length > 0 ? (
                                                         talent.user.turmas.map((t: any, i: number) => (
-                                                            <span key={`mb-turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60 text-xs font-medium">
+                                                            <span key={`mb-turma-${i}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
                                                                 {t.name}
                                                             </span>
                                                         ))
                                                     ) : (
-                                                        <span className="text-slate-400 italic">Sem turma vinculada</span>
+                                                        <span className="text-slate-400 dark:text-zinc-500 italic">Sem turma vinculada</span>
                                                     )}
                                                 </div>
                                             </div>
 
                                             {talent.headline && (
                                                 <div className="flex flex-col gap-1">
-                                                    <span className="text-slate-400 font-medium">Objetivo:</span>
-                                                    <p className="text-slate-800 font-medium leading-snug line-clamp-2">
+                                                    <span className="text-slate-400 dark:text-zinc-400 font-medium">Objetivo:</span>
+                                                    <p className="text-slate-800 dark:text-zinc-200 font-medium leading-snug line-clamp-2">
                                                         {talent.headline}
                                                     </p>
                                                 </div>
@@ -2399,10 +2399,10 @@ export default function AdminDashboard() {
 
                                             {talent.areasOfInterest && talent.areasOfInterest.length > 0 && (
                                                 <div className="flex items-center justify-between gap-2">
-                                                    <span className="text-slate-400 font-medium">Áreas:</span>
+                                                    <span className="text-slate-400 dark:text-zinc-400 font-medium">Áreas:</span>
                                                     <div className="flex flex-wrap items-center justify-end gap-1">
                                                         {talent.areasOfInterest.map((a: string, idx: number) => (
-                                                            <span key={`mb-area-${idx}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 text-[10px] font-medium border border-slate-200/60">
+                                                            <span key={`mb-area-${idx}`} className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-[10px] font-medium border border-slate-200/60 dark:border-zinc-700">
                                                                 {a}
                                                             </span>
                                                         ))}
@@ -2411,28 +2411,28 @@ export default function AdminDashboard() {
                                             )}
 
                                             <div className="flex items-center justify-between gap-2 pt-1">
-                                                <span className="text-slate-400 font-medium">Conformidade LGPD:</span>
+                                                <span className="text-slate-400 dark:text-zinc-400 font-medium">Conformidade LGPD:</span>
                                                 {talent.lgpdConsent ? (
-                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
-                                                        <LucideShieldCheck className="w-3 h-3 text-emerald-600" />
+                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-200/60 dark:border-emerald-500/20">
+                                                        <LucideShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                                                         Autorizado
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
-                                                        <LucideAlertTriangle className="w-3 h-3 text-amber-600" />
+                                                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-200/60 dark:border-amber-500/20">
+                                                        <LucideAlertTriangle className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                                                         Pendente
                                                     </span>
                                                 )}
                                             </div>
                                         </div>
 
-                                        <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                                        <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2">
                                             {talent.resumeUrl && (
                                                 <a
                                                     href={talent.resumeUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="h-8 px-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-[#D98B08] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                                                    className="h-8 px-3 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-[#D98B08] dark:text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                                                 >
                                                     <LucideDownload className="h-3.5 w-3.5" /> Currículo
                                                 </a>
@@ -2443,7 +2443,7 @@ export default function AdminDashboard() {
                                                     href={`https://wa.me/55${phoneDigits}?text=${encodeURIComponent(`Olá ${talent.user?.name || ''}, tudo bem? Aqui é da coordenação do Projeto Brilha Mais sobre uma oportunidade de vaga.`)}`}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="h-8 px-3 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                                                    className="h-8 px-3 rounded-lg border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                                                 >
                                                     <LucidePhone className="h-3.5 w-3.5" /> WhatsApp
                                                 </a>
@@ -2455,7 +2455,7 @@ export default function AdminDashboard() {
                                                     setSelectedTalent(talent);
                                                     setIsTalentModalOpen(true);
                                                 }}
-                                                className="h-8 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs"
+                                                className="h-8 px-3 rounded-lg bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs"
                                             >
                                                 <LucideEye className="h-3.5 w-3.5" /> Detalhes
                                             </button>
@@ -2464,10 +2464,10 @@ export default function AdminDashboard() {
                                 );
                             })
                         ) : (
-                            <div className="bg-white border border-slate-200/80 rounded-2xl p-12 text-center shadow-2xs">
-                                <LucideSearch className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <h3 className="text-sm font-semibold text-slate-900">Nenhum talento encontrado</h3>
-                                <p className="text-xs text-slate-400 mt-1">A busca atual não retornou resultados.</p>
+                            <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-12 text-center shadow-2xs">
+                                <LucideSearch className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Nenhum talento encontrado</h3>
+                                <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">A busca atual não retornou resultados.</p>
                             </div>
                         )}
                     </div>
@@ -2476,21 +2476,21 @@ export default function AdminDashboard() {
 
             {/* Area Assignment Modal */}
             <PortalModal isOpen={isAreaModalOpen} onClose={() => setIsAreaModalOpen(false)} preventCloseOnOverlayClick={isSavingPermissions}>
-                <div className="relative w-full max-w-lg bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <LucideLayoutGrid className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                                <h2 className="text-lg font-semibold text-slate-900 leading-tight">Áreas de Atuação</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">Áreas de Atuação</h2>
                                 {selectedUser && (
-                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/60 text-xs font-medium truncate max-w-[160px]">
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium truncate max-w-[160px]">
                                         {selectedUser.name}
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Selecione quais áreas de conhecimento este usuário tem acesso.
                             </p>
                         </div>
@@ -2500,10 +2500,10 @@ export default function AdminDashboard() {
                         {isFetchingCategories ? (
                             <div className="flex flex-col items-center justify-center py-12 space-y-3 w-full">
                                 <LoadingSpinner size="md" />
-                                <p className="text-xs text-slate-400">Carregando áreas...</p>
+                                <p className="text-xs text-slate-400 dark:text-zinc-400">Carregando áreas...</p>
                             </div>
                         ) : categories.length === 0 ? (
-                            <p className="w-full text-center py-8 text-xs text-slate-400 italic bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                            <p className="w-full text-center py-8 text-xs text-slate-400 dark:text-zinc-500 italic bg-slate-50 dark:bg-zinc-950/60 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
                                 Nenhuma área cadastrada no sistema.
                             </p>
                         ) : (
@@ -2517,19 +2517,19 @@ export default function AdminDashboard() {
                                             key={area.id} 
                                             className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-4 ${
                                                 isInstructorAssigned 
-                                                    ? 'bg-amber-50/40 border-amber-200/80 shadow-2xs' 
-                                                    : 'bg-white border-slate-200/70 hover:border-slate-300'
+                                                    ? 'bg-amber-50/40 dark:bg-amber-500/10 border-amber-200/80 dark:border-amber-500/30 shadow-2xs' 
+                                                    : 'bg-white dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                                             }`}
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                                                     isInstructorAssigned 
-                                                        ? 'bg-amber-100 text-amber-700' 
-                                                        : 'bg-slate-100 text-slate-500'
+                                                        ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300' 
+                                                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
                                                 }`}>
                                                     {getIconComponent(area.icon || "", "h-4 w-4")}
                                                 </div>
-                                                <p className="font-medium text-sm text-slate-900 truncate">{area.name}</p>
+                                                <p className="font-medium text-sm text-slate-900 dark:text-zinc-100 truncate">{area.name}</p>
                                             </div>
 
                                             <div className="flex items-center gap-3">
@@ -2538,7 +2538,7 @@ export default function AdminDashboard() {
                                                         type="button"
                                                         onClick={() => handleToggleArea(area.id, 'instructor', isInstructorAssigned || false)}
                                                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                                            isInstructorAssigned ? 'bg-amber-500' : 'bg-slate-200'
+                                                            isInstructorAssigned ? 'bg-amber-500' : 'bg-slate-200 dark:bg-zinc-700'
                                                         }`}
                                                     >
                                                         <span 
@@ -2556,12 +2556,12 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsAreaModalOpen(false)} 
                             disabled={isSavingPermissions}
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -2586,21 +2586,21 @@ export default function AdminDashboard() {
 
             {/* Turma Assignment Modal */}
             <PortalModal isOpen={isTurmaAssignmentModalOpen} onClose={() => setIsTurmaAssignmentModalOpen(false)} preventCloseOnOverlayClick={isSavingPermissions}>
-                <div className="relative w-full max-w-xl bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="relative w-full max-w-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <LucideUsers className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                                <h2 className="text-lg font-semibold text-slate-900 leading-tight">Atribuir Turmas</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">Atribuir Turmas</h2>
                                 {selectedUser && (
-                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/60 text-xs font-medium truncate max-w-[160px]">
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium truncate max-w-[160px]">
                                         {selectedUser.name}
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Selecione as turmas às quais este usuário pertence.
                             </p>
                         </div>
@@ -2610,12 +2610,12 @@ export default function AdminDashboard() {
                         {isFetchingTurmas ? (
                             <div className="flex flex-col items-center justify-center py-16 space-y-3 w-full">
                                 <LoadingSpinner size="md" />
-                                <p className="text-xs text-slate-400">Carregando turmas...</p>
+                                <p className="text-xs text-slate-400 dark:text-zinc-400">Carregando turmas...</p>
                             </div>
                         ) : turmas.length === 0 ? (
-                            <div className="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                                <LucideUsers className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <p className="text-xs text-slate-400 font-medium">Nenhuma turma cadastrada.</p>
+                            <div className="text-center py-12 bg-slate-50 dark:bg-zinc-950/60 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
+                                <LucideUsers className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <p className="text-xs text-slate-400 dark:text-zinc-500 font-medium">Nenhuma turma cadastrada.</p>
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
@@ -2628,21 +2628,21 @@ export default function AdminDashboard() {
                                             onClick={() => handleToggleTurma(t.id, isAssigned)}
                                             className={`p-3.5 rounded-xl border text-left flex items-start justify-between gap-3 transition-all relative ${
                                                 isAssigned 
-                                                    ? 'bg-amber-50/50 border-amber-300 shadow-2xs' 
-                                                    : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/50'
+                                                    ? 'bg-amber-50/50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/40 shadow-2xs' 
+                                                    : 'bg-white dark:bg-zinc-900 border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50/50 dark:hover:bg-zinc-800/50'
                                             }`}
                                         >
                                             <div className="min-w-0 flex-1">
-                                                <p className={`font-semibold text-sm leading-snug ${isAssigned ? 'text-amber-900' : 'text-slate-900'}`}>
+                                                <p className={`font-semibold text-sm leading-snug ${isAssigned ? 'text-amber-900 dark:text-amber-200' : 'text-slate-900 dark:text-zinc-100'}`}>
                                                     {t.name}
                                                 </p>
                                                 {t.description && (
-                                                    <p className={`text-xs mt-1 line-clamp-2 ${isAssigned ? 'text-amber-700/80' : 'text-slate-400'}`}>
+                                                    <p className={`text-xs mt-1 line-clamp-2 ${isAssigned ? 'text-amber-700/80 dark:text-amber-300/80' : 'text-slate-400 dark:text-zinc-500'}`}>
                                                         {t.description}
                                                     </p>
                                                 )}
                                                 {t.location && (
-                                                    <div className="flex items-center gap-1 mt-2 text-[11px] text-slate-400">
+                                                    <div className="flex items-center gap-1 mt-2 text-[11px] text-slate-400 dark:text-zinc-500">
                                                         <LucideMapPin className="h-3 w-3" />
                                                         <span className="truncate">{t.location.name}</span>
                                                     </div>
@@ -2653,7 +2653,7 @@ export default function AdminDashboard() {
                                                 <div className={`h-5 w-5 rounded-md border flex items-center justify-center transition-all ${
                                                     isAssigned 
                                                         ? 'bg-amber-500 border-amber-500 text-white' 
-                                                        : 'bg-white border-slate-300 text-transparent'
+                                                        : 'bg-white dark:bg-zinc-950 border-slate-300 dark:border-zinc-700 text-transparent'
                                                 }`}>
                                                     <LucideCheck className="h-3.5 w-3.5" />
                                                 </div>
@@ -2665,12 +2665,12 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsTurmaAssignmentModalOpen(false)} 
                             disabled={isSavingPermissions}
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -2695,21 +2695,21 @@ export default function AdminDashboard() {
 
             {/* Turma Area Assignment Modal */}
             <PortalModal isOpen={isTurmaAreaModalOpen} onClose={() => setIsTurmaAreaModalOpen(false)} preventCloseOnOverlayClick={isSavingPermissions}>
-                <div className="relative w-full max-w-lg bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-600 shrink-0">
+                <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                             <LucideLayoutGrid className="h-5 w-5" />
                         </div>
                         <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                                <h2 className="text-lg font-semibold text-slate-900 leading-tight">Áreas da Turma</h2>
+                                <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">Áreas da Turma</h2>
                                 {selectedTurmaForAreas && (
-                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-xs font-medium truncate max-w-[160px]">
+                                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-xs font-medium truncate max-w-[160px]">
                                         {selectedTurmaForAreas.name}
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Selecione quais áreas de conhecimento esta turma terá acesso.
                             </p>
                         </div>
@@ -2719,10 +2719,10 @@ export default function AdminDashboard() {
                         {isFetchingCategories ? (
                             <div className="flex flex-col items-center justify-center py-12 space-y-3 w-full">
                                 <LoadingSpinner size="md" />
-                                <p className="text-xs text-slate-400">Carregando áreas...</p>
+                                <p className="text-xs text-slate-400 dark:text-zinc-400">Carregando áreas...</p>
                             </div>
                         ) : categories.length === 0 ? (
-                            <p className="w-full text-center py-8 text-xs text-slate-400 italic bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                            <p className="w-full text-center py-8 text-xs text-slate-400 dark:text-zinc-500 italic bg-slate-50 dark:bg-zinc-950/60 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
                                 Nenhuma área cadastrada no sistema.
                             </p>
                         ) : (
@@ -2734,26 +2734,26 @@ export default function AdminDashboard() {
                                             key={area.id} 
                                             className={`p-3.5 rounded-xl border transition-all flex items-center justify-between gap-4 ${
                                                 isAssigned 
-                                                    ? 'bg-emerald-50/40 border-emerald-200/80 shadow-2xs' 
-                                                    : 'bg-white border-slate-200/70 hover:border-slate-300'
+                                                    ? 'bg-emerald-50/40 dark:bg-emerald-500/10 border-emerald-200/80 dark:border-emerald-500/30 shadow-2xs' 
+                                                    : 'bg-white dark:bg-zinc-900 border-slate-200/70 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                                             }`}
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                                                     isAssigned 
-                                                        ? 'bg-emerald-100 text-emerald-700' 
-                                                        : 'bg-slate-100 text-slate-500'
+                                                        ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' 
+                                                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'
                                                 }`}>
                                                     {getIconComponent(area.icon || "", "h-4 w-4")}
                                                 </div>
-                                                <p className="font-medium text-sm text-slate-900 truncate">{area.name}</p>
+                                                <p className="font-medium text-sm text-slate-900 dark:text-zinc-100 truncate">{area.name}</p>
                                             </div>
 
                                             <button
                                                 type="button"
                                                 onClick={() => handleToggleArea(area.id, 'turma', isAssigned)}
                                                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                                    isAssigned ? 'bg-emerald-600' : 'bg-slate-200'
+                                                    isAssigned ? 'bg-emerald-600' : 'bg-slate-200 dark:bg-zinc-700'
                                                 }`}
                                             >
                                                 <span 
@@ -2769,12 +2769,12 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsTurmaAreaModalOpen(false)} 
                             disabled={isSavingPermissions}
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -2799,16 +2799,16 @@ export default function AdminDashboard() {
 
             {/* Category CRUD Modal */}
             <PortalModal isOpen={isCategoryModalOpen} onClose={() => setIsCategoryModalOpen(false)}>
-                <div className="relative w-full max-w-lg bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <LucidePlus className="h-5 w-5" />
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-slate-900 leading-tight">
+                            <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">
                                 {editingCategory ? 'Editar Área' : 'Nova Área'}
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Defina o nome e o ícone representativo da área.
                             </p>
                         </div>
@@ -2816,23 +2816,23 @@ export default function AdminDashboard() {
 
                     <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700">Nome da Área</label>
+                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Área</label>
                             <input 
-                                className="w-full h-10 bg-white border border-slate-200/80 rounded-xl px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 placeholder="Ex: Tecnologia, Inglês, etc." 
                                 value={categoryName} 
                                 onChange={(e) => setCategoryName(e.target.value)} 
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700">Ícone Representativo</label>
-                            <div className="grid grid-cols-6 sm:grid-cols-7 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200/60 max-h-48 overflow-y-auto custom-scrollbar">
+                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Ícone Representativo</label>
+                            <div className="grid grid-cols-6 sm:grid-cols-7 gap-2 bg-slate-50 dark:bg-zinc-950 p-2.5 rounded-xl border border-slate-200/60 dark:border-zinc-800 max-h-48 overflow-y-auto custom-scrollbar">
                                 {availableIcons.map((item) => (
                                     <button 
                                         key={item.icon} 
                                         type="button"
                                         onClick={() => setCategoryIcon(item.icon)}
-                                        className={`aspect-square rounded-lg flex items-center justify-center transition-all ${categoryIcon === item.icon ? 'bg-amber-500 text-white shadow-xs scale-105' : 'bg-white text-slate-500 hover:text-amber-600 hover:bg-amber-50 border border-slate-200/60'}`}
+                                        className={`aspect-square rounded-lg flex items-center justify-center transition-all ${categoryIcon === item.icon ? 'bg-amber-500 text-white shadow-xs scale-105' : 'bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 border border-slate-200/60 dark:border-zinc-800'}`}
                                     >
                                         {getIconComponent(item.icon, "h-4 w-4")}
                                     </button>
@@ -2841,11 +2841,11 @@ export default function AdminDashboard() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsCategoryModalOpen(false)} 
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -2868,16 +2868,16 @@ export default function AdminDashboard() {
 
             {/* Turma CRUD Modal */}
             <PortalModal isOpen={isTurmaModalOpen} onClose={() => setIsTurmaModalOpen(false)}>
-                <div className="relative w-full max-w-lg bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <LucideUsers className="h-5 w-5" />
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-slate-900 leading-tight">
+                            <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">
                                 {editingTurma ? 'Editar Turma' : 'Nova Turma'}
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Preencha as informações básicas e localidade da turma.
                             </p>
                         </div>
@@ -2885,9 +2885,9 @@ export default function AdminDashboard() {
 
                     <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700">Nome da Turma</label>
+                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Turma</label>
                             <input 
-                                className="w-full h-10 bg-white border border-slate-200/80 rounded-xl px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 placeholder="Ex: Turma A 2024" 
                                 value={turmaName} 
                                 onChange={(e) => setTurmaName(e.target.value)} 
@@ -2895,9 +2895,9 @@ export default function AdminDashboard() {
                         </div>
 
                         <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700">Descrição</label>
+                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Descrição</label>
                             <textarea 
-                                className="w-full bg-white border border-slate-200/80 rounded-xl p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors resize-none min-h-[90px]"
+                                className="w-full bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors resize-none min-h-[90px]"
                                 placeholder="Breve resumo ou observações sobre a turma..." 
                                 value={turmaDescription} 
                                 onChange={(e) => setTurmaDescription(e.target.value)} 
@@ -2906,9 +2906,9 @@ export default function AdminDashboard() {
 
                         {isSuperAdminOrGlobal && (
                             <div className="space-y-1.5">
-                                <label className="text-xs font-semibold text-slate-700">Localidade</label>
+                                <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Localidade</label>
                                 <select 
-                                    className="w-full h-10 bg-white border border-slate-200/80 rounded-xl px-3 text-sm text-slate-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                    className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3 text-sm text-slate-900 dark:text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                     value={tempLocationId || ""} 
                                     onChange={(e) => setTempLocationId(e.target.value || null)}
                                 >
@@ -2921,11 +2921,11 @@ export default function AdminDashboard() {
                         )}
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsTurmaModalOpen(false)} 
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -2948,16 +2948,16 @@ export default function AdminDashboard() {
 
             {/* Location Manager Modal */}
             <PortalModal isOpen={isLocationModalOpen} onClose={() => setIsLocationModalOpen(false)}>
-                <div className="relative w-full max-w-md bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
-                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="relative w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+                    <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <LucideMapPin className="h-5 w-5" />
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-slate-900 leading-tight">
+                            <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">
                                 {editingLocation ? 'Editar Localidade' : 'Nova Localidade'}
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Cadastre polos ou unidades de atendimento.
                             </p>
                         </div>
@@ -2965,9 +2965,9 @@ export default function AdminDashboard() {
 
                     <div className="space-y-4">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700">Nome da Localidade</label>
+                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Localidade</label>
                             <input 
-                                className="w-full h-10 bg-white border border-slate-200/80 rounded-xl px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                 placeholder="Ex: Água Rasa, Cubatão..." 
                                 value={locationName} 
                                 onChange={(e) => setLocationName(e.target.value)} 
@@ -2975,11 +2975,11 @@ export default function AdminDashboard() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">
                         <button 
                             type="button"
                             onClick={() => setIsLocationModalOpen(false)} 
-                            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                         >
                             Cancelar
                         </button>
@@ -3050,7 +3050,7 @@ export default function AdminDashboard() {
                 className="relative z-[100000] w-full max-w-md"
             >
                 {previewAvatar && (
-                    <div className="relative w-full aspect-square bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200/80">
+                    <div className="relative w-full aspect-square bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200/80 dark:border-zinc-800">
                         {previewAvatar.url ? (
                             <img
                                 src={previewAvatar.url}
@@ -3110,14 +3110,14 @@ export default function AdminDashboard() {
 
 function AdminStat({ icon, label, value, color = "text-amber-600" }: { icon: React.ReactNode, label: string, value: number, color?: string }) {
     return (
-        <div className="p-5 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors shadow-2xs flex items-center justify-between">
+        <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors shadow-2xs flex items-center justify-between">
             <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</p>
-                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">{label}</p>
+                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
                     <CountUp value={value} />
                 </p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 {icon}
             </div>
         </div>
@@ -3160,11 +3160,11 @@ function RoleSelect({
     const isDisabled = disabled || isLocked;
 
     const options = [
-        { id: 'STUDENT', name: 'Aluno', color: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-200/60' },
-        { id: 'INSTRUCTOR', name: 'Instrutor', color: 'text-blue-700', bg: 'bg-blue-50 border-blue-200/60' },
-        { id: 'ADMIN', name: 'Admin', color: 'text-purple-700', bg: 'bg-purple-50 border-purple-200/60' },
+        { id: 'STUDENT', name: 'Aluno', color: 'text-emerald-700 dark:text-emerald-300', bg: 'bg-emerald-50 border-emerald-200/60 dark:bg-emerald-500/10 dark:border-emerald-500/20' },
+        { id: 'INSTRUCTOR', name: 'Instrutor', color: 'text-blue-700 dark:text-blue-300', bg: 'bg-blue-50 border-blue-200/60 dark:bg-blue-500/10 dark:border-blue-500/20' },
+        { id: 'ADMIN', name: 'Admin', color: 'text-purple-700 dark:text-purple-300', bg: 'bg-purple-50 border-purple-200/60 dark:bg-purple-500/10 dark:border-purple-500/20' },
         ...(currentUserRole === 'SUPER_ADMIN' || value === 'SUPER_ADMIN'
-            ? [{ id: 'SUPER_ADMIN', name: 'Super Admin', color: 'text-amber-800', bg: 'bg-amber-50 border-amber-200/60' }]
+            ? [{ id: 'SUPER_ADMIN', name: 'Super Admin', color: 'text-amber-800 dark:text-amber-300', bg: 'bg-amber-50 border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20' }]
             : []
         )
     ];
@@ -3204,7 +3204,7 @@ function RoleSelect({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -4, scale: 0.98 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className="absolute z-50 top-full left-0 mt-1.5 w-36 bg-white border border-slate-200/90 rounded-xl shadow-lg overflow-hidden"
+                        className="absolute z-50 top-full left-0 mt-1.5 w-36 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden"
                     >
                         <div className="p-1 flex flex-col gap-0.5">
                             {options.map(opt => {
@@ -3216,7 +3216,7 @@ function RoleSelect({
                                         onClick={() => { onChange(opt.id); setIsOpen(false); }}
                                         className={`
                                             w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between
-                                            ${isSelected ? `${opt.bg} ${opt.color} font-semibold` : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}
+                                            ${isSelected ? `${opt.bg} ${opt.color} font-semibold` : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100'}
                                         `}
                                     >
                                         <span className="truncate">{opt.name}</span>
@@ -3263,14 +3263,14 @@ function LocationSelect({
                 onClick={() => setIsOpen(!isOpen)}
                 className={`
                     w-full h-7 flex items-center justify-between px-2 rounded-md text-xs font-medium outline-none transition-colors border
-                    ${isOpen ? 'bg-white border-amber-500 ring-2 ring-amber-500/20' : 'bg-slate-50 border-slate-200/80 hover:bg-white hover:border-slate-300'}
-                    ${isActive ? 'text-slate-800' : 'text-slate-500'}
+                    ${isOpen ? 'bg-white dark:bg-zinc-900 border-amber-500 ring-2 ring-amber-500/20' : 'bg-slate-50 dark:bg-zinc-950 border-slate-200/80 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 hover:border-slate-300 dark:hover:border-zinc-700'}
+                    ${isActive ? 'text-slate-800 dark:text-zinc-200' : 'text-slate-500 dark:text-zinc-400'}
                 `}
             >
                 <span className="truncate text-left flex-1">
                     {selectedOption ? selectedOption.name : "Global"}
                 </span>
-                <LucideChevronDown className="h-3 w-3 text-slate-400 shrink-0 ml-1" />
+                <LucideChevronDown className="h-3 w-3 text-slate-400 dark:text-zinc-500 shrink-0 ml-1" />
             </button>
 
             <AnimatePresence>
@@ -3280,13 +3280,13 @@ function LocationSelect({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -4, scale: 0.98 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className="absolute z-50 top-full right-0 mt-1.5 w-48 bg-white border border-slate-200/90 rounded-xl shadow-lg overflow-hidden"
+                        className="absolute z-50 top-full right-0 mt-1.5 w-48 bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden"
                     >
                         <div className="max-h-[220px] overflow-y-auto custom-scrollbar p-1 flex flex-col gap-0.5">
                             <button
                                 type="button"
                                 onClick={() => { onChange(null); setIsOpen(false); }}
-                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${!value ? 'bg-amber-50 text-amber-800 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${!value ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold' : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100'}`}
                             >
                                 Global
                             </button>
@@ -3297,10 +3297,10 @@ function LocationSelect({
                                         key={loc.id}
                                         type="button"
                                         onClick={() => { onChange(loc.id); setIsOpen(false); }}
-                                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${isSelected ? 'bg-amber-50 text-amber-800 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+                                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${isSelected ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold' : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100'}`}
                                     >
                                         <span className="truncate">{loc.name}</span>
-                                        {isSelected && <LucideCheck className="h-3.5 w-3.5 text-amber-600 shrink-0 ml-1" />}
+                                        {isSelected && <LucideCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 ml-1" />}
                                     </button>
                                 );
                             })}
@@ -3348,22 +3348,22 @@ function FilterSelect({
                 className={`
                     w-full lg:w-auto min-w-[130px] h-9 flex items-center justify-between px-3 rounded-lg text-xs font-medium outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-colors select-none
                     ${isActive
-                        ? 'bg-amber-50/80 border border-amber-300 text-amber-900 shadow-2xs'
+                        ? 'bg-amber-50/80 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 shadow-2xs'
                         : isOpen 
-                            ? 'bg-slate-100 border border-slate-300 text-slate-900' 
-                            : 'bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 text-slate-600'
+                            ? 'bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100' 
+                            : 'bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-900 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-300'
                     }
                 `}
             >
                 <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
-                    <div className={`shrink-0 transition-colors ${isActive ? 'text-amber-600' : 'text-slate-400'}`}>
+                    <div className={`shrink-0 transition-colors ${isActive ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-zinc-500'}`}>
                         <Icon className="h-3.5 w-3.5" />
                     </div>
                     <span className="truncate text-left flex-1">
                         {isActive && selectedOption ? selectedOption.name : placeholder}
                     </span>
                 </div>
-                <div className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-slate-900' : isActive ? 'text-amber-600' : 'text-slate-400'}`}>
+                <div className={`shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-slate-900 dark:text-zinc-100' : isActive ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-zinc-500'}`}>
                     <LucideChevronDown className="h-3 w-3" />
                 </div>
             </button>
@@ -3375,16 +3375,16 @@ function FilterSelect({
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -4, scale: 0.98 }}
                         transition={{ duration: 0.15, ease: "easeOut" }}
-                        className="absolute z-50 top-full left-0 mt-1.5 w-[200px] bg-white border border-slate-200/90 rounded-xl shadow-lg overflow-hidden"
+                        className="absolute z-50 top-full left-0 mt-1.5 w-[200px] bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden"
                     >
                         <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-1 flex flex-col gap-0.5">
                             <button
                                 type="button"
                                 onClick={() => { onChange('ALL'); setIsOpen(false); }}
-                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${value === 'ALL' ? 'bg-amber-50 text-amber-800 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${value === 'ALL' ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold' : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100'}`}
                             >
                                 <span>Todas as opções</span>
-                                {value === 'ALL' && <LucideCheck className="h-3.5 w-3.5 text-amber-600 shrink-0 ml-1" />}
+                                {value === 'ALL' && <LucideCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 ml-1" />}
                             </button>
                             {options.filter(opt => opt.id !== 'ALL').map(opt => {
                                 const isSelected = value === opt.id;
@@ -3393,10 +3393,10 @@ function FilterSelect({
                                         key={opt.id}
                                         type="button"
                                         onClick={() => { onChange(opt.id); setIsOpen(false); }}
-                                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${isSelected ? 'bg-amber-50 text-amber-800 font-semibold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}`}
+                                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${isSelected ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 font-semibold' : 'text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100'}`}
                                     >
                                         <span className="truncate">{opt.name}</span>
-                                        {isSelected && <LucideCheck className="h-3.5 w-3.5 text-amber-600 shrink-0 ml-1" />}
+                                        {isSelected && <LucideCheck className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 ml-1" />}
                                     </button>
                                 );
                             })}

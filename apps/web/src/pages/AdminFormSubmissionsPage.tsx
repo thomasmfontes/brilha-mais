@@ -328,15 +328,15 @@ export default function AdminFormSubmissionsPage() {
     > = {
         PENDING: {
             icon: <Clock className="h-5 w-5" />,
-            boxClass: 'bg-amber-50 border-amber-200/60 text-amber-600',
+            boxClass: 'bg-amber-50 border-amber-200/60 text-amber-600 dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-400',
         },
         APPROVED: {
             icon: <CheckCircle2 className="h-5 w-5" />,
-            boxClass: 'bg-emerald-50 border-emerald-200/60 text-emerald-600',
+            boxClass: 'bg-emerald-50 border-emerald-200/60 text-emerald-600 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-400',
         },
         REJECTED: {
             icon: <XCircle className="h-5 w-5" />,
-            boxClass: 'bg-rose-50 border-rose-200/60 text-rose-600',
+            boxClass: 'bg-rose-50 border-rose-200/60 text-rose-600 dark:bg-rose-500/10 dark:border-rose-500/20 dark:text-rose-400',
         },
     };
 
@@ -349,17 +349,17 @@ export default function AdminFormSubmissionsPage() {
                     <div>
                         <Link
                             to="/admin/formularios"
-                            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200/80 bg-white active:bg-slate-50 text-xs font-medium text-slate-600 shadow-2xs"
+                            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:bg-slate-50 dark:active:bg-zinc-800 text-xs font-medium text-slate-600 dark:text-zinc-300 shadow-2xs"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             <span>Formulários</span>
                         </Link>
                     </div>
                     <div className="space-y-1">
-                        <h1 className="text-xl font-bold tracking-tight text-slate-900 leading-snug line-clamp-2">
+                        <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-snug line-clamp-2">
                             {form?.title || 'Respostas do Formulário'}
                         </h1>
-                        <p className="text-xs text-slate-500 leading-relaxed">
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
                             Acompanhe as submissões em tempo real, avalie candidatos no funil de triagem e matricule alunos.
                         </p>
                     </div>
@@ -369,18 +369,18 @@ export default function AdminFormSubmissionsPage() {
                 <div className="hidden sm:flex items-start gap-3.5 min-w-0">
                     <Link
                         to="/admin/formularios"
-                        className="h-10 w-10 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors shrink-0 mt-0.5 shadow-2xs"
+                        className="h-10 w-10 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors shrink-0 mt-0.5 shadow-2xs"
                         title="Voltar aos Formulários"
                     >
                         <ArrowLeft className="h-4 w-4" />
                     </Link>
                     <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
                                 {form?.title || 'Respostas do Formulário'}
                             </h1>
                         </div>
-                        <p className="text-sm text-slate-500 mt-1">
+                        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
                             Acompanhe as submissões em tempo real, avalie candidatos no funil de triagem e matricule alunos.
                         </p>
                     </div>
@@ -391,12 +391,12 @@ export default function AdminFormSubmissionsPage() {
                         type="button"
                         disabled={exportingFormat !== null || submissions.length === 0}
                         onClick={() => handleExport('csv')}
-                        className="h-10 px-3 sm:px-3.5 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-2xs cursor-pointer"
+                        className="h-10 px-3 sm:px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-200 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-2xs cursor-pointer"
                     >
                         {exportingFormat === 'csv' ? (
-                            <Loader2 className="h-4 w-4 animate-spin text-amber-600 shrink-0" />
+                            <Loader2 className="h-4 w-4 animate-spin text-amber-600 dark:text-amber-400 shrink-0" />
                         ) : (
-                            <Download className="h-4 w-4 text-slate-400 shrink-0" />
+                            <Download className="h-4 w-4 text-slate-400 dark:text-zinc-400 shrink-0" />
                         )}
                         <span className="truncate">Exportar CSV</span>
                     </button>
@@ -405,12 +405,12 @@ export default function AdminFormSubmissionsPage() {
                         type="button"
                         disabled={exportingFormat !== null || submissions.length === 0}
                         onClick={() => handleExport('xlsx')}
-                        className="h-10 px-3 sm:px-3.5 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-2xs cursor-pointer"
+                        className="h-10 px-3 sm:px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-200 inline-flex items-center justify-center gap-2 disabled:opacity-50 transition-all shadow-2xs cursor-pointer"
                     >
                         {exportingFormat === 'xlsx' ? (
-                            <Loader2 className="h-4 w-4 animate-spin text-emerald-600 shrink-0" />
+                            <Loader2 className="h-4 w-4 animate-spin text-emerald-600 dark:text-emerald-400 shrink-0" />
                         ) : (
-                            <FileSpreadsheet className="h-4 w-4 text-emerald-600 shrink-0" />
+                            <FileSpreadsheet className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         )}
                         <span className="sm:hidden truncate">Excel (.xlsx)</span>
                         <span className="hidden sm:inline">Exportar Excel (.xlsx)</span>
@@ -441,21 +441,21 @@ export default function AdminFormSubmissionsPage() {
                     <button
                         type="button"
                         onClick={() => setStatusFilter('ALL')}
-                        className={`p-5 rounded-xl bg-white border shadow-2xs flex items-center justify-between text-left transition-all cursor-pointer ${
+                        className={`p-5 rounded-xl bg-white dark:bg-zinc-900 border shadow-2xs flex items-center justify-between text-left transition-all cursor-pointer ${
                             statusFilter === 'ALL'
-                                ? 'border-amber-400 ring-2 ring-amber-500/15'
-                                : 'border-slate-200/80 hover:border-slate-300'
+                                ? 'border-amber-400 dark:border-amber-500/60 ring-2 ring-amber-500/15'
+                                : 'border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                         }`}
                     >
                         <div className="space-y-1">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                 Total de Inscrições
                             </p>
-                            <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+                            <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
                                 <CountUp value={totalCount} />
                             </p>
                         </div>
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                             <Users className="h-5 w-5" />
                         </div>
                     </button>
@@ -471,17 +471,17 @@ export default function AdminFormSubmissionsPage() {
                                 onClick={() =>
                                     setStatusFilter((prev) => (prev === st ? 'ALL' : st))
                                 }
-                                className={`p-5 rounded-xl bg-white border shadow-2xs flex items-center justify-between text-left transition-all cursor-pointer ${
+                                className={`p-5 rounded-xl bg-white dark:bg-zinc-900 border shadow-2xs flex items-center justify-between text-left transition-all cursor-pointer ${
                                     isSelected
-                                        ? 'border-amber-400 ring-2 ring-amber-500/15'
-                                        : 'border-slate-200/80 hover:border-slate-300'
+                                        ? 'border-amber-400 dark:border-amber-500/60 ring-2 ring-amber-500/15'
+                                        : 'border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                                 }`}
                             >
                                 <div className="space-y-1 min-w-0 pr-2">
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 truncate">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400 truncate">
                                         {meta.label}
                                     </p>
-                                    <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+                                    <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
                                         <CountUp value={statusCounts[st] || 0} />
                                     </p>
                                 </div>
@@ -494,17 +494,17 @@ export default function AdminFormSubmissionsPage() {
                 </div>
 
                 {/* Segmented Tab Switcher */}
-                <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 rounded-xl border border-slate-200/60">
+                <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 dark:bg-zinc-900 rounded-xl border border-slate-200/60 dark:border-zinc-800">
                     <button
                         type="button"
                         onClick={() => setActiveTab('list')}
                         className={`px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer min-w-0 ${
                             activeTab === 'list'
-                                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                                : 'text-slate-600 hover:text-slate-900 font-medium'
+                                ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'
                         }`}
                     >
-                        <Users className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                        <Users className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                         <span className="truncate">Inscritos & Triagem</span>
                     </button>
                     <button
@@ -512,35 +512,35 @@ export default function AdminFormSubmissionsPage() {
                         onClick={() => setActiveTab('summary')}
                         className={`px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer min-w-0 ${
                             activeTab === 'summary'
-                                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                                : 'text-slate-600 hover:text-slate-900 font-medium'
+                                ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'
                         }`}
                     >
-                        <BarChart3 className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                        <BarChart3 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                         <span className="truncate">Resumo por Pergunta</span>
                     </button>
                 </div>
 
                 {activeTab === 'list' ? (
-                    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden">
                         {/* Internal Filter Header */}
-                        <div className="p-3.5 border-b border-slate-100 bg-slate-50/50">
+                        <div className="p-3.5 border-b border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60">
                             <div className="flex flex-col lg:flex-row gap-2.5 lg:items-center justify-between">
                                 <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center flex-1">
                                     <div className="relative w-full md:w-72">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                         <input
                                             type="text"
                                             value={search}
                                             onChange={(e) => setSearch(e.target.value)}
                                             placeholder="Buscar por candidato, e-mail, telefone..."
-                                            className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                            className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-8 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                                         />
                                         {search && (
                                             <button
                                                 type="button"
                                                 onClick={() => setSearch('')}
-                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 p-0.5 cursor-pointer"
                                             >
                                                 <X className="h-3.5 w-3.5" />
                                             </button>
@@ -553,7 +553,7 @@ export default function AdminFormSubmissionsPage() {
                                             setFilterFieldKey(e.target.value);
                                             setFilterFieldValue('');
                                         }}
-                                        className="w-full md:w-56 h-9 bg-white border border-slate-200/80 rounded-lg px-3 text-xs font-medium text-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                        className="w-full md:w-56 h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg px-3 text-xs font-medium text-slate-700 dark:text-zinc-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                                     >
                                         <option value="">Filtrar por pergunta de escolha...</option>
                                         {choiceFields.map((cf) => (
@@ -567,7 +567,7 @@ export default function AdminFormSubmissionsPage() {
                                         value={filterFieldValue}
                                         disabled={!filterFieldKey}
                                         onChange={(e) => setFilterFieldValue(e.target.value)}
-                                        className="w-full md:w-48 h-9 bg-white border border-slate-200/80 rounded-lg px-3 text-xs font-medium text-slate-700 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 disabled:opacity-40 outline-none transition-colors"
+                                        className="w-full md:w-48 h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg px-3 text-xs font-medium text-slate-700 dark:text-zinc-200 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 disabled:opacity-40 outline-none transition-colors"
                                     >
                                         <option value="">Todas as respostas</option>
                                         {(selectedFilterField?.options || []).map((opt) => (
@@ -584,7 +584,7 @@ export default function AdminFormSubmissionsPage() {
                                         <button
                                             type="button"
                                             onClick={resetFilters}
-                                            className="h-9 px-3 rounded-lg border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                                            className="h-9 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
                                             title="Limpar todos os filtros"
                                         >
                                             <RotateCcw className="h-3.5 w-3.5" />
@@ -594,9 +594,9 @@ export default function AdminFormSubmissionsPage() {
                                 </div>
 
                                 <div className="flex items-center justify-end shrink-0">
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
                                         Total:{' '}
-                                        <strong className="text-slate-900 font-semibold">
+                                        <strong className="text-slate-900 dark:text-zinc-100 font-semibold">
                                             {submissions.length}
                                         </strong>{' '}
                                         {submissions.length === 1 ? 'inscrição' : 'inscrições'}
@@ -609,13 +609,13 @@ export default function AdminFormSubmissionsPage() {
                         <div className="w-full overflow-x-auto custom-scrollbar">
                             <table className="w-full text-left min-w-[920px]">
                                 <thead>
-                                    <tr className="border-b border-slate-200/80 text-xs font-semibold text-slate-600 bg-slate-50/75">
+                                    <tr className="border-b border-slate-200/80 dark:border-zinc-800 text-xs font-semibold text-slate-600 dark:text-zinc-400 bg-slate-50/75 dark:bg-zinc-950/60">
                                         <th className="px-5 py-3 w-10">
                                             <input
                                                 type="checkbox"
                                                 checked={allVisibleSelected}
                                                 onChange={toggleSelectAll}
-                                                className="rounded border-slate-300 text-amber-500 focus:ring-amber-500"
+                                                className="rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-amber-500 focus:ring-amber-500"
                                             />
                                         </th>
                                         <th className="px-5 py-3">Candidato</th>
@@ -631,7 +631,7 @@ export default function AdminFormSubmissionsPage() {
                                         [0, 1, 2].map((idx) => (
                                             <tr
                                                 key={`sub-skeleton-${idx}`}
-                                                className="border-b border-slate-100 last:border-0"
+                                                className="border-b border-slate-100 dark:border-zinc-800 last:border-0"
                                             >
                                                 <td className="px-5 py-3.5">
                                                     <Skeleton className="h-4 w-4" variant="rounded" />
@@ -668,13 +668,13 @@ export default function AdminFormSubmissionsPage() {
                                     ) : submissions.length === 0 ? (
                                         <tr>
                                             <td colSpan={7} className="p-12 text-center">
-                                                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                                                <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                                                     <Users className="w-6 h-6" />
                                                 </div>
-                                                <h3 className="text-sm font-semibold text-slate-900">
+                                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                                                     Nenhuma inscrição encontrada
                                                 </h3>
-                                                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                                                <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-sm mx-auto mt-1">
                                                     {totalCount === 0
                                                         ? 'Compartilhe o link público do formulário com os candidatos para começar a receber respostas.'
                                                         : 'Nenhuma resposta encontrada para os filtros selecionados. Tente limpar os filtros.'}
@@ -683,7 +683,7 @@ export default function AdminFormSubmissionsPage() {
                                                     <button
                                                         type="button"
                                                         onClick={resetFilters}
-                                                        className="mt-4 h-9 px-4 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer transition-colors"
+                                                        className="mt-4 h-9 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-200 cursor-pointer transition-colors"
                                                     >
                                                         Limpar filtros
                                                     </button>
@@ -702,14 +702,14 @@ export default function AdminFormSubmissionsPage() {
                                             return (
                                                 <tr
                                                     key={sub.id}
-                                                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors"
+                                                    className="border-b border-slate-100 dark:border-zinc-800 last:border-0 hover:bg-slate-50/60 dark:hover:bg-zinc-800/40 transition-colors"
                                                 >
                                                     <td className="px-5 py-3.5">
                                                         <input
                                                             type="checkbox"
                                                             checked={checked}
                                                             onChange={() => toggleSelectOne(sub.id)}
-                                                            className="rounded border-slate-300 text-amber-500 focus:ring-amber-500"
+                                                            className="rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-amber-500 focus:ring-amber-500"
                                                         />
                                                     </td>
                                                     <td className="px-5 py-3.5">
@@ -718,23 +718,23 @@ export default function AdminFormSubmissionsPage() {
                                                             onClick={() => openDetailModal(sub)}
                                                             className="text-left flex items-center gap-3 group cursor-pointer"
                                                         >
-                                                            <div className="h-9 w-9 rounded-full bg-slate-100 border border-slate-200/80 flex items-center justify-center font-medium text-xs text-slate-600 shrink-0 shadow-2xs group-hover:border-amber-400 transition-colors">
+                                                            <div className="h-9 w-9 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 shrink-0 shadow-2xs group-hover:border-amber-400 transition-colors">
                                                                 {getInitials(sub.respondentName)}
                                                             </div>
                                                             <div className="min-w-0">
-                                                                <p className="font-semibold text-slate-900 group-hover:text-amber-600 transition-colors truncate text-xs sm:text-sm">
+                                                                <p className="font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate text-xs sm:text-sm">
                                                                     {sub.respondentName || 'Candidato sem nome'}
                                                                 </p>
                                                                 {sub.respondentEmail && (
-                                                                    <p className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5 truncate">
-                                                                        <Mail className="h-3 w-3 text-slate-400 shrink-0" />
+                                                                    <p className="text-[11px] text-slate-400 dark:text-zinc-500 flex items-center gap-1 mt-0.5 truncate">
+                                                                        <Mail className="h-3 w-3 text-slate-400 dark:text-zinc-500 shrink-0" />
                                                                         <span>{sub.respondentEmail}</span>
                                                                     </p>
                                                                 )}
                                                             </div>
                                                         </button>
                                                     </td>
-                                                    <td className="px-5 py-3.5 text-xs text-slate-600">
+                                                    <td className="px-5 py-3.5 text-xs text-slate-600 dark:text-zinc-300">
                                                         {sub.respondentPhone ? (
                                                             <div className="flex items-center gap-2">
                                                                 <span>{formatPhoneMask(sub.respondentPhone)}</span>
@@ -743,18 +743,18 @@ export default function AdminFormSubmissionsPage() {
                                                                         href={`https://wa.me/55${phoneDigits}`}
                                                                         target="_blank"
                                                                         rel="noreferrer"
-                                                                        className="p-1 rounded-lg hover:bg-emerald-50 text-slate-400 hover:text-emerald-600 transition-colors"
+                                                                        className="p-1 rounded-lg hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                                                                         title="Abrir conversa no WhatsApp"
                                                                     >
-                                                                        <MessageCircle className="h-3.5 w-3.5 text-emerald-600" />
+                                                                        <MessageCircle className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                                                                     </a>
                                                                 )}
                                                             </div>
                                                         ) : (
-                                                            <span className="text-slate-400">—</span>
+                                                            <span className="text-slate-400 dark:text-zinc-600">—</span>
                                                         )}
                                                     </td>
-                                                    <td className="px-5 py-3.5 text-xs text-slate-500 whitespace-nowrap">
+                                                    <td className="px-5 py-3.5 text-xs text-slate-500 dark:text-zinc-400 whitespace-nowrap">
                                                         {new Date(sub.createdAt).toLocaleDateString('pt-BR', {
                                                             day: '2-digit',
                                                             month: '2-digit',
@@ -772,7 +772,7 @@ export default function AdminFormSubmissionsPage() {
                                                                     e.target.value as FormTriageStatus,
                                                                 )
                                                             }
-                                                            className={`h-8 px-2.5 rounded-full border text-xs font-semibold focus:outline-none cursor-pointer shadow-2xs ${statusMeta.badgeClass}`}
+                                                            className={`h-8 px-2.5 rounded-full border text-xs font-semibold focus:outline-none cursor-pointer shadow-2xs dark:bg-zinc-950 ${statusMeta.badgeClass}`}
                                                         >
                                                             {(
                                                                 Object.keys(
@@ -787,7 +787,7 @@ export default function AdminFormSubmissionsPage() {
                                                     </td>
                                                     <td className="px-5 py-3.5 text-xs">
                                                         {sub.enrolledAt ? (
-                                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-semibold shadow-2xs">
+                                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold shadow-2xs">
                                                                 <CheckCircle2 className="h-3.5 w-3.5" />
                                                                 <span>{sub.enrolledTurma?.name || 'Pré-matriculado'}</span>
                                                             </span>
@@ -795,7 +795,7 @@ export default function AdminFormSubmissionsPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openEnrollModal([sub.id])}
-                                                                className="text-xs text-slate-500 hover:text-amber-700 font-semibold hover:underline cursor-pointer"
+                                                                className="text-xs text-slate-500 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 font-semibold hover:underline cursor-pointer"
                                                             >
                                                                 + Matricular
                                                             </button>
@@ -806,7 +806,7 @@ export default function AdminFormSubmissionsPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openDetailModal(sub)}
-                                                                className="h-8 px-3 rounded-xl border border-slate-200/80 bg-white hover:bg-amber-50 text-slate-600 hover:text-amber-700 hover:border-amber-300 text-xs font-medium inline-flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+                                                                className="h-8 px-3 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-600 dark:text-zinc-300 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-500/30 text-xs font-medium inline-flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
                                                             >
                                                                 <Eye className="h-3.5 w-3.5" />
                                                                 <span>Ver</span>
@@ -815,7 +815,7 @@ export default function AdminFormSubmissionsPage() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setDeleteTarget(sub)}
-                                                                    className="w-8 h-8 rounded-xl bg-white hover:bg-red-50 text-slate-500 hover:text-red-600 border border-slate-200/80 hover:border-red-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer"
+                                                                    className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 border border-slate-200/80 dark:border-zinc-800 hover:border-red-300 dark:hover:border-red-500/30 flex items-center justify-center transition-all shadow-2xs cursor-pointer"
                                                                 >
                                                                     <Trash2 className="w-4 h-4" />
                                                                 </button>
@@ -834,20 +834,20 @@ export default function AdminFormSubmissionsPage() {
                     /* Summary Tab */
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
                         {fieldSummaries.length === 0 ? (
-                            <div className="col-span-full bg-white border border-slate-200/80 rounded-2xl p-12 text-center text-sm text-slate-500 shadow-2xs">
+                            <div className="col-span-full bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-12 text-center text-sm text-slate-500 dark:text-zinc-400 shadow-2xs">
                                 Este formulário ainda não possui perguntas de múltipla escolha com respostas para compor gráficos.
                             </div>
                         ) : (
                             fieldSummaries.map((summary) => (
                                 <div
                                     key={summary.fieldId}
-                                    className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4"
+                                    className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4"
                                 >
-                                    <div className="flex items-start justify-between gap-3 pb-2 border-b border-slate-100">
-                                        <h3 className="text-sm font-bold text-slate-900">
+                                    <div className="flex items-start justify-between gap-3 pb-2 border-b border-slate-100 dark:border-zinc-800">
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-zinc-100">
                                             {summary.label}
                                         </h3>
-                                        <span className="text-xs font-semibold text-slate-500 shrink-0 bg-slate-100 px-2 py-0.5 rounded-md">
+                                        <span className="text-xs font-semibold text-slate-500 dark:text-zinc-400 shrink-0 bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
                                             {summary.totalResponses} {summary.totalResponses === 1 ? 'resposta' : 'respostas'}
                                         </span>
                                     </div>
@@ -856,14 +856,14 @@ export default function AdminFormSubmissionsPage() {
                                         {summary.options.map((opt) => (
                                             <div key={opt.option} className="space-y-1.5">
                                                 <div className="flex items-center justify-between text-xs">
-                                                    <span className="font-semibold text-slate-700 truncate pr-3">
+                                                    <span className="font-semibold text-slate-700 dark:text-zinc-200 truncate pr-3">
                                                         {opt.option}
                                                     </span>
-                                                    <span className="text-slate-500 shrink-0 tabular-nums font-mono">
+                                                    <span className="text-slate-500 dark:text-zinc-400 shrink-0 tabular-nums font-mono">
                                                         {opt.count} ({opt.percentage}%)
                                                     </span>
                                                 </div>
-                                                <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                                                <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
                                                     <div
                                                         className="h-full rounded-full bg-amber-500 transition-all duration-300"
                                                         style={{ width: `${opt.percentage}%` }}
@@ -886,18 +886,18 @@ export default function AdminFormSubmissionsPage() {
                 className="relative z-[100000] w-full max-w-3xl max-h-[92vh] flex flex-col"
             >
                 {activeSubmission && form && (
-                    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+                    <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
                         {/* Header */}
-                        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0 bg-slate-50/70">
+                        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-4 shrink-0 bg-slate-50/70 dark:bg-zinc-950/60">
                             <div className="flex items-center gap-3 min-w-0">
-                                <div className="h-10 w-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center font-bold text-sm text-amber-700 shrink-0">
+                                <div className="h-10 w-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center font-bold text-sm text-amber-700 dark:text-amber-300 shrink-0">
                                     {getInitials(activeSubmission.respondentName)}
                                 </div>
                                 <div className="min-w-0">
-                                    <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+                                    <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 truncate">
                                         {activeSubmission.respondentName || 'Candidato sem nome'}
                                     </h2>
-                                    <p className="text-xs text-slate-500 truncate">
+                                    <p className="text-xs text-slate-500 dark:text-zinc-400 truncate">
                                         {activeSubmission.respondentEmail || 'Sem e-mail'} · Enviado em{' '}
                                         {new Date(activeSubmission.createdAt).toLocaleString('pt-BR')}
                                     </p>
@@ -912,7 +912,7 @@ export default function AdminFormSubmissionsPage() {
                                         activeIndex > 0 &&
                                         openDetailModal(submissions[activeIndex - 1])
                                     }
-                                    className="h-8 w-8 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 disabled:opacity-40 transition-colors"
+                                    className="h-8 w-8 rounded-lg border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 disabled:opacity-40 transition-colors"
                                     title="Inscrição anterior"
                                 >
                                     <ChevronLeft className="h-4 w-4" />
@@ -927,7 +927,7 @@ export default function AdminFormSubmissionsPage() {
                                         activeIndex < submissions.length - 1 &&
                                         openDetailModal(submissions[activeIndex + 1])
                                     }
-                                    className="h-8 w-8 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 disabled:opacity-40 transition-colors"
+                                    className="h-8 w-8 rounded-lg border border-slate-200 dark:border-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 disabled:opacity-40 transition-colors"
                                     title="Próxima inscrição"
                                 >
                                     <ChevronRight className="h-4 w-4" />
@@ -935,7 +935,7 @@ export default function AdminFormSubmissionsPage() {
                                 <button
                                     type="button"
                                     onClick={() => setActiveSubmission(null)}
-                                    className="h-8 w-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center ml-1 transition-colors"
+                                    className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-400 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center ml-1 transition-colors"
                                 >
                                     <X className="h-4 w-4" />
                                 </button>
@@ -943,12 +943,12 @@ export default function AdminFormSubmissionsPage() {
                         </div>
 
                         {/* Body */}
-                        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 bg-[#FAFAF9]">
+                        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 bg-[#FAFAF9] dark:bg-zinc-950">
                             {/* Triage Decision Card */}
-                            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                            <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-2xs">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
                                     <div className="space-y-1">
-                                        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
+                                        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400 block">
                                             Status no Funil de Triagem
                                         </label>
                                         <select
@@ -956,7 +956,7 @@ export default function AdminFormSubmissionsPage() {
                                             onChange={(e) =>
                                                 setModalStatus(e.target.value as FormTriageStatus)
                                             }
-                                            className="h-10 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                            className="h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                         >
                                             {(
                                                 Object.keys(
@@ -972,7 +972,7 @@ export default function AdminFormSubmissionsPage() {
 
                                     <div className="flex items-center gap-2">
                                         {activeSubmission.enrolledAt ? (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-700 shadow-2xs">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-300 shadow-2xs">
                                                 <CheckCircle2 className="h-4 w-4" />
                                                 Pré-matriculado
                                                 {activeSubmission.enrolledTurma?.name
@@ -985,7 +985,7 @@ export default function AdminFormSubmissionsPage() {
                                                 onClick={() =>
                                                     openEnrollModal([activeSubmission.id])
                                                 }
-                                                className="h-10 px-4 rounded-xl border border-slate-200/80 bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-700 hover:border-amber-300 text-xs font-medium inline-flex items-center gap-2 shadow-2xs transition-colors cursor-pointer"
+                                                className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-700 dark:text-zinc-200 hover:text-amber-700 dark:hover:text-amber-300 hover:border-amber-300 dark:hover:border-amber-500/30 text-xs font-medium inline-flex items-center gap-2 shadow-2xs transition-colors cursor-pointer"
                                             >
                                                 <GraduationCap className="h-4 w-4" />
                                                 <span>Pré-matricular Aluno</span>
@@ -995,7 +995,7 @@ export default function AdminFormSubmissionsPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
+                                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400 block">
                                         Anotações Internas da Coordenação
                                     </label>
                                     <textarea
@@ -1003,7 +1003,7 @@ export default function AdminFormSubmissionsPage() {
                                         value={modalNotes}
                                         onChange={(e) => setModalNotes(e.target.value)}
                                         placeholder="Registre observações da entrevista, alinhamento vocacional ou motivos da decisão..."
-                                        className="w-full rounded-xl border border-slate-200/90 px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                        className="w-full rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-xs text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                     />
                                 </div>
 
@@ -1043,12 +1043,12 @@ export default function AdminFormSubmissionsPage() {
                                 return (
                                     <div
                                         key={sec.id || sec.title}
-                                        className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-2xs"
+                                        className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xs"
                                     >
-                                        <div className="px-5 py-3 bg-slate-50/80 border-b border-slate-100 text-xs font-bold text-slate-800">
+                                        <div className="px-5 py-3 bg-slate-50/80 dark:bg-zinc-800/60 border-b border-slate-100 dark:border-zinc-800 text-xs font-bold text-slate-800 dark:text-zinc-200">
                                             {sec.title}
                                         </div>
-                                        <div className="divide-y divide-slate-100">
+                                        <div className="divide-y divide-slate-100 dark:divide-zinc-800">
                                             {nonInfoFields.map((field) => {
                                                 const entry =
                                                     activeSubmission.answers?.[field.key];
@@ -1058,10 +1058,10 @@ export default function AdminFormSubmissionsPage() {
                                                         key={field.key}
                                                         className="px-5 py-3.5 space-y-1"
                                                     >
-                                                        <p className="text-xs font-medium text-slate-500">
+                                                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
                                                             {field.label}
                                                         </p>
-                                                        <p className="text-sm font-semibold text-slate-900 whitespace-pre-wrap leading-relaxed">
+                                                        <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100 whitespace-pre-wrap leading-relaxed">
                                                             {formatAnswerPreview(
                                                                 entry,
                                                                 field.type,
@@ -1085,17 +1085,17 @@ export default function AdminFormSubmissionsPage() {
                 onClose={() => !isEnrolling && setIsEnrollModalOpen(false)}
                 className="relative z-[100000] w-full max-w-md"
             >
-                <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xl p-6 sm:p-7 space-y-6">
-                    <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xl p-6 sm:p-7 space-y-6">
+                    <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <GraduationCap className="h-5 w-5" />
                             </div>
                             <div>
-                                <h2 className="text-lg font-bold text-slate-900">
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                                     Pré-matricular Alunos
                                 </h2>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     {enrollTargetIds.length}{' '}
                                     {enrollTargetIds.length === 1
                                         ? 'inscrição selecionada'
@@ -1106,20 +1106,20 @@ export default function AdminFormSubmissionsPage() {
                         <button
                             type="button"
                             onClick={() => setIsEnrollModalOpen(false)}
-                            className="h-8 w-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors"
+                            className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-400 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center transition-colors"
                         >
                             <X className="h-4 w-4" />
                         </button>
                     </div>
 
                     <div className="space-y-2">
-                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                             Vincular à Turma (Opcional)
                         </label>
                         <select
                             value={selectedTurmaId}
                             onChange={(e) => setSelectedTurmaId(e.target.value)}
-                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                            className="w-full h-11 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-100 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                         >
                             <option value="">Sem vínculo imediato de Turma</option>
                             {turmas.map((t) => (
@@ -1129,17 +1129,17 @@ export default function AdminFormSubmissionsPage() {
                                 </option>
                             ))}
                         </select>
-                        <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed pt-1">
                             Ao confirmar, o status será marcado como <strong>Aprovado</strong>. Quando o aluno fizer login na plataforma com seu e-mail, ele já encontrará seu perfil vinculado à Turma e ao Polo selecionados.
                         </p>
                     </div>
 
-                    <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+                    <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-zinc-800">
                         <button
                             type="button"
                             disabled={isEnrolling}
                             onClick={() => setIsEnrollModalOpen(false)}
-                            className="h-10 px-4 rounded-xl border border-slate-200/90 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                            className="h-10 px-4 rounded-xl border border-slate-200/90 dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors"
                         >
                             Cancelar
                         </button>

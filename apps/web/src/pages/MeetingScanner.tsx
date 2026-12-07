@@ -107,23 +107,23 @@ export default function MeetingScanner() {
             <div className="flex items-center gap-3.5">
                 <Link
                     to="/dashboard"
-                    className="p-2.5 rounded-xl bg-white border border-zinc-200/80 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 transition-colors shadow-2xs"
+                    className="p-2.5 rounded-xl bg-white border border-zinc-200/80 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
                     title="Voltar ao início"
                 >
                     <ChevronLeft className="h-5 w-5" />
                 </Link>
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900">
+                    <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                         Marcar Presença
                     </h1>
-                    <p className="text-xs sm:text-sm text-zinc-500 mt-0.5">
+                    <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
                         Aponte a câmera para o QR Code projetado pelo instrutor
                     </p>
                 </div>
             </div>
 
             {/* Main Scanner Container */}
-            <div className="bg-white rounded-2xl border border-zinc-200/80 shadow-xs overflow-hidden">
+            <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-xs overflow-hidden">
                 <AnimatePresence mode="wait">
                     {isLoading ? (
                         <motion.div 
@@ -135,8 +135,8 @@ export default function MeetingScanner() {
                         >
                             <LoadingSpinner size="lg" />
                             <div>
-                                <p className="text-sm font-semibold text-zinc-900">Validando presença...</p>
-                                <p className="text-xs text-zinc-500 mt-0.5">Aguarde um instante enquanto confirmamos seu registro.</p>
+                                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Validando presença...</p>
+                                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Aguarde um instante enquanto confirmamos seu registro.</p>
                             </div>
                         </motion.div>
                     ) : result === 'success' ? (
@@ -146,11 +146,11 @@ export default function MeetingScanner() {
                             animate={{ opacity: 1, scale: 1 }}
                             className="py-14 px-6 sm:px-10 flex flex-col items-center text-center"
                         >
-                            <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-5 border border-emerald-200/60 shadow-2xs">
+                            <div className="w-16 h-16 bg-emerald-50 text-emerald-600 border-emerald-200/60 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 rounded-2xl flex items-center justify-center mb-5 border shadow-2xs">
                                 <CheckCircle2 className="h-8 w-8" />
                             </div>
-                            <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 mb-2">Presença Confirmada!</h2>
-                            <p className="text-xs sm:text-sm text-zinc-500 max-w-sm leading-relaxed mb-8">
+                            <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">Presença Confirmada!</h2>
+                            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-sm leading-relaxed mb-8">
                                 {(() => {
                                     const translations: Record<string, string> = {
                                         'Presence confirmed successfully': 'Sua presença foi registrada com sucesso nesta aula. Bom aprendizado!'
@@ -172,11 +172,11 @@ export default function MeetingScanner() {
                             animate={{ opacity: 1, scale: 1 }}
                             className="py-14 px-6 sm:px-10 flex flex-col items-center text-center"
                         >
-                            <div className="w-16 h-16 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mb-5 border border-red-200/60 shadow-2xs">
+                            <div className="w-16 h-16 bg-red-50 text-red-600 border-red-200/60 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20 rounded-2xl flex items-center justify-center mb-5 border shadow-2xs">
                                 <XCircle className="h-8 w-8" />
                             </div>
-                            <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 mb-2">Não foi possível validar</h2>
-                            <p className="text-xs sm:text-sm text-zinc-500 max-w-sm leading-relaxed mb-8">
+                            <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50 mb-2">Não foi possível validar</h2>
+                            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-sm leading-relaxed mb-8">
                                 {(() => {
                                     const translations: Record<string, string> = {
                                         'Invalid QR Code': 'Este QR Code não é válido ou já expirou.',
@@ -192,7 +192,7 @@ export default function MeetingScanner() {
                             </p>
                             <button 
                                 onClick={handleRetry} 
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-semibold text-white bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-semibold text-white bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
                             >
                                 <RefreshCw className="w-4 h-4" />
                                 <span>Tentar novamente</span>
@@ -233,11 +233,11 @@ export default function MeetingScanner() {
                                 </div>
                             </div>
 
-                            <div className="p-4 bg-zinc-50 border-t border-zinc-200/70 flex items-center gap-3">
-                                <div className="h-8 w-8 rounded-lg bg-white border border-zinc-200/80 flex items-center justify-center text-zinc-500 shrink-0">
+                            <div className="p-4 bg-zinc-50 border-t border-zinc-200/70 dark:bg-zinc-950/60 dark:border-zinc-800 flex items-center gap-3">
+                                <div className="h-8 w-8 rounded-lg bg-white border border-zinc-200/80 dark:bg-zinc-900 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 shrink-0">
                                     <Info className="h-4 w-4" />
                                 </div>
-                                <p className="text-xs text-zinc-500 leading-relaxed">
+                                <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
                                     Mantenha o código centralizado dentro do quadrado para leitura instantânea.
                                 </p>
                             </div>

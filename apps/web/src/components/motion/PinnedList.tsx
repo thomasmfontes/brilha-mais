@@ -50,10 +50,10 @@ export function PinnedList<T>({
             <div className="space-y-8">
                 {pinnedItems.length > 0 && (
                     <section className="space-y-3.5">
-                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
-                            <LucidePin className="w-3.5 h-3.5 fill-amber-500 text-amber-600" />
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                            <LucidePin className="w-3.5 h-3.5 fill-amber-500 text-amber-600 dark:text-amber-400" />
                             <span>{pinnedTitle}</span>
-                            <span className="text-[11px] font-medium text-amber-600/80">
+                            <span className="text-[11px] font-medium text-amber-600/80 dark:text-amber-400/80">
                                 ({pinnedItems.length})
                             </span>
                         </div>
@@ -79,7 +79,7 @@ export function PinnedList<T>({
 
                 <section className="space-y-3.5">
                     {pinnedItems.length > 0 && (
-                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
                             <span>{unpinnedTitle}</span>
                         </div>
                     )}

@@ -143,11 +143,11 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
     return (
         <PortalModal isOpen={isOpen} onClose={onClose} className="relative z-[100000] w-full max-w-md">
-            <div className="relative w-full bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl flex flex-col max-h-[85vh] overflow-hidden text-left">
+            <div className="relative w-full bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl flex flex-col max-h-[85vh] overflow-hidden text-left">
                 {/* Close Button */}
                 <button 
                     onClick={onClose}
-                    className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors z-20"
+                    className="absolute top-5 right-5 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:text-zinc-500 dark:hover:text-zinc-200 dark:hover:bg-zinc-800 transition-colors z-20"
                     aria-label="Fechar"
                 >
                     <LucideX className="h-5 w-5" />
@@ -155,14 +155,14 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
 
                 {/* Header */}
                 <div className="flex items-start gap-3.5 mb-6 pr-8">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                         <LucideFingerprint className="h-5 w-5" />
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold tracking-tight text-slate-900 leading-tight">
+                        <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-zinc-100 leading-tight">
                             Biometria & Face ID
                         </h2>
-                        <p className="text-xs text-slate-500 mt-1">
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
                             Dispositivos autorizados para login instantâneo.
                         </p>
                     </div>
@@ -172,11 +172,11 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                 <div className="flex-1 overflow-y-auto pr-1 space-y-4 mb-6">
                     <div className="space-y-2.5">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                                 Dispositivos Salvos
                             </h3>
                             {credentials.length > 0 && (
-                                <span className="text-xs text-slate-400">
+                                <span className="text-xs text-slate-400 dark:text-zinc-500">
                                     {credentials.length} {credentials.length === 1 ? 'dispositivo' : 'dispositivos'}
                                 </span>
                             )}
@@ -185,17 +185,17 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                         {isLoading ? (
                             <div className="py-12 flex flex-col items-center justify-center gap-2">
                                 <LucideLoader2 className="h-5 w-5 text-amber-500 animate-spin" />
-                                <p className="text-xs text-slate-400">Carregando credenciais...</p>
+                                <p className="text-xs text-slate-400 dark:text-zinc-500">Carregando credenciais...</p>
                             </div>
                         ) : credentials.length === 0 ? (
-                            <div className="border border-dashed border-slate-200 rounded-xl p-6 text-center bg-slate-50/50">
-                                <div className="h-10 w-10 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center text-slate-400 mx-auto mb-2.5 shadow-sm">
-                                    <LucideFingerprint className="h-5 w-5 text-slate-300" />
+                            <div className="border border-dashed border-slate-200 dark:border-zinc-800 rounded-xl p-6 text-center bg-slate-50/50 dark:bg-zinc-950/50">
+                                <div className="h-10 w-10 rounded-lg bg-white border border-slate-200/80 dark:bg-zinc-900 dark:border-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-2.5 shadow-sm">
+                                    <LucideFingerprint className="h-5 w-5 text-slate-300 dark:text-zinc-600" />
                                 </div>
-                                <p className="text-xs font-medium text-slate-700">
+                                <p className="text-xs font-medium text-slate-700 dark:text-zinc-200">
                                     Nenhum dispositivo cadastrado
                                 </p>
-                                <p className="text-[11px] text-slate-400 mt-1 max-w-[240px] mx-auto leading-relaxed">
+                                <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1 max-w-[240px] mx-auto leading-relaxed">
                                     Cadastre a biometria deste dispositivo para acessar a plataforma sem digitar senhas.
                                 </p>
                             </div>
@@ -209,17 +209,17 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                             initial={{ opacity: 0, y: 6 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0, scale: 0.95 }}
-                                            className="p-3 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors flex items-center justify-between group"
+                                            className="p-3 rounded-xl bg-white dark:bg-zinc-950/60 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors flex items-center justify-between group"
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
-                                                <div className="h-9 w-9 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-500 group-hover:text-amber-600 group-hover:bg-amber-50 group-hover:border-amber-200/60 transition-colors shrink-0">
+                                                <div className="h-9 w-9 rounded-lg bg-slate-50 border border-slate-200/60 dark:bg-zinc-800/80 dark:border-zinc-700/60 flex items-center justify-center text-slate-500 dark:text-zinc-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 group-hover:border-amber-200/60 dark:group-hover:border-amber-500/20 transition-colors shrink-0">
                                                     <LucideFingerprint className="h-4 w-4" />
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="font-medium text-sm text-slate-900 truncate">
+                                                    <p className="font-medium text-sm text-slate-900 dark:text-zinc-100 truncate">
                                                         {cred.name || cred.deviceName || "Chave de Acesso"}
                                                     </p>
-                                                    <p className="text-xs text-slate-400 mt-0.5">
+                                                    <p className="text-xs text-slate-400 dark:text-zinc-500 mt-0.5">
                                                         {cred.createdAt 
                                                             ? `Adicionado em ${new Date(cred.createdAt).toLocaleDateString("pt-BR", {
                                                                 day: "2-digit",
@@ -234,7 +234,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                             <button
                                                 onClick={() => handleDelete(cred.id)}
                                                 disabled={deletingId !== null}
-                                                className="p-2 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-500 transition-colors active:scale-95 disabled:opacity-50"
+                                                className="p-2 rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-500 dark:text-zinc-500 dark:hover:bg-red-500/10 dark:hover:text-red-400 transition-colors active:scale-95 disabled:opacity-50"
                                                 title="Excluir Chave"
                                             >
                                                 {deletingId === cred.id ? (
@@ -272,7 +272,7 @@ export default function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             )}
                         </button>
                     ) : (
-                        <div className="w-full py-3 px-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 text-xs text-center font-medium">
+                        <div className="w-full py-3 px-4 rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 text-xs text-center font-medium">
                             Dispositivo incompatível com WebAuthn
                         </div>
                     )}

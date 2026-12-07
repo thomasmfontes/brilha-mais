@@ -178,7 +178,7 @@ export default function InstructorMeetings() {
                 {/* Stats Skeleton */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {[1, 2, 3].map(i => (
-                        <div key={i} className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
+                        <div key={i} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
                             <Skeleton className="h-9 w-9" variant="rounded" />
                             <div className="space-y-1.5 flex-1">
                                 <Skeleton className="h-3 w-20" variant="rectangle" />
@@ -193,7 +193,7 @@ export default function InstructorMeetings() {
                     <Skeleton className="h-4 w-36" variant="rectangle" />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {[1, 2, 3, 4].map(i => (
-                            <div key={i} className="bg-white border border-slate-200/80 rounded-2xl p-5 h-44 flex flex-col justify-between">
+                            <div key={i} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 h-44 flex flex-col justify-between">
                                 <div className="flex justify-between items-start">
                                     <div className="space-y-2">
                                         <Skeleton className="h-3 w-24" variant="rectangle" />
@@ -220,18 +220,18 @@ export default function InstructorMeetings() {
                 <div className="flex items-center gap-3">
                     <Link
                         to="/instructor"
-                        className="h-9 w-9 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-50 flex items-center justify-center transition-colors shadow-2xs shrink-0"
+                        className="h-9 w-9 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center transition-colors shadow-2xs shrink-0"
                         title="Voltar ao Painel"
                     >
                         <LucideChevronLeft className="h-4 w-4" />
                     </Link>
                     <div>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-0.5">
+                        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mb-0.5">
                             <span>Administração</span>
                             <span>/</span>
-                            <span className="text-amber-600 font-medium">Chamadas Presenciais</span>
+                            <span className="text-amber-600 dark:text-amber-400 font-medium">Chamadas Presenciais</span>
                         </div>
-                        <h1 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">
+                        <h1 className="text-xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight leading-snug">
                             {turma?.name || 'Carregando...'}
                         </h1>
                     </div>
@@ -248,31 +248,31 @@ export default function InstructorMeetings() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
-                    <div className="h-9 w-9 rounded-lg bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
+                    <div className="h-9 w-9 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                         <LucideUsers className="h-4 w-4" />
                     </div>
                     <div>
-                        <p className="text-xs font-medium text-slate-500">Alunos na Turma</p>
-                        <p className="text-xl font-bold tracking-tight text-slate-900">{studentCount}</p>
+                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Alunos na Turma</p>
+                        <p className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">{studentCount}</p>
                     </div>
                 </div>
-                <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
-                    <div className="h-9 w-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
+                    <div className="h-9 w-9 rounded-lg bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-700 dark:text-zinc-300 shrink-0">
                         <LucideQrCode className="h-4 w-4" />
                     </div>
                     <div>
-                        <p className="text-xs font-medium text-slate-500">Total de Encontros</p>
-                        <p className="text-xl font-bold tracking-tight text-slate-900">{meetings.length}</p>
+                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Total de Encontros</p>
+                        <p className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">{meetings.length}</p>
                     </div>
                 </div>
-                <div className="bg-white border border-slate-200/80 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
-                    <div className="h-9 w-9 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700 shrink-0">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 p-4 rounded-xl shadow-2xs flex items-center gap-3.5">
+                    <div className="h-9 w-9 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
                         <LucideCheckCircle2 className="h-4 w-4" />
                     </div>
                     <div>
-                        <p className="text-xs font-medium text-slate-500">Presença Média</p>
-                        <p className="text-xl font-bold tracking-tight text-slate-900">
+                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Presença Média</p>
+                        <p className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
                             {meetings.length > 0 && studentCount > 0
                                 ? Math.round((meetings.reduce((acc, m) => acc + (m._count?.attendances || 0), 0) / (meetings.length * studentCount)) * 100)
                                 : 0}%
@@ -285,24 +285,24 @@ export default function InstructorMeetings() {
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h2 className="text-sm font-semibold text-slate-900">Histórico de Chamadas</h2>
-                        <p className="text-xs text-slate-500 mt-0.5">Sessões e registros de presenças</p>
+                        <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Histórico de Chamadas</h2>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Sessões e registros de presenças</p>
                     </div>
                     {meetings.length > 0 && (
-                        <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                        <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2.5 py-1 rounded-lg">
                             {meetings.length} {meetings.length === 1 ? 'encontro' : 'encontros'}
                         </span>
                     )}
                 </div>
 
                 {meetings.length === 0 ? (
-                    <div className="bg-white border border-dashed border-slate-200 rounded-2xl p-12 text-center space-y-3">
-                        <div className="h-12 w-12 bg-slate-50 rounded-xl flex items-center justify-center mx-auto text-slate-400">
+                    <div className="bg-white dark:bg-zinc-900 border border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl p-12 text-center space-y-3">
+                        <div className="h-12 w-12 bg-slate-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center mx-auto text-slate-400 dark:text-zinc-500">
                             <LucideQrCode className="h-6 w-6" />
                         </div>
                         <div>
-                            <p className="text-slate-900 font-semibold text-sm">Nenhum encontro criado</p>
-                            <p className="text-slate-500 text-xs mt-0.5">
+                            <p className="text-slate-900 dark:text-zinc-100 font-semibold text-sm">Nenhum encontro criado</p>
+                            <p className="text-slate-500 dark:text-zinc-400 text-xs mt-0.5">
                                 {userRole === 'ADMIN' || userRole === 'SUPER_ADMIN' 
                                     ? "Crie seu primeiro encontro para começar a registrar presenças." 
                                     : "Aguarde a criação de um encontro por um administrador."}
@@ -320,12 +320,12 @@ export default function InstructorMeetings() {
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {meetings.map((meeting) => (
-                            <div key={meeting.id} className="group bg-white border border-slate-200/80 hover:border-slate-300 rounded-2xl p-5 transition-all shadow-2xs flex flex-col justify-between gap-4">
+                            <div key={meeting.id} className="group bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 rounded-2xl p-5 transition-all shadow-2xs flex flex-col justify-between gap-4">
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2">
                                             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                                            <span className="text-xs font-medium text-slate-500">
+                                            <span className="text-xs font-medium text-slate-500 dark:text-zinc-400">
                                                 {(() => {
                                                     const [year, month, day] = meeting.date.split('T')[0].split('-').map(Number);
                                                     return new Date(year, month - 1, day).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long' });
@@ -334,8 +334,8 @@ export default function InstructorMeetings() {
                                         </div>
 
                                         <div className="flex items-center gap-1.5">
-                                            <div className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200/60 flex items-center gap-1.5">
-                                                <LucideUsers className="h-3.5 w-3.5 text-slate-400" />
+                                            <div className="bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 px-2 py-0.5 rounded-md text-xs font-medium border border-slate-200/60 dark:border-zinc-700 flex items-center gap-1.5">
+                                                <LucideUsers className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                                 <span>{meeting._count?.attendances || 0} Presentes</span>
                                             </div>
 
@@ -350,7 +350,7 @@ export default function InstructorMeetings() {
                                                             });
                                                             setIsEditModalOpen(true);
                                                         }}
-                                                        className="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                                        className="p-1 rounded-md text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                                         title="Editar"
                                                     >
                                                         <LucidePencil className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ export default function InstructorMeetings() {
                                                             setMeetingToDelete(meeting.id);
                                                             setIsDeleteModalOpen(true);
                                                         }}
-                                                        className="p-1 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                                        className="p-1 rounded-md text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                         title="Excluir"
                                                     >
                                                         <LucideTrash2 className="h-3.5 w-3.5" />
@@ -370,21 +370,21 @@ export default function InstructorMeetings() {
                                         </div>
                                     </div>
 
-                                    <h3 className="text-base font-semibold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug line-clamp-2">
+                                    <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug line-clamp-2">
                                         {meeting.title}
                                     </h3>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800">
                                     <button
                                         onClick={() => openAttendance(meeting)}
-                                        className="h-9 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200/80 font-medium text-xs transition-colors flex items-center justify-center gap-1.5"
+                                        className="h-9 px-3 rounded-lg bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 border border-slate-200/80 dark:border-zinc-700 font-medium text-xs transition-colors flex items-center justify-center gap-1.5"
                                     >
                                         Lista Manual
                                     </button>
                                     <Link
                                         to={`/instructor/meeting/${meeting.id}/project`}
-                                        className="h-9 px-3 rounded-lg bg-slate-900 hover:bg-amber-500 text-white font-medium text-xs transition-colors shadow-2xs flex items-center justify-center gap-1.5"
+                                        className="h-9 px-3 rounded-lg bg-slate-900 dark:bg-zinc-100 hover:bg-amber-500 dark:hover:bg-amber-500 text-white dark:text-zinc-900 dark:hover:text-white font-medium text-xs transition-colors shadow-2xs flex items-center justify-center gap-1.5"
                                     >
                                         <LucideQrCode className="h-3.5 w-3.5" />
                                         <span>Projetar QR</span>
@@ -398,15 +398,15 @@ export default function InstructorMeetings() {
 
             {/* Create Meeting Modal */}
             <PortalModal isOpen={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)}>
-                <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl border border-slate-200/80 relative">
+                <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-xl border border-slate-200/80 dark:border-zinc-800 relative">
                     <div className="flex items-start justify-between mb-4">
                         <div>
-                            <h2 className="text-lg font-bold tracking-tight text-slate-900">Novo Encontro</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Crie uma nova sessão de chamada presencial.</p>
+                            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">Novo Encontro</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Crie uma nova sessão de chamada presencial.</p>
                         </div>
                         <button 
                             onClick={() => setIsCreateModalOpen(false)}
-                            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
                         >
                             <LucideX className="h-5 w-5" />
                         </button>
@@ -414,24 +414,24 @@ export default function InstructorMeetings() {
 
                     <form onSubmit={handleCreateMeeting} className="space-y-4">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-slate-700">Tema da Aula</label>
+                            <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Tema da Aula</label>
                             <input
                                 required
                                 type="text"
                                 placeholder="Ex: Introdução ao Mercado"
                                 value={newMeeting.title}
                                 onChange={e => setNewMeeting({ ...newMeeting, title: e.target.value })}
-                                className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-slate-700">Data do Encontro</label>
+                            <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Data do Encontro</label>
                             <input
                                 required
                                 type="date"
                                 value={newMeeting.date}
                                 onChange={e => setNewMeeting({ ...newMeeting, date: e.target.value })}
-                                className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                             />
                         </div>
                         <div className="pt-2 flex items-center justify-end gap-2">
@@ -439,7 +439,7 @@ export default function InstructorMeetings() {
                                 type="button"
                                 onClick={() => setIsCreateModalOpen(false)}
                                 disabled={isSaving}
-                                className="h-10 px-4 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium text-xs transition-colors"
+                                className="h-10 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 font-medium text-xs transition-colors"
                             >
                                 Cancelar
                             </button>
@@ -456,15 +456,15 @@ export default function InstructorMeetings() {
 
             {/* Edit Meeting Modal */}
             <PortalModal isOpen={isEditModalOpen} onClose={() => setIsEditModalOpen(false)}>
-                <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-xl border border-slate-200/80 relative">
+                <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-md w-full shadow-xl border border-slate-200/80 dark:border-zinc-800 relative">
                     <div className="flex items-start justify-between mb-4">
                         <div>
-                            <h2 className="text-lg font-bold tracking-tight text-slate-900">Editar Encontro</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Ajuste os detalhes da aula presencial.</p>
+                            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">Editar Encontro</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Ajuste os detalhes da aula presencial.</p>
                         </div>
                         <button 
                             onClick={() => setIsEditModalOpen(false)}
-                            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
                         >
                             <LucideX className="h-5 w-5" />
                         </button>
@@ -473,23 +473,23 @@ export default function InstructorMeetings() {
                     {editingMeeting && (
                         <form onSubmit={handleUpdateMeeting} className="space-y-4">
                             <div className="space-y-1.5">
-                                <label className="text-xs font-medium text-slate-700">Tema da Aula</label>
+                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Tema da Aula</label>
                                 <input
                                     required
                                     type="text"
                                     value={editingMeeting.title}
                                     onChange={e => setEditingMeeting({ ...editingMeeting, title: e.target.value })}
-                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                                 />
                             </div>
                             <div className="space-y-1.5">
-                                <label className="text-xs font-medium text-slate-700">Data do Encontro</label>
+                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Data do Encontro</label>
                                 <input
                                     required
                                     type="date"
                                     value={editingMeeting.date}
                                     onChange={e => setEditingMeeting({ ...editingMeeting, date: e.target.value })}
-                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                                 />
                             </div>
                             <div className="pt-2 flex items-center justify-end gap-2">
@@ -497,7 +497,7 @@ export default function InstructorMeetings() {
                                     type="button"
                                     onClick={() => setIsEditModalOpen(false)}
                                     disabled={isSaving}
-                                    className="h-10 px-4 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium text-xs transition-colors"
+                                    className="h-10 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 font-medium text-xs transition-colors"
                                 >
                                     Cancelar
                                 </button>
@@ -528,28 +528,28 @@ export default function InstructorMeetings() {
 
             {/* Manual Attendance Modal */}
             <PortalModal isOpen={isAttendanceModalOpen} onClose={() => setIsAttendanceModalOpen(false)}>
-                <div className="bg-white rounded-2xl p-6 max-w-xl w-full shadow-xl border border-slate-200/80 max-h-[85vh] flex flex-col">
+                <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 max-w-xl w-full shadow-xl border border-slate-200/80 dark:border-zinc-800 max-h-[85vh] flex flex-col">
                     <div className="flex items-start justify-between mb-4">
                         <div>
                             <div className="flex items-center gap-2">
-                                <h2 className="text-lg font-bold tracking-tight text-slate-900">Lista de Presença</h2>
+                                <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">Lista de Presença</h2>
                                 {sortedUsers && (
-                                    <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+                                    <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
                                         {sortedUsers.length} alunos
                                     </span>
                                 )}
                             </div>
-                            <p className="text-xs text-slate-500 mt-0.5">Controle manual de presenças neste encontro.</p>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Controle manual de presenças neste encontro.</p>
                         </div>
                         <button 
                             onClick={() => setIsAttendanceModalOpen(false)}
-                            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
                         >
                             <LucideX className="h-5 w-5" />
                         </button>
                     </div>
                     
-                    <div className="h-px bg-slate-100 mb-4" />
+                    <div className="h-px bg-slate-100 dark:bg-zinc-800 mb-4" />
                     
                     {isLoadingDetails ? (
                         <div className="flex-1 flex items-center justify-center py-20"><LoadingSpinner size="md" /></div>
@@ -557,18 +557,18 @@ export default function InstructorMeetings() {
                         <div className="flex-1 overflow-y-auto pr-1 space-y-2">
                             {!sortedUsers || sortedUsers.length === 0 ? (
                                 <div className="text-center py-16 space-y-2">
-                                    <div className="h-12 w-12 bg-slate-50 rounded-xl flex items-center justify-center mx-auto text-slate-300">
+                                    <div className="h-12 w-12 bg-slate-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center mx-auto text-slate-300 dark:text-zinc-500">
                                         <LucideUsers className="h-6 w-6" />
                                     </div>
-                                    <p className="text-slate-600 font-medium text-sm">Nenhum aluno cadastrado nesta turma.</p>
+                                    <p className="text-slate-600 dark:text-zinc-400 font-medium text-sm">Nenhum aluno cadastrado nesta turma.</p>
                                 </div>
                             ) : (
                                 sortedUsers.map((user: any) => {
                                     const isPresent = meetingDetails?.attendances?.some((a: any) => a.userId === user.id);
                                     return (
-                                        <div key={user.id} className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors">
+                                        <div key={user.id} className="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors">
                                             <div className="flex items-center gap-3 min-w-0">
-                                                <div className="h-9 w-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 text-xs font-semibold overflow-hidden shrink-0">
+                                                <div className="h-9 w-9 rounded-lg bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-700 dark:text-zinc-300 text-xs font-semibold overflow-hidden shrink-0">
                                                     {user.avatarUrl ? (
                                                         <img 
                                                             src={user.avatarUrl} 
@@ -584,8 +584,8 @@ export default function InstructorMeetings() {
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <p className="text-sm font-medium text-slate-900 truncate">{user.name}</p>
-                                                    <p className="text-xs text-slate-400 truncate">{user.email}</p>
+                                                    <p className="text-sm font-medium text-slate-900 dark:text-zinc-100 truncate">{user.name}</p>
+                                                    <p className="text-xs text-slate-400 dark:text-zinc-500 truncate">{user.email}</p>
                                                 </div>
                                             </div>
                                             <button
@@ -593,18 +593,18 @@ export default function InstructorMeetings() {
                                                 onClick={() => toggleManualAttendance(user.id)}
                                                 className={`h-8 px-3 rounded-lg flex items-center gap-1.5 transition-colors font-medium text-xs shrink-0 ${
                                                     processingUsers[user.id] 
-                                                        ? 'bg-slate-50 text-slate-300 cursor-not-allowed' 
+                                                        ? 'bg-slate-50 dark:bg-zinc-800 text-slate-300 dark:text-zinc-600 cursor-not-allowed' 
                                                         : isPresent 
-                                                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100/80' 
-                                                            : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'
+                                                            ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/20 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20' 
+                                                            : 'bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-700'
                                                 }`}
                                             >
                                                 {processingUsers[user.id] ? (
                                                     <LucideLoader2 className="h-3.5 w-3.5 animate-spin" />
                                                 ) : isPresent ? (
-                                                    <LucideCheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                                                    <LucideCheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                                                 ) : (
-                                                    <div className="h-3 w-3 rounded-full border-2 border-slate-300" />
+                                                    <div className="h-3 w-3 rounded-full border-2 border-slate-300 dark:border-zinc-600" />
                                                 )}
                                                 <span>{processingUsers[user.id] ? 'Salvando...' : isPresent ? 'Presente' : 'Dar Presença'}</span>
                                             </button>

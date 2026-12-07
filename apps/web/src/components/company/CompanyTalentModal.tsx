@@ -113,36 +113,36 @@ const CLICKUP_STAGES = [
     key: "SAVED",
     label: "TRIAGEM",
     icon: Bookmark,
-    bg: "bg-sky-50",
-    border: "border-sky-200",
-    text: "text-sky-800",
+    bg: "bg-sky-50 dark:bg-sky-500/10",
+    border: "border-sky-200 dark:border-sky-500/20",
+    text: "text-sky-800 dark:text-sky-300",
     dot: "bg-sky-500",
   },
   {
     key: "INTERVIEW",
     label: "ENTREVISTA",
     icon: Clock,
-    bg: "bg-amber-50",
-    border: "border-amber-200",
-    text: "text-amber-800",
+    bg: "bg-amber-50 dark:bg-amber-500/10",
+    border: "border-amber-200 dark:border-amber-500/20",
+    text: "text-amber-800 dark:text-amber-300",
     dot: "bg-amber-500",
   },
   {
     key: "HIRED",
     label: "CONTRATADO",
     icon: CheckCircle2,
-    bg: "bg-emerald-50",
-    border: "border-emerald-200",
-    text: "text-emerald-800",
+    bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    border: "border-emerald-200 dark:border-emerald-500/20",
+    text: "text-emerald-800 dark:text-emerald-300",
     dot: "bg-emerald-500",
   },
   {
     key: "ARCHIVED",
     label: "ARQUIVADO",
     icon: Archive,
-    bg: "bg-slate-100",
-    border: "border-slate-200",
-    text: "text-slate-700",
+    bg: "bg-slate-100 dark:bg-zinc-800",
+    border: "border-slate-200 dark:border-zinc-700",
+    text: "text-slate-700 dark:text-zinc-300",
     dot: "bg-slate-400",
   },
 ] as const;
@@ -335,15 +335,15 @@ export default function CompanyTalentModal({
   return (
     <>
       <PortalModal isOpen={true} onClose={onClose} className="relative z-[100000] w-full max-w-4xl">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col h-[88vh] max-h-[92vh] text-left">
+      <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-zinc-800 overflow-hidden flex flex-col h-[88vh] max-h-[92vh] text-left">
         {/* ClickUp Task Top Bar */}
-        <div className="px-6 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="font-semibold text-slate-600">Portal Corporativo</span>
+        <div className="px-6 py-3.5 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-900 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-zinc-500">
+            <span className="font-semibold text-slate-600 dark:text-zinc-300">Portal Corporativo</span>
             <span>/</span>
             <span>{isInPipeline ? "Funil de Contratação" : "Banco de Talentos"}</span>
             <span>/</span>
-            <span className="text-slate-900 font-medium truncate max-w-[180px]">
+            <span className="text-slate-900 dark:text-zinc-100 font-medium truncate max-w-[180px]">
               {talent.user?.name || "Candidato"}
             </span>
           </div>
@@ -352,17 +352,17 @@ export default function CompanyTalentModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-2.5 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5 cursor-pointer text-xs font-semibold shadow-2xs"
+              className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors flex items-center gap-1.5 cursor-pointer text-xs font-semibold shadow-2xs"
               title="Fechar (Esc)"
             >
-              <X className="w-4 h-4 text-slate-500" />
+              <X className="w-4 h-4 text-slate-500 dark:text-zinc-400" />
               <span>Fechar</span>
             </button>
           </div>
         </div>
 
         {/* 2-Column ClickUp Task Layout with Independent Scrolling */}
-        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-slate-100 custom-scrollbar">
+        <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row divide-y lg:divide-y-0 lg:divide-x divide-slate-100 dark:divide-zinc-800 custom-scrollbar">
           {/* LEFT COLUMN: Main Candidate Narrative (7 cols ~58.3%) */}
           <div className="w-full lg:w-7/12 shrink-0 lg:h-full lg:overflow-y-auto custom-scrollbar p-6 sm:p-7 space-y-6 min-h-0">
             {/* Candidate Title Section */}
@@ -371,26 +371,26 @@ export default function CompanyTalentModal({
                 <img
                   src={talent.user.avatarUrl}
                   alt={talent.user.name}
-                  className="w-14 h-14 rounded-full object-cover border border-slate-200 shrink-0 shadow-2xs"
+                  className="w-14 h-14 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0 shadow-2xs"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-700 font-bold text-xl flex items-center justify-center border border-slate-200 shrink-0 shadow-2xs">
+                <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xl flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0 shadow-2xs">
                   {talent.user?.name ? talent.user.name.charAt(0).toUpperCase() : "A"}
                 </div>
               )}
 
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight">
+                  <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight leading-tight">
                     {talent.user?.name || "Aluno"}
                   </h2>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/20">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Disponível
                   </span>
                 </div>
 
-                <p className="text-sm font-medium text-slate-600 leading-snug">
+                <p className="text-sm font-medium text-slate-600 dark:text-zinc-400 leading-snug">
                   {talent.headline || "Jovem Aprendiz / Primeiro Emprego"}
                 </p>
               </div>
@@ -399,7 +399,7 @@ export default function CompanyTalentModal({
             {/* ClickUp Tags / Áreas de Interesse */}
             {talent.areasOfInterest && talent.areasOfInterest.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
                   Tags & Competências
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -427,30 +427,30 @@ export default function CompanyTalentModal({
 
             {/* Sobre o Aluno (Description) */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
                 Sobre o Aluno / Apresentação
               </span>
               {talent.bio ? (
-                <div className="bg-slate-50/70 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 leading-relaxed whitespace-pre-line">
+                <div className="bg-slate-50/70 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-4 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
                   {talent.bio}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400 italic">
+                <p className="text-xs text-slate-400 dark:text-zinc-500 italic">
                   O aluno ainda não preencheu o resumo de apresentação pessoal.
                 </p>
               )}
             </div>
 
             {/* Anotações do Recrutador (ClickUp Notes Card) */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-100">
+            <div className="space-y-2.5 pt-2 border-t border-slate-100 dark:border-zinc-800">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <StickyNote className="w-3.5 h-3.5 text-amber-500" />
-                  <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider">
                     Anotações Internas da Empresa
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400">Privado do seu RH</span>
+                <span className="text-[10px] text-slate-400 dark:text-zinc-500">Privado do seu RH</span>
               </div>
 
               <div className="relative">
@@ -459,11 +459,11 @@ export default function CompanyTalentModal({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Escreva impressões de entrevista, alinhamentos salariais, disponibilidade ou observações confidenciais..."
-                  className="w-full p-3.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors resize-none shadow-2xs"
+                  className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-slate-800 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition-colors resize-none shadow-2xs"
                 />
                 <div className="flex items-center justify-between mt-2 flex-wrap gap-2">
                   {!isInPipeline ? (
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-400 dark:text-zinc-500">
                       Ao salvar anotações, o aluno entrará em Triagem.
                     </span>
                   ) : (
@@ -473,12 +473,12 @@ export default function CompanyTalentModal({
                     type="button"
                     onClick={handleSaveNotes}
                     disabled={isSavingNotes}
-                    className="h-8 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    className="h-8 px-4 bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 rounded-lg text-xs font-semibold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     {isSavingNotes ? (
                       <LoadingSpinner size="sm" variant="white" />
                     ) : (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" />
                     )}
                     <span>Salvar Anotações</span>
                   </button>
@@ -488,10 +488,10 @@ export default function CompanyTalentModal({
           </div>
 
           {/* RIGHT SIDEBAR: ClickUp Status, Direct Actions & Properties (5 cols ~41.7%) */}
-          <div className="w-full lg:w-5/12 shrink-0 lg:h-full lg:overflow-y-auto custom-scrollbar bg-slate-50/50 p-6 sm:p-7 space-y-6 min-h-0">
+          <div className="w-full lg:w-5/12 shrink-0 lg:h-full lg:overflow-y-auto custom-scrollbar bg-slate-50/50 dark:bg-zinc-950/60 p-6 sm:p-7 space-y-6 min-h-0">
             {/* Status Selector */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
                 Status no Processo
               </span>
 
@@ -528,8 +528,8 @@ export default function CompanyTalentModal({
 
                   {/* Dropdown to pick initial stage directly */}
                   {isStatusOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150">
-                      <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
                         Adicionar na etapa:
                       </div>
                       {CLICKUP_STAGES.map((s) => (
@@ -537,7 +537,7 @@ export default function CompanyTalentModal({
                           key={s.key}
                           type="button"
                           onClick={() => handleStageSelect(s.key)}
-                          className="w-full px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors cursor-pointer"
+                          className="w-full px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-2.5">
                             <span className={`w-2.5 h-2.5 rounded-full ${s.dot}`} />
@@ -572,8 +572,8 @@ export default function CompanyTalentModal({
 
                     {/* Unified Dropdown Menu (Stages + Integrated Removal) */}
                     {isStatusOpen && (
-                      <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                      <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
                           Mover para a etapa:
                         </div>
                         {CLICKUP_STAGES.map((s) => {
@@ -585,8 +585,8 @@ export default function CompanyTalentModal({
                               onClick={() => handleStageSelect(s.key)}
                               className={`w-full px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
                                 isSelected
-                                  ? "bg-slate-100 text-slate-900 font-bold"
-                                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                  ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-bold"
+                                  : "text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800/70 hover:text-slate-900 dark:hover:text-zinc-100"
                               }`}
                             >
                               <div className="flex items-center gap-2.5">
@@ -596,14 +596,14 @@ export default function CompanyTalentModal({
                                 </span>
                               </div>
                               {isSelected && (
-                                <CheckCircle2 className="w-3.5 h-3.5 text-slate-700" />
+                                <CheckCircle2 className="w-3.5 h-3.5 text-slate-700 dark:text-zinc-200" />
                               )}
                             </button>
                           );
                         })}
 
                         {/* Divider */}
-                        <div className="my-1 border-t border-slate-100" />
+                        <div className="my-1 border-t border-slate-100 dark:border-zinc-800" />
 
                         {/* Integrated Removal Action */}
                         <button
@@ -613,9 +613,9 @@ export default function CompanyTalentModal({
                             setShowRemoveConfirm(true);
                           }}
                           disabled={isRemoving}
-                          className="w-full px-3 py-2 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50 hover:text-rose-700 transition-colors cursor-pointer flex items-center gap-2 group"
+                          className="w-full px-3 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-700 dark:hover:text-rose-300 transition-colors cursor-pointer flex items-center gap-2 group"
                         >
-                          <X className="w-3.5 h-3.5 text-rose-500 group-hover:text-rose-600" />
+                          <X className="w-3.5 h-3.5 text-rose-500 dark:text-rose-400 group-hover:text-rose-600 dark:group-hover:text-rose-300" />
                           <span>Remover do Processo Seletivo</span>
                         </button>
                       </div>
@@ -623,8 +623,8 @@ export default function CompanyTalentModal({
                   </div>
 
                   {stage === "HIRED" && (talent.hiredRole || hiredRole) && (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-xs text-emerald-800 font-medium flex items-center gap-2 mt-2">
-                      <Award className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <div className="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-lg p-2.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium flex items-center gap-2 mt-2">
+                      <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span className="truncate">
                         Cargo: <strong>{hiredRole || talent.hiredRole}</strong>
                       </span>
@@ -636,7 +636,7 @@ export default function CompanyTalentModal({
 
             {/* Direct Contact Actions */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
                 Ações Rápidas
               </span>
 
@@ -646,18 +646,18 @@ export default function CompanyTalentModal({
                     type="button"
                     onClick={handleDownloadResume}
                     disabled={isDownloading}
-                    className="w-full h-9 px-3.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 shadow-2xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full h-9 px-3.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 shadow-2xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isDownloading ? (
                       <LoadingSpinner size="sm" variant="current" />
                     ) : (
-                      <Download className="w-3.5 h-3.5 text-slate-700" />
+                      <Download className="w-3.5 h-3.5 text-slate-700 dark:text-zinc-300" />
                     )}
                     <span>Baixar Currículo PDF</span>
                   </button>
                 ) : (
-                  <div className="w-full h-9 px-3.5 rounded-lg text-xs font-medium text-slate-400 bg-white border border-slate-200 flex items-center justify-center gap-2">
-                    <FileText className="w-3.5 h-3.5 text-slate-300" />
+                  <div className="w-full h-9 px-3.5 rounded-lg text-xs font-medium text-slate-400 dark:text-zinc-500 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex items-center justify-center gap-2">
+                    <FileText className="w-3.5 h-3.5 text-slate-300 dark:text-zinc-600" />
                     <span>Currículo não anexado</span>
                   </div>
                 )}
@@ -679,30 +679,30 @@ export default function CompanyTalentModal({
                     href={talent.linkedinUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full h-9 px-3.5 rounded-lg text-xs font-semibold bg-white hover:bg-blue-50/70 border border-slate-300 hover:border-blue-400 text-slate-800 hover:text-blue-700 shadow-2xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full h-9 px-3.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 hover:bg-blue-50/70 dark:hover:bg-blue-500/10 border border-slate-300 dark:border-zinc-700 hover:border-blue-400 dark:hover:border-blue-500/40 text-slate-800 dark:text-zinc-200 hover:text-blue-700 dark:hover:text-blue-300 shadow-2xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
+                    <Linkedin className="w-3.5 h-3.5 text-[#0A66C2] dark:text-[#38bdf8]" />
                     <span>Ver Perfil no LinkedIn</span>
-                    <ExternalLink className="w-3 h-3 text-slate-400 ml-0.5" />
+                    <ExternalLink className="w-3 h-3 text-slate-400 dark:text-zinc-500 ml-0.5" />
                   </a>
                 )}
               </div>
             </div>
 
             {/* ClickUp Properties Table (Compact Meta List) */}
-            <div className="space-y-2 pt-2 border-t border-slate-200/80">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+            <div className="space-y-2 pt-2 border-t border-slate-200/80 dark:border-zinc-800">
+              <span className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-wider block">
                 Propriedades do Candidato
               </span>
 
               <div className="space-y-2.5 text-xs">
                 {/* Localidade */}
-                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                  <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>Localidade</span>
                   </div>
-                  <span className="font-semibold text-slate-800 text-right truncate">
+                  <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right truncate">
                     {talent.city
                       ? `${talent.city}${talent.state ? `/${talent.state}` : ""}`
                       : "Não informado"}
@@ -710,27 +710,27 @@ export default function CompanyTalentModal({
                 </div>
 
                 {/* Disponibilidade */}
-                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                  <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                     <Clock className="w-3.5 h-3.5" />
                     <span>Disponibilidade</span>
                   </div>
-                  <span className="font-semibold text-slate-800 text-right">
+                  <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right">
                     {formatAvailability(talent.availability) || "Não informado"}
                   </span>
                 </div>
 
                 {/* Idade */}
-                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                  <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>Idade / Nasc.</span>
                   </div>
-                  <span className="font-semibold text-slate-800 text-right">
+                  <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right">
                     {talent.birthDate ? (
                       <>
                         {age !== null ? `${age} anos` : ""}
-                        <span className="text-slate-400 font-normal ml-1">
+                        <span className="text-slate-400 dark:text-zinc-500 font-normal ml-1">
                           ({new Date(talent.birthDate).toLocaleDateString("pt-BR")})
                         </span>
                       </>
@@ -741,13 +741,13 @@ export default function CompanyTalentModal({
                 </div>
 
                 {/* Turma / Formação */}
-                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                  <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                     <GraduationCap className="w-3.5 h-3.5" />
                     <span>Turma / Trilha</span>
                   </div>
                   <span
-                    className="font-semibold text-slate-800 text-right truncate max-w-[170px]"
+                    className="font-semibold text-slate-800 dark:text-zinc-200 text-right truncate max-w-[170px]"
                     title={turmasText}
                   >
                     {turmasText}
@@ -756,13 +756,13 @@ export default function CompanyTalentModal({
 
                 {/* E-mail */}
                 {talent.user?.email && (
-                  <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                    <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                  <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                       <Mail className="w-3.5 h-3.5" />
                       <span>E-mail</span>
                     </div>
                     <span
-                      className="font-medium text-slate-800 text-right truncate max-w-[170px]"
+                      className="font-medium text-slate-800 dark:text-zinc-200 text-right truncate max-w-[170px]"
                       title={talent.user.email}
                     >
                       {talent.user.email}
@@ -772,12 +772,12 @@ export default function CompanyTalentModal({
 
                 {/* Telefone */}
                 {talent.phone && (
-                  <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100">
-                    <div className="flex items-center gap-2 text-slate-400 shrink-0">
+                  <div className="flex items-start justify-between gap-2 py-1 border-b border-slate-100 dark:border-zinc-800">
+                    <div className="flex items-center gap-2 text-slate-400 dark:text-zinc-500 shrink-0">
                       <Phone className="w-3.5 h-3.5" />
                       <span>Telefone</span>
                     </div>
-                    <span className="font-semibold text-slate-800 text-right">
+                    <span className="font-semibold text-slate-800 dark:text-zinc-200 text-right">
                       {formatPhoneDisplay(talent.phone)}
                     </span>
                   </div>
@@ -786,8 +786,8 @@ export default function CompanyTalentModal({
             </div>
 
             {/* LGPD Audit Badge */}
-            <div className="p-3 rounded-xl bg-white border border-slate-200/90 flex items-start gap-2.5 text-[11px] text-slate-500 shadow-2xs">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 flex items-start gap-2.5 text-[11px] text-slate-500 dark:text-zinc-400 shadow-2xs">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <p className="leading-snug">
                 Currículo compartilhado sob consentimento expresso LGPD com auditoria nominal de acesso.
               </p>
@@ -796,11 +796,11 @@ export default function CompanyTalentModal({
         </div>
 
         {/* Modal Bottom Footer */}
-        <div className="flex items-center justify-end px-6 py-3 border-t border-slate-100 bg-white shrink-0">
+        <div className="flex items-center justify-end px-6 py-3 border-t border-slate-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="h-8 px-4 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-all cursor-pointer shadow-2xs flex items-center gap-1.5"
+            className="h-8 px-4 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 transition-all cursor-pointer shadow-2xs flex items-center gap-1.5"
           >
             <span>Fechar Detalhes</span>
           </button>
@@ -825,16 +825,16 @@ export default function CompanyTalentModal({
       isOpen={showHiredDialog}
       onClose={() => !isSavingNotes && setShowHiredDialog(false)}
     >
-      <div className="bg-white rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200/80 text-left space-y-5 relative">
+      <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200/80 dark:border-zinc-800 text-left space-y-5 relative">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border bg-emerald-50 text-emerald-600 border-emerald-200/60">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-500/20">
             <Award className="h-5 w-5" />
           </div>
           <div className="space-y-1 min-w-0 flex-1">
-            <h2 className="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+            <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-snug">
               Confirmar Contratação
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
               Parabéns pela contratação! Informe o cargo de <strong>{talent.user?.name}</strong> para registrar no histórico da sua empresa.
             </p>
           </div>
@@ -842,7 +842,7 @@ export default function CompanyTalentModal({
 
         {/* Input */}
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold text-slate-700 block">
+          <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 block">
             Cargo Contratado <span className="text-rose-500">*</span>
           </label>
           <input
@@ -856,17 +856,17 @@ export default function CompanyTalentModal({
               }
             }}
             placeholder="Ex: Jovem Aprendiz Administrativo"
-            className="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
+            className="w-full h-10 px-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950 hover:bg-white dark:hover:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
           />
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
           <button
             type="button"
             onClick={() => setShowHiredDialog(false)}
             disabled={pendingStage === "HIRED"}
-            className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
+            className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors disabled:opacity-50 cursor-pointer"
           >
             Cancelar
           </button>

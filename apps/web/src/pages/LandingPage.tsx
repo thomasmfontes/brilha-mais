@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import api from "../utils/api";
 import logo from "../assets/logo.png";
 import { ShimmerText, Shine, MorphingText } from "../components/motion";
+import { useTheme } from "../contexts/ThemeContext";
 
 interface FeaturedForm {
     id: string;
@@ -16,6 +17,7 @@ interface FeaturedForm {
 export default function LandingPage() {
     const [featuredForm, setFeaturedForm] = useState<FeaturedForm | null>(null);
     const shouldReduceMotion = useReducedMotion();
+    const { resolvedTheme } = useTheme();
 
     useEffect(() => {
         let cancelled = false;
@@ -39,7 +41,7 @@ export default function LandingPage() {
     const enterAnimate = { opacity: 1, y: 0 };
 
     return (
-        <div className="relative min-h-[100dvh] bg-[#FAFAF9] text-zinc-900 flex flex-col justify-between overflow-hidden selection:bg-amber-100 selection:text-amber-900">
+        <div className="relative min-h-[100dvh] bg-[#FAFAF9] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col justify-between overflow-hidden selection:bg-amber-100 selection:text-amber-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-200">
             {/* Subtle Atmospheric Background */}
             <div
                 aria-hidden="true"
@@ -47,7 +49,7 @@ export default function LandingPage() {
             >
                 {/* Radial-masked dot grid */}
                 <div
-                    className="absolute inset-0 opacity-45"
+                    className="absolute inset-0 opacity-45 dark:opacity-15"
                     style={{
                         backgroundImage:
                             "radial-gradient(#d4d4d8 1px, transparent 1px)",
@@ -74,7 +76,7 @@ export default function LandingPage() {
                         initial={enterInitial}
                         animate={enterAnimate}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50/90 backdrop-blur-xs border border-amber-200/80 text-amber-900 text-xs font-medium mb-7 shadow-[0_2px_10px_-4px_rgba(241,155,10,0.28)]"
+                        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50/90 dark:bg-amber-500/10 backdrop-blur-xs border border-amber-200/80 dark:border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs font-medium mb-7 shadow-[0_2px_10px_-4px_rgba(241,155,10,0.28)]"
                     >
                         <span className="relative flex h-2 w-2">
                             {!shouldReduceMotion && (
@@ -83,8 +85,8 @@ export default function LandingPage() {
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F19B0A]" />
                         </span>
                         <ShimmerText
-                            baseColor="#78350f"
-                            shimmerColor="#f59e0b"
+                            baseColor={resolvedTheme === "dark" ? "#fcd34d" : "#78350f"}
+                            shimmerColor={resolvedTheme === "dark" ? "#fffbeb" : "#f59e0b"}
                         >
                             Plataforma aberta ao público
                         </ShimmerText>
@@ -99,7 +101,7 @@ export default function LandingPage() {
                             delay: shouldReduceMotion ? 0 : 0.06,
                             ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.08] max-w-3xl"
+                        className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 leading-[1.08] max-w-3xl"
                     >
                         Sua jornada para <br className="hidden sm:inline" />
                         <MorphingText
@@ -123,7 +125,7 @@ export default function LandingPage() {
                             delay: shouldReduceMotion ? 0 : 0.12,
                             ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="text-base sm:text-lg md:text-xl text-zinc-500 max-w-xl mx-auto leading-relaxed mt-6 mb-9 font-normal"
+                        className="text-base sm:text-lg md:text-xl text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed mt-6 mb-9 font-normal"
                     >
                         Ilumine o seu futuro com conhecimento de ponta.
                         Videoaulas exclusivas para você se desenvolver e brilhar
@@ -155,7 +157,7 @@ export default function LandingPage() {
                         {featuredForm && (
                             <Link
                                 to={`/inscricao/${featuredForm.slug}`}
-                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-zinc-900 bg-white/90 backdrop-blur-xs border border-zinc-200/90 hover:border-zinc-300 hover:bg-white active:scale-[0.98] transition-all shadow-2xs"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xs border border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-white dark:hover:bg-zinc-900 active:scale-[0.98] transition-all shadow-2xs"
                             >
                                 <ClipboardList className="w-4 h-4 text-[#F19B0A]" />
                                 <span>Inscreva-se na Turma</span>
@@ -166,7 +168,7 @@ export default function LandingPage() {
             </main>
 
             {/* Seamless Minimalist Footer */}
-            <footer className="relative z-10 w-full border-t border-zinc-200/70 bg-white/80 backdrop-blur-sm pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-5 px-6 sm:px-8 mt-auto">
+            <footer className="relative z-10 w-full border-t border-zinc-200/70 dark:border-zinc-800/70 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-5 px-6 sm:px-8 mt-auto">
                 <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4">
                     <Link
                         to="/"
@@ -180,20 +182,20 @@ export default function LandingPage() {
                         />
                     </Link>
 
-                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-5 text-xs text-zinc-500">
+                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-5 text-xs text-zinc-500 dark:text-zinc-400">
                         <span>&copy; 2026 Brilha Mais</span>
-                        <span className="text-zinc-300">·</span>
+                        <span className="text-zinc-300 dark:text-zinc-700">·</span>
                         <div className="flex items-center gap-3">
                             <Link
                                 to="/termos"
-                                className="hover:text-zinc-900 transition-colors"
+                                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                             >
                                 Termos de Uso
                             </Link>
-                            <span className="text-zinc-300">·</span>
+                            <span className="text-zinc-300 dark:text-zinc-700">·</span>
                             <Link
                                 to="/privacidade"
-                                className="hover:text-zinc-900 transition-colors"
+                                className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                             >
                                 Privacidade
                             </Link>

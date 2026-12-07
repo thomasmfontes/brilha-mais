@@ -7,6 +7,7 @@ import toast from "../utils/toast";
 
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";
+import { ThemeTogglerButton } from "../components/motion";
 
 export default function MeetingProjection() {
     const { id: meetingId } = useParams();
@@ -78,9 +79,9 @@ export default function MeetingProjection() {
 
     if (isLoading || !meeting) {
         return (
-            <div className="min-h-screen bg-stone-50/50 flex flex-col relative overflow-hidden font-sans">
+            <div className="min-h-screen bg-stone-50/50 dark:bg-zinc-950 flex flex-col relative overflow-hidden font-sans">
                 {/* Header Skeleton */}
-                <div className="px-6 py-4 md:px-8 md:py-5 flex justify-between items-center border-b border-slate-200/80 bg-white">
+                <div className="px-6 py-4 md:px-8 md:py-5 flex justify-between items-center border-b border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
                     <div className="space-y-2">
                         <Skeleton className="h-6 w-64" variant="rounded" />
                         <Skeleton className="h-3.5 w-40" variant="rectangle" />
@@ -95,7 +96,7 @@ export default function MeetingProjection() {
                 <div className="flex-1 flex flex-col items-center justify-center p-6 md:p-12">
                     <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="flex flex-col items-center">
-                            <div className="h-96 w-96 max-w-full bg-white rounded-3xl shadow-2xs border border-slate-200/80 flex items-center justify-center">
+                            <div className="h-96 w-96 max-w-full bg-white dark:bg-zinc-900 rounded-3xl shadow-2xs border border-slate-200/80 dark:border-zinc-800 flex items-center justify-center">
                                 <Skeleton className="h-72 w-72" variant="rounded" />
                             </div>
                         </div>
@@ -110,27 +111,28 @@ export default function MeetingProjection() {
     }
 
     return (
-        <div className="bg-[#FAFAF9] min-h-screen flex flex-col relative overflow-hidden font-sans">
+        <div className="bg-[#FAFAF9] dark:bg-zinc-950 min-h-screen flex flex-col relative overflow-hidden font-sans">
             {/* Top Bar */}
-            <div className="px-6 py-4 md:px-8 md:py-5 flex justify-between items-center border-b border-slate-200/80 bg-white shadow-2xs">
+            <div className="px-6 py-4 md:px-8 md:py-5 flex justify-between items-center border-b border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs">
                 <div>
-                    <h1 className="text-slate-900 text-lg md:text-xl font-bold tracking-tight leading-snug">{meeting.title}</h1>
+                    <h1 className="text-slate-900 dark:text-zinc-100 text-lg md:text-xl font-bold tracking-tight leading-snug">{meeting.title}</h1>
                     <div className="flex items-center gap-2 mt-0.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <p className="text-slate-500 text-xs font-medium">Chamada em tempo real</p>
+                        <p className="text-slate-500 dark:text-zinc-400 text-xs font-medium">Chamada em tempo real</p>
                     </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                    <ThemeTogglerButton variant="outline" size="default" />
                     <button
                         onClick={toggleFullScreen}
-                        className="h-9 w-9 bg-white hover:bg-slate-50 text-slate-600 rounded-lg border border-slate-200 flex items-center justify-center transition-colors shadow-2xs"
+                        className="h-9 w-9 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 rounded-lg border border-slate-200 dark:border-zinc-700 flex items-center justify-center transition-colors shadow-2xs"
                         title={isFullScreen ? "Sair da Tela Cheia" : "Tela Cheia"}
                     >
                         <LucideMaximize className="h-4 w-4" />
                     </button>
                     <button
                         onClick={() => navigate(-1)}
-                        className="h-9 w-9 bg-white hover:bg-slate-50 text-slate-600 rounded-lg border border-slate-200 flex items-center justify-center transition-colors shadow-2xs"
+                        className="h-9 w-9 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 rounded-lg border border-slate-200 dark:border-zinc-700 flex items-center justify-center transition-colors shadow-2xs"
                         title="Fechar Projeção"
                     >
                         <LucideX className="h-4 w-4" />
@@ -144,12 +146,12 @@ export default function MeetingProjection() {
                     
                     {/* QR Code Section */}
                     <div className="flex flex-col items-center">
-                        <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-200/80 relative flex flex-col items-center">
+                        <div className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-slate-200/80 dark:border-zinc-700 relative flex flex-col items-center">
                             {token ? (
                                 <QRCodeSVG value={token} size={300} level="H" includeMargin={false} />
                             ) : (
-                                <div className="w-[300px] h-[300px] bg-slate-50 flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-200">
-                                    <span className="text-slate-400 font-medium text-xs animate-pulse">Gerando código seguro...</span>
+                                <div className="w-[300px] h-[300px] bg-slate-50 dark:bg-zinc-100 flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 dark:border-zinc-300">
+                                    <span className="text-slate-400 dark:text-zinc-500 font-medium text-xs animate-pulse">Gerando código seguro...</span>
                                 </div>
                             )}
                             
@@ -162,18 +164,18 @@ export default function MeetingProjection() {
 
                     {/* Info Section */}
                     <div className="space-y-6">
-                        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xs flex items-center gap-5">
-                            <div className="h-14 w-14 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xs flex items-center gap-5">
+                            <div className="h-14 w-14 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <LucideUsers className="h-7 w-7" />
                             </div>
                             <div>
-                                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 leading-none">{attendancesCount}</h2>
-                                <p className="text-slate-500 font-medium text-xs mt-1">Alunos Presentes</p>
+                                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-none">{attendancesCount}</h2>
+                                <p className="text-slate-500 dark:text-zinc-400 font-medium text-xs mt-1">Alunos Presentes</p>
                             </div>
                         </div>
 
-                        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xs space-y-4">
-                            <h3 className="text-slate-900 text-sm md:text-base font-semibold tracking-tight">Passo a Passo</h3>
+                        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xs space-y-4">
+                            <h3 className="text-slate-900 dark:text-zinc-100 text-sm md:text-base font-semibold tracking-tight">Passo a Passo</h3>
                             <div className="space-y-3.5">
                                 {[
                                     "Abra o app Brilha Mais no seu celular.",
@@ -181,10 +183,10 @@ export default function MeetingProjection() {
                                     "Aponte a câmera para este QR Code."
                                 ].map((step, i) => (
                                     <div key={i} className="flex items-center gap-3.5">
-                                        <div className="h-7 w-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-semibold text-xs shrink-0 shadow-2xs">
+                                        <div className="h-7 w-7 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-semibold text-xs shrink-0 shadow-2xs">
                                             {i + 1}
                                         </div>
-                                        <p className="text-slate-700 font-medium text-sm leading-snug">{step}</p>
+                                        <p className="text-slate-700 dark:text-zinc-300 font-medium text-sm leading-snug">{step}</p>
                                     </div>
                                 ))}
                             </div>

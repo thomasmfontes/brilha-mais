@@ -45,16 +45,16 @@ function AdminStat({
     value: number;
 }) {
     return (
-        <div className="p-5 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors shadow-2xs flex items-center justify-between">
+        <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors shadow-2xs flex items-center justify-between">
             <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                     {label}
                 </p>
-                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+                <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
                     <CountUp value={value} />
                 </p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 {icon}
             </div>
         </div>
@@ -62,7 +62,7 @@ function AdminStat({
 }
 
 const StatSkeleton = () => (
-    <div className="p-5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
+    <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex items-center justify-between">
         <div className="space-y-2">
             <Skeleton className="h-3 w-20" variant="rectangle" />
             <Skeleton className="h-7 w-16" variant="rounded" />
@@ -72,7 +72,7 @@ const StatSkeleton = () => (
 );
 
 const FormCardSkeleton = () => (
-    <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
+    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden">
         <div className="p-4 sm:p-5 space-y-3 md:space-y-0 md:flex md:items-start md:justify-between md:gap-4">
             <div className="flex items-center justify-between gap-2.5 md:hidden">
                 <Skeleton className="h-10 w-10 shrink-0" variant="rounded" />
@@ -91,7 +91,7 @@ const FormCardSkeleton = () => (
             </div>
             <Skeleton className="hidden md:block h-6 w-20 shrink-0" variant="rounded" />
         </div>
-        <div className="px-4 py-3 md:px-5 bg-slate-50/50 border-t border-slate-100">
+        <div className="px-4 py-3 md:px-5 bg-slate-50/50 dark:bg-zinc-950/60 border-t border-slate-100 dark:border-zinc-800">
             <div className="md:hidden space-y-2">
                 <div className="grid grid-cols-2 gap-2">
                     <Skeleton className="h-9 w-full" variant="rounded" />
@@ -273,7 +273,7 @@ export default function AdminFormsPage() {
         const status = form.availabilityStatus;
         if (status === 'OPEN') {
             return (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     Aberto
                 </span>
@@ -281,7 +281,7 @@ export default function AdminFormsPage() {
         }
         if (status === 'NOT_STARTED') {
             return (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/60">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
                     Agendado
                 </span>
@@ -289,15 +289,15 @@ export default function AdminFormsPage() {
         }
         if (status === 'CLOSED') {
             return (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200/80">
-                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-zinc-500" />
                     Encerrado
                 </span>
             );
         }
         return (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-500 border border-slate-200/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-zinc-500" />
                 Inativo
             </span>
         );
@@ -305,13 +305,13 @@ export default function AdminFormsPage() {
 
     const renderLocationBadge = (form: FormModel) =>
         form.location?.name ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 text-slate-600 border border-slate-200/60">
-                <MapPin className="h-3 w-3 text-amber-500" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700">
+                <MapPin className="h-3 w-3 text-amber-500 dark:text-amber-400" />
                 {form.location.name}
             </span>
         ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 text-slate-500 border border-slate-200/60">
-                <Globe className="h-3 w-3 text-slate-400" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-50 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-slate-200/60 dark:border-zinc-700">
+                <Globe className="h-3 w-3 text-slate-400 dark:text-zinc-500" />
                 Global
             </span>
         );
@@ -327,10 +327,10 @@ export default function AdminFormsPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
                         Formulários de Inscrição
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
                         Gerencie formulários dinâmicos, links públicos para candidatos e o funil de triagem de matrículas.
                     </p>
                 </div>
@@ -387,29 +387,29 @@ export default function AdminFormsPage() {
                 </div>
 
                 {/* Search & Filter Toolbar */}
-                <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 flex-1">
                         <div className="relative flex-1 max-w-md">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Buscar por título, slug ou polo..."
-                                className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                                className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-8 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                             />
                             {search && (
                                 <button
                                     type="button"
                                     onClick={() => setSearch('')}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 cursor-pointer"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 p-0.5 cursor-pointer"
                                 >
                                     <X className="h-3.5 w-3.5" />
                                 </button>
                             )}
                         </div>
 
-                        <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 rounded-xl border border-slate-200/60">
+                        <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 dark:bg-zinc-950 rounded-xl border border-slate-200/60 dark:border-zinc-800">
                             {(['ALL', 'ACTIVE', 'INACTIVE'] as const).map((st) => (
                                 <button
                                     key={st}
@@ -417,8 +417,8 @@ export default function AdminFormsPage() {
                                     onClick={() => setStatusFilter(st)}
                                     className={`px-3 py-1.5 rounded-lg text-xs text-center flex items-center justify-center transition-all whitespace-nowrap cursor-pointer ${
                                         statusFilter === st
-                                            ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                                            : 'text-slate-600 hover:text-slate-900 font-medium'
+                                            ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                            : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'
                                     }`}
                                 >
                                     {st === 'ALL' ? 'Todos' : st === 'ACTIVE' ? 'Ativos' : 'Inativos'}
@@ -427,10 +427,10 @@ export default function AdminFormsPage() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                        <span className="text-xs text-slate-500">
+                    <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-zinc-800">
+                        <span className="text-xs text-slate-500 dark:text-zinc-400">
                             Total:{' '}
-                            <strong className="text-slate-900 font-semibold">
+                            <strong className="text-slate-900 dark:text-zinc-100 font-semibold">
                                 {filteredForms.length}
                             </strong>{' '}
                             {filteredForms.length === 1 ? 'formulário' : 'formulários'}
@@ -446,16 +446,16 @@ export default function AdminFormsPage() {
                         <FormCardSkeleton />
                     </div>
                 ) : filteredForms.length === 0 ? (
-                    <div className="py-12 px-4 text-center bg-white border border-slate-200/80 rounded-2xl shadow-2xs">
-                        <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                    <div className="py-12 px-4 text-center bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs">
+                        <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/60 dark:border-zinc-700 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                             <ClipboardList className="h-6 w-6" />
                         </div>
-                        <h3 className="text-sm font-semibold text-slate-900">
+                        <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                             {forms.length === 0
                                 ? 'Nenhum formulário criado ainda'
                                 : 'Nenhum formulário corresponde aos filtros'}
                         </h3>
-                        <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 max-w-sm mx-auto">
                             {forms.length === 0
                                 ? 'Comece rapidamente usando o modelo pronto da Turma 2027 em formato de Ficha Única ou crie um novo formulário em branco.'
                                 : 'Tente buscar com outros termos ou selecione o filtro "Todos".'}
@@ -483,21 +483,21 @@ export default function AdminFormsPage() {
                             return (
                                 <div
                                     key={form.id}
-                                    className="bg-white border border-slate-200/80 hover:border-slate-300 rounded-2xl shadow-2xs transition-all overflow-hidden group"
+                                    className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 rounded-2xl shadow-2xs transition-all overflow-hidden group"
                                 >
                                     {/* Mobile Top Content Area */}
                                     <div className="md:hidden p-4 space-y-3">
                                         {/* Top Row: Icon + Status & Scope Badges */}
                                         <div className="flex items-center justify-between gap-2.5">
-                                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                                 <ClipboardList className="h-5 w-5" />
                                             </div>
 
                                             <div className="flex flex-wrap items-center justify-end gap-1.5">
                                                 {renderLocationBadge(form)}
                                                 {form.showOnLandingPage && (
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60">
-                                                        <Sparkles className="h-3 w-3 text-amber-600" />
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20">
+                                                        <Sparkles className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                                                         Destaque
                                                     </span>
                                                 )}
@@ -509,11 +509,11 @@ export default function AdminFormsPage() {
                                         <div className="space-y-0.5">
                                             <Link
                                                 to={`/admin/formularios/${form.id}/editar`}
-                                                className="block text-[15px] font-semibold text-slate-900 active:text-amber-600 transition-colors leading-snug line-clamp-2"
+                                                className="block text-[15px] font-semibold text-slate-900 dark:text-zinc-100 active:text-amber-600 dark:active:text-amber-400 transition-colors leading-snug line-clamp-2"
                                             >
                                                 {form.title}
                                             </Link>
-                                            <p className="text-xs text-slate-500">
+                                            <p className="text-xs text-slate-500 dark:text-zinc-400">
                                                 {formatStructureSummary(form)}
                                             </p>
                                         </div>
@@ -524,30 +524,30 @@ export default function AdminFormsPage() {
                                             label={`/inscricao/${form.slug}`}
                                             copiedLabel="Copiado!"
                                             iconClassName="h-3.5 w-3.5"
-                                            copiedIconClassName="text-emerald-600"
+                                            copiedIconClassName="text-emerald-600 dark:text-emerald-400"
                                             onCopy={() => toast.success('Link público copiado para a área de transferência!')}
                                             onCopyError={() => toast.error('Não foi possível copiar o link.')}
-                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 justify-between text-left font-mono text-xs text-slate-700 cursor-pointer"
+                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800 justify-between text-left font-mono text-xs text-slate-700 dark:text-zinc-300 cursor-pointer"
                                         />
                                     </div>
 
                                     {/* Mobile Bottom Action Toolbar */}
-                                    <div className="md:hidden px-4 py-3 bg-slate-50/60 border-t border-slate-100 space-y-2">
+                                    <div className="md:hidden px-4 py-3 bg-slate-50/60 dark:bg-zinc-950/60 border-t border-slate-100 dark:border-zinc-800 space-y-2">
                                         {/* Row 1: 50/50 Primary Workflow Actions */}
                                         <div className="grid grid-cols-2 gap-2">
                                             <Link
                                                 to={`/admin/formularios/${form.id}/respostas`}
-                                                className="h-9 px-3 rounded-xl bg-amber-50 active:bg-amber-100/80 text-amber-900 border border-amber-200/80 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs"
+                                                className="h-9 px-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 active:bg-amber-100/80 dark:active:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/25 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs"
                                             >
-                                                <Users className="h-3.5 w-3.5 text-amber-600" />
+                                                <Users className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                                                 <span>Respostas ({totalSubs})</span>
                                             </Link>
 
                                             <Link
                                                 to={`/admin/formularios/${form.id}/editar`}
-                                                className="h-9 px-3 rounded-xl border border-slate-200/80 bg-white active:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs"
+                                                className="h-9 px-3 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 active:bg-slate-50 dark:active:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs"
                                             >
-                                                <Edit3 className="h-3.5 w-3.5 text-slate-500" />
+                                                <Edit3 className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
                                                 <span>Editar</span>
                                             </Link>
                                         </div>
@@ -557,9 +557,9 @@ export default function AdminFormsPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => setShareForm(form)}
-                                                className="flex-1 h-9 px-3 rounded-xl border border-slate-200/80 bg-white active:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs cursor-pointer"
+                                                className="flex-1 h-9 px-3 rounded-xl border border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 active:bg-slate-50 dark:active:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-2xs cursor-pointer"
                                             >
-                                                <QrCode className="h-3.5 w-3.5 text-amber-600" />
+                                                <QrCode className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                                                 <span>Compartilhar</span>
                                             </button>
 
@@ -568,7 +568,7 @@ export default function AdminFormsPage() {
                                                 disabled={isBusy}
                                                 onClick={() => handleDuplicate(form)}
                                                 aria-label="Duplicar formulário"
-                                                className="w-9 h-9 rounded-xl bg-white active:bg-amber-50 text-slate-500 border border-slate-200/80 flex items-center justify-center transition-all active:scale-[0.98] shadow-2xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="w-9 h-9 rounded-xl bg-white dark:bg-zinc-900 active:bg-amber-50 dark:active:bg-amber-500/10 text-slate-500 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center transition-all active:scale-[0.98] shadow-2xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 <Copy className="w-4 h-4" />
                                             </button>
@@ -580,8 +580,8 @@ export default function AdminFormsPage() {
                                                 aria-label={form.isActive ? 'Desativar formulário' : 'Ativar formulário'}
                                                 className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all active:scale-[0.98] shadow-2xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                                                     form.isActive
-                                                        ? 'border-emerald-200/80 bg-emerald-50 text-emerald-600 active:bg-emerald-100'
-                                                        : 'border-slate-200/80 bg-white text-slate-400 active:bg-slate-50'
+                                                        ? 'border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 active:bg-emerald-100'
+                                                        : 'border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-400 dark:text-zinc-500 active:bg-slate-50 dark:active:bg-zinc-800'
                                                 }`}
                                             >
                                                 <Power className="w-4 h-4" />
@@ -592,7 +592,7 @@ export default function AdminFormsPage() {
                                                 disabled={isBusy}
                                                 onClick={() => setDeleteTarget(form)}
                                                 aria-label="Excluir formulário"
-                                                className="w-9 h-9 rounded-xl bg-white active:bg-red-50 border border-slate-200/80 text-slate-500 flex items-center justify-center transition-all active:scale-[0.98] shadow-2xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                                className="w-9 h-9 rounded-xl bg-white dark:bg-zinc-900 active:bg-red-50 dark:active:bg-red-500/10 border border-slate-200/80 dark:border-zinc-700 text-slate-500 dark:text-zinc-400 flex items-center justify-center transition-all active:scale-[0.98] shadow-2xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                             >
                                                 <Trash2 className="w-4 h-4" />
                                             </button>
@@ -602,7 +602,7 @@ export default function AdminFormsPage() {
                                     {/* Desktop Top Content Area */}
                                     <div className="hidden md:block p-5">
                                         <div className="flex items-start gap-3.5">
-                                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                                 <ClipboardList className="h-5 w-5" />
                                             </div>
 
@@ -612,7 +612,7 @@ export default function AdminFormsPage() {
                                                     <div className="flex flex-wrap items-center gap-2 min-w-0">
                                                         <Link
                                                             to={`/admin/formularios/${form.id}/editar`}
-                                                            className="text-base font-semibold text-slate-900 group-hover:text-amber-600 transition-colors truncate leading-snug"
+                                                            className="text-base font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate leading-snug"
                                                         >
                                                             {form.title}
                                                         </Link>
@@ -622,8 +622,8 @@ export default function AdminFormsPage() {
                                                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                                                         {renderLocationBadge(form)}
                                                         {form.showOnLandingPage && (
-                                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/60">
-                                                                <Sparkles className="h-3 w-3 text-amber-600" />
+                                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20">
+                                                                <Sparkles className="h-3 w-3 text-amber-600 dark:text-amber-400" />
                                                                 Destaque na Home
                                                             </span>
                                                         )}
@@ -631,20 +631,20 @@ export default function AdminFormsPage() {
                                                 </div>
 
                                                 {/* Metadata row */}
-                                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500">
+                                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500 dark:text-zinc-400">
                                                     <CopyButton
                                                         content={getPublicUrl(form.slug)}
                                                         label={`/inscricao/${form.slug}`}
                                                         copiedLabel={`/inscricao/${form.slug}`}
                                                         iconClassName="h-3 w-3"
-                                                        copiedIconClassName="text-emerald-600"
+                                                        copiedIconClassName="text-emerald-600 dark:text-emerald-400"
                                                         title="Clique para copiar o link público"
                                                         onCopy={() => toast.success('Link público copiado para a área de transferência!')}
                                                         onCopyError={() => toast.error('Não foi possível copiar o link.')}
-                                                        className="font-mono bg-slate-50 hover:bg-slate-100 border border-slate-200/80 px-2.5 py-1 rounded-lg text-slate-700 cursor-pointer"
+                                                        className="font-mono bg-slate-50 dark:bg-zinc-950 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800 px-2.5 py-1 rounded-lg text-slate-700 dark:text-zinc-300 cursor-pointer"
                                                     />
 
-                                                    <span className="text-slate-300">·</span>
+                                                    <span className="text-slate-300 dark:text-zinc-700">·</span>
 
                                                     <span>
                                                         {formatStructureSummary(form)}
@@ -655,22 +655,22 @@ export default function AdminFormsPage() {
                                     </div>
 
                                     {/* Desktop Bottom Action Toolbar */}
-                                    <div className="hidden md:flex px-5 py-3 bg-slate-50/50 border-t border-slate-100 items-center justify-between gap-3">
+                                    <div className="hidden md:flex px-5 py-3 bg-slate-50/50 dark:bg-zinc-950/60 border-t border-slate-100 dark:border-zinc-800 items-center justify-between gap-3">
                                         {/* Left: Primary workflow actions */}
                                         <div className="flex flex-wrap items-center gap-2">
                                             <Link
                                                 to={`/admin/formularios/${form.id}/respostas`}
-                                                className="h-8 px-3 rounded-lg bg-amber-50 hover:bg-amber-100/80 text-amber-900 border border-amber-200/80 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
+                                                className="h-8 px-3 rounded-lg bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100/80 dark:hover:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/25 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors shadow-2xs"
                                             >
-                                                <Users className="h-3.5 w-3.5 text-amber-600" />
+                                                <Users className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                                                 <span>Respostas ({totalSubs})</span>
                                             </Link>
 
                                             <Link
                                                 to={`/admin/formularios/${form.id}/editar`}
-                                                className="h-8 px-3 rounded-lg border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1.5 transition-colors shadow-2xs"
+                                                className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-medium inline-flex items-center gap-1.5 transition-colors shadow-2xs"
                                             >
-                                                <Edit3 className="h-3.5 w-3.5 text-slate-500" />
+                                                <Edit3 className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
                                                 <span>Editar</span>
                                             </Link>
 
@@ -678,9 +678,9 @@ export default function AdminFormsPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => setShareForm(form)}
-                                                    className="h-8 px-3 rounded-lg border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+                                                    className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200 text-xs font-medium inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
                                                 >
-                                                    <QrCode className="h-3.5 w-3.5 text-amber-600" />
+                                                    <QrCode className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                                                     <span>Compartilhar</span>
                                                 </button>
                                             </Tooltip>
@@ -693,7 +693,7 @@ export default function AdminFormsPage() {
                                                     type="button"
                                                     disabled={isBusy}
                                                     onClick={() => handleDuplicate(form)}
-                                                    className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-slate-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                                    className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-slate-200/80 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 flex items-center justify-center transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                                 >
                                                     <Copy className="w-4 h-4" />
                                                 </button>
@@ -706,8 +706,8 @@ export default function AdminFormsPage() {
                                                     onClick={() => handleToggleActive(form)}
                                                     className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                                                         form.isActive
-                                                            ? 'border-emerald-200/80 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 hover:border-emerald-300'
-                                                            : 'border-slate-200/80 bg-white text-slate-400 hover:text-slate-700 hover:bg-slate-50'
+                                                            ? 'border-emerald-200/80 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300'
+                                                            : 'border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-800'
                                                     }`}
                                                 >
                                                     <Power className="w-4 h-4" />
@@ -719,7 +719,7 @@ export default function AdminFormsPage() {
                                                     type="button"
                                                     disabled={isBusy}
                                                     onClick={() => setDeleteTarget(form)}
-                                                    className="w-8 h-8 rounded-xl bg-white hover:bg-red-50 border border-slate-200/80 hover:border-red-300 text-slate-500 hover:text-red-600 flex items-center justify-center transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                                                    className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-500/10 border border-slate-200/80 dark:border-zinc-700 hover:border-red-300 dark:hover:border-red-500/40 text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-all shadow-2xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                                                 >
                                                     <Trash2 className="w-4 h-4" />
                                                 </button>
@@ -739,17 +739,17 @@ export default function AdminFormsPage() {
                 onClose={() => !isCreatingTemplate && setIsNewModalOpen(false)}
                 className="relative z-[100000] w-full max-w-xl"
             >
-                <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xl p-6 sm:p-7 space-y-6">
-                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-100">
+                <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xl p-6 sm:p-7 space-y-6">
+                    <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-100 dark:border-zinc-800">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <Plus className="h-5 w-5" />
                             </div>
                             <div>
-                                <h2 className="text-lg font-bold text-slate-900">
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                                     Criar Novo Formulário
                                 </h2>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     Selecione como prefere começar a criação do formulário.
                                 </p>
                             </div>
@@ -757,7 +757,7 @@ export default function AdminFormsPage() {
                         <button
                             type="button"
                             onClick={() => setIsNewModalOpen(false)}
-                            className="h-8 w-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors"
+                            className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center transition-colors"
                         >
                             <X className="h-4 w-4" />
                         </button>
@@ -769,7 +769,7 @@ export default function AdminFormsPage() {
                             type="button"
                             disabled={isCreatingTemplate}
                             onClick={handleCreateFromTemplate}
-                            className="text-left p-5 rounded-2xl border-2 border-amber-400/80 bg-amber-50/30 hover:bg-amber-50/70 transition-all flex items-start gap-4 group disabled:opacity-60 relative overflow-hidden"
+                            className="text-left p-5 rounded-2xl border-2 border-amber-400/80 dark:border-amber-500/50 bg-amber-50/30 dark:bg-amber-500/10 hover:bg-amber-50/70 dark:hover:bg-amber-500/15 transition-all flex items-start gap-4 group disabled:opacity-60 relative overflow-hidden"
                         >
                             <div className="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
                                 {isCreatingTemplate ? (
@@ -780,14 +780,14 @@ export default function AdminFormsPage() {
                             </div>
                             <div className="space-y-1.5 flex-1 min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-sm font-bold text-slate-900 group-hover:text-amber-800 transition-colors">
+                                    <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 group-hover:text-amber-800 dark:group-hover:text-amber-300 transition-colors">
                                         Modelo Oficial: Inscrição Brilha Mais 2027
                                     </span>
-                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-200/80">
+                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30">
                                         Recomendado
                                     </span>
                                 </div>
-                                <p className="text-xs text-slate-600 leading-relaxed">
+                                <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
                                     Ficha única pronta para a Trilha de Conhecimento: 4 blocos temáticos na mesma tela, 15 campos cadastrais, infraestrutura, experiência profissional condicional e considerações finais.
                                 </p>
                             </div>
@@ -801,16 +801,16 @@ export default function AdminFormsPage() {
                                 setIsNewModalOpen(false);
                                 navigate('/admin/formularios/novo');
                             }}
-                            className="text-left p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/60 transition-all flex items-start gap-4 group"
+                            className="text-left p-5 rounded-2xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950/60 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50/60 dark:hover:bg-zinc-800/60 transition-all flex items-start gap-4 group"
                         >
-                            <div className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 flex items-center justify-center shrink-0">
                                 <FileSpreadsheet className="h-5 w-5" />
                             </div>
                             <div className="space-y-1.5 flex-1">
-                                <span className="text-sm font-bold text-slate-900 group-hover:text-slate-800 transition-colors block">
+                                <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 group-hover:text-slate-800 dark:group-hover:text-white transition-colors block">
                                     Formulário em Branco
                                 </span>
-                                <p className="text-xs text-slate-500 leading-relaxed">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
                                     Crie uma ficha única do zero, organizando blocos temáticos, campos lado a lado, múltipla escolha e regras condicionais inline.
                                 </p>
                             </div>
@@ -826,30 +826,30 @@ export default function AdminFormsPage() {
                 className="relative z-[100000] w-full max-w-md"
             >
                 {shareForm && (
-                    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-2xl p-6 sm:p-7 space-y-6">
-                        <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-2xl p-6 sm:p-7 space-y-6">
+                        <div className="flex items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
                             <div>
-                                <h2 className="text-lg font-bold text-slate-900">
+                                <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                                     Compartilhar Formulário
                                 </h2>
-                                <p className="text-xs text-slate-500 mt-0.5 truncate max-w-[280px]">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 truncate max-w-[280px]">
                                     {shareForm.title}
                                 </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setShareForm(null)}
-                                className="h-8 w-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition-colors"
+                                className="h-8 w-8 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 flex items-center justify-center transition-colors"
                             >
                                 <X className="h-4 w-4" />
                             </button>
                         </div>
 
                         {/* QR Code Container */}
-                        <div className="flex flex-col items-center gap-3.5 p-5 rounded-2xl bg-slate-50/70 border border-slate-200/70">
+                        <div className="flex flex-col items-center gap-3.5 p-5 rounded-2xl bg-slate-50/70 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800">
                             <div
                                 ref={qrWrapperRef}
-                                className="p-3.5 bg-white rounded-xl border border-slate-200/80 shadow-2xs"
+                                className="p-3.5 bg-white rounded-xl border border-slate-200/80 dark:border-zinc-700 shadow-2xs"
                             >
                                 <QRCodeCanvas
                                     value={getPublicUrl(shareForm.slug)}
@@ -861,16 +861,16 @@ export default function AdminFormsPage() {
                             <button
                                 type="button"
                                 onClick={() => handleDownloadQr(shareForm.slug)}
-                                className="h-9 px-4 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 shadow-2xs"
+                                className="h-9 px-4 rounded-xl border border-slate-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 shadow-2xs"
                             >
-                                <Download className="h-3.5 w-3.5 text-slate-500" />
+                                <Download className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
                                 <span>Baixar Imagem QR Code (PNG)</span>
                             </button>
                         </div>
 
                         {/* URL copy bar */}
                         <div className="space-y-1.5">
-                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                                 Link de Acesso Público (Sem login)
                             </label>
                             <div className="flex items-center gap-2">
@@ -878,7 +878,7 @@ export default function AdminFormsPage() {
                                     type="text"
                                     readOnly
                                     value={getPublicUrl(shareForm.slug)}
-                                    className="flex-1 min-w-0 h-10 px-3.5 rounded-xl border border-slate-200/90 bg-slate-50 text-xs font-mono text-slate-700 focus:outline-none"
+                                    className="flex-1 min-w-0 h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950 text-xs font-mono text-slate-700 dark:text-zinc-200 focus:outline-none"
                                 />
                                 <CopyButton
                                     content={getPublicUrl(shareForm.slug)}
@@ -893,14 +893,14 @@ export default function AdminFormsPage() {
                         </div>
 
                         {/* Open in new tab link */}
-                        <div className="pt-2 border-t border-slate-100 flex justify-end">
+                        <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
                             <a
                                 href={getPublicUrl(shareForm.slug)}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="h-10 px-4 rounded-xl border border-slate-200/90 hover:bg-slate-50 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5 shadow-2xs transition-colors"
+                                className="h-10 px-4 rounded-xl border border-slate-200/90 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 inline-flex items-center gap-1.5 shadow-2xs transition-colors"
                             >
-                                <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                                <ExternalLink className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" />
                                 <span>Abrir Formulário no Navegador</span>
                             </a>
                         </div>

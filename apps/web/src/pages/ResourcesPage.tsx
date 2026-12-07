@@ -67,10 +67,10 @@ export default function ResourcesPage() {
             {/* Header V2 Minimalist */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
+                    <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">
                         Recursos
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
                         Biblioteca de conteúdos, tutoriais e orientações.
                     </p>
                 </div>
@@ -90,12 +90,12 @@ export default function ResourcesPage() {
                         </div>
                     ))
                 ) : visibleResources.length === 0 ? (
-                    <div className="col-span-full flex flex-col items-center justify-center p-12 text-center bg-white rounded-2xl border border-slate-200/80 shadow-sm">
-                        <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+                    <div className="col-span-full flex flex-col items-center justify-center p-12 text-center bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200/80 dark:border-zinc-800/80 shadow-sm">
+                        <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-500 mb-3">
                             <LucideVideo className="w-6 h-6" />
                         </div>
-                        <h3 className="text-base font-semibold text-slate-900">Nenhum recurso disponível</h3>
-                        <p className="text-sm text-slate-500 mt-1 max-w-sm">
+                        <h3 className="text-base font-semibold text-slate-900 dark:text-zinc-100">Nenhum recurso disponível</h3>
+                        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1 max-w-sm">
                             Novos tutoriais e vídeos informativos serão disponibilizados em breve.
                         </p>
                     </div>
@@ -109,7 +109,7 @@ export default function ResourcesPage() {
                             className="flex flex-col gap-3 group cursor-pointer"
                             onClick={() => handleSelectVideo(item.videoSrc!)}
                         >
-                            <div className="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm group-hover:shadow-md transition-all duration-300">
+                            <div className="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm group-hover:shadow-md transition-all duration-300">
                                 <video
                                     src={item.videoSrc}
                                     className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
@@ -138,10 +138,10 @@ export default function ResourcesPage() {
                             </div>
 
                             <div className="px-0.5">
-                                <h3 className="text-sm font-semibold text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug">
                                     {item.title}
                                 </h3>
-                                <p className="text-xs text-slate-500 font-normal mt-0.5 line-clamp-2">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 font-normal mt-0.5 line-clamp-2">
                                     {item.description}
                                 </p>
                             </div>

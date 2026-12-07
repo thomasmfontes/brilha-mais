@@ -39,7 +39,7 @@ export function PortalModal({ isOpen, onClose, children, preventCloseOnOverlayCl
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.18, ease: "easeOut" }}
                         onClick={() => !preventCloseOnOverlayClick && onClose()}
-                        className="fixed inset-0 bg-slate-950/60 will-change-[opacity]"
+                        className="fixed inset-0 bg-slate-950/60 dark:bg-black/75 will-change-[opacity]"
                     />
                     
                     {/* Conteúdo do Modal */}

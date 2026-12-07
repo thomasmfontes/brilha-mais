@@ -22,20 +22,20 @@ const TermosPage: React.FC = () => {
             toc={toc}
         >
             {/* Quick Summary Notice */}
-            <div className="rounded-xl border border-amber-200/70 bg-amber-50/50 p-4 sm:p-5 mb-8 flex items-start gap-3">
-                <Info className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
-                <div className="text-xs text-amber-900 leading-relaxed">
-                    <p className="font-semibold text-amber-950 mb-1">Resumo em linguagem simples</p>
+            <div className="rounded-xl border border-amber-200/70 bg-amber-50/50 dark:border-amber-500/20 dark:bg-amber-500/10 p-4 sm:p-5 mb-8 flex items-start gap-3">
+                <Info className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 shrink-0" />
+                <div className="text-xs text-amber-900 dark:text-amber-200/90 leading-relaxed">
+                    <p className="font-semibold text-amber-950 dark:text-amber-200 mb-1">Resumo em linguagem simples</p>
                     <p>
                         Ao utilizar o Brilha Mais, você concorda em respeitar os direitos autorais dos conteúdos, manter suas credenciais de acesso seguras e utilizar a plataforma para fins legítimos de estudo e capacitação.
                     </p>
                 </div>
             </div>
 
-            <div className="space-y-10 text-sm leading-relaxed text-zinc-600">
+            <div className="space-y-10 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                 <section id="aceitacao" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">01</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">01</span>
                         Aceitação dos Termos
                     </h2>
                     <p>
@@ -47,8 +47,8 @@ const TermosPage: React.FC = () => {
                 </section>
 
                 <section id="servico" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">02</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">02</span>
                         Descrição do Serviço
                     </h2>
                     <p>
@@ -63,8 +63,8 @@ const TermosPage: React.FC = () => {
                 </section>
 
                 <section id="contas" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">03</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">03</span>
                         Contas de Usuário e Autenticação
                     </h2>
                     <p>
@@ -76,8 +76,8 @@ const TermosPage: React.FC = () => {
                 </section>
 
                 <section id="propriedade" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">04</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">04</span>
                         Propriedade Intelectual
                     </h2>
                     <p>
@@ -89,8 +89,8 @@ const TermosPage: React.FC = () => {
                 </section>
 
                 <section id="responsabilidade" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">05</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">05</span>
                         Limitação de Responsabilidade
                     </h2>
                     <p>
@@ -99,8 +99,8 @@ const TermosPage: React.FC = () => {
                 </section>
 
                 <section id="alteracoes" className="scroll-mt-32 space-y-3">
-                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 flex items-center gap-2.5 border-b border-zinc-100 pb-2">
-                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 text-xs flex items-center justify-center font-mono font-medium">06</span>
+                    <h2 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-zinc-50 flex items-center gap-2.5 border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                        <span className="h-6 w-6 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 text-xs flex items-center justify-center font-mono font-medium">06</span>
                         Alterações nos Termos
                     </h2>
                     <p>

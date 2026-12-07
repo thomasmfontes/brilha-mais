@@ -36,21 +36,21 @@ export default function ExplorePage() {
         <div className="space-y-8 w-full pb-10">
             {/* Header */}
             <div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Explorar conteúdo</h1>
-                <p className="text-sm text-zinc-500 mt-1">Encontre seu próximo curso e expanda seus conhecimentos.</p>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Explorar conteúdo</h1>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Encontre seu próximo curso e expanda seus conhecimentos.</p>
             </div>
 
             {/* Search and Filters */}
             <div className="space-y-4">
                 {/* Search Bar */}
                 <div className="relative flex-1 group max-w-2xl">
-                    <LucideSearch className="h-4 w-4 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 group-focus-within:text-[#F19B0A] transition-colors" />
+                    <LucideSearch className="h-4 w-4 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 group-focus-within:text-[#F19B0A] transition-colors" />
                     <input
                         type="text"
                         placeholder="Buscar cursos por título ou instrutor..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-white border border-zinc-200/80 rounded-xl pl-11 pr-4 py-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/10 outline-none transition-colors shadow-xs"
+                        className="w-full bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl pl-11 pr-4 py-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/10 outline-none transition-colors shadow-xs"
                     />
                 </div>
 
@@ -61,14 +61,14 @@ export default function ExplorePage() {
                         className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border whitespace-nowrap active:scale-[0.98] ${
                             selectedCategory === null
                                 ? "bg-[#F19B0A] text-white border-[#F19B0A] shadow-xs"
-                                : "bg-white text-zinc-600 border-zinc-200/80 hover:border-zinc-300 hover:text-zinc-900"
+                                : "bg-white text-zinc-600 border-zinc-200/80 hover:border-zinc-300 hover:text-zinc-900 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
                         }`}
                     >
                         Todos
                     </button>
                     {categories.length === 0 && isLoading ? (
                         [...Array(4)].map((_, i) => (
-                            <div key={i} className="h-9 w-24 bg-zinc-100 rounded-xl animate-pulse" />
+                            <div key={i} className="h-9 w-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
                         ))
                     ) : (
                         categories.map((cat) => (
@@ -78,11 +78,11 @@ export default function ExplorePage() {
                                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
                                     selectedCategory === cat.id
                                         ? "bg-[#F19B0A] text-white border-[#F19B0A] shadow-xs"
-                                        : "bg-white text-zinc-600 border-zinc-200/80 hover:border-zinc-300 hover:text-zinc-900"
+                                        : "bg-white text-zinc-600 border-zinc-200/80 hover:border-zinc-300 hover:text-zinc-900 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
                                 }`}
                             >
                                 {cat.icon && (
-                                    <div className={selectedCategory === cat.id ? "text-white" : "text-zinc-500"}>
+                                    <div className={selectedCategory === cat.id ? "text-white" : "text-zinc-500 dark:text-zinc-400"}>
                                         {getIconComponent(cat.icon, "h-3.5 w-3.5")}
                                     </div>
                                 )}
@@ -97,7 +97,7 @@ export default function ExplorePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
                 {isLoading ? (
                     [...Array(8)].map((_, i) => (
-                        <div key={i} className="bg-white border border-zinc-200/80 rounded-2xl p-4 space-y-4">
+                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 space-y-4">
                             <Skeleton className="h-40 w-full" variant="rounded" />
                             <div className="space-y-2">
                                 <Skeleton className="h-4 w-3/4" variant="rectangle" />
@@ -111,12 +111,12 @@ export default function ExplorePage() {
                     ))
                 ) : (
                     <div className="col-span-full py-16 text-center space-y-3">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-400">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500">
                             <LucideSearch className="h-6 w-6" />
                         </div>
                         <div>
-                            <p className="text-zinc-900 font-semibold text-sm">Nenhum curso encontrado</p>
-                            <p className="text-zinc-500 text-xs mt-1">Tente ajustar seus termos de busca ou selecionar outra categoria.</p>
+                            <p className="text-zinc-900 dark:text-zinc-100 font-semibold text-sm">Nenhum curso encontrado</p>
+                            <p className="text-zinc-500 dark:text-zinc-400 text-xs mt-1">Tente ajustar seus termos de busca ou selecionar outra categoria.</p>
                         </div>
                     </div>
                 )}

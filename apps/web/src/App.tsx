@@ -29,6 +29,7 @@ import MeetingScanner from "./pages/MeetingScanner";
 import { AppLayout } from "./layouts/AppLayout";
 import { Toaster } from "sileo";
 import UpdateNotifier from "./components/UpdateNotifier";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import logo from "./assets/logo.png";
 
 // Clean Minimal Home Page
@@ -66,16 +67,16 @@ function RepositorioRedirect() {
     }, []);
 
     return (
-        <div className="flex h-screen w-screen items-center justify-center bg-zinc-50">
+        <div className="flex h-screen w-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
             <div className="flex flex-col items-center gap-3">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
-                <p className="text-sm font-medium text-zinc-600">Redirecionando para o repositório...</p>
+                <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Redirecionando para o repositório...</p>
             </div>
         </div>
     );
 }
 
-function App() {
+function AppContent() {
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
     useEffect(() => {
@@ -134,7 +135,15 @@ function App() {
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </BrowserRouter>
-    )
+    );
+}
+
+function App() {
+    return (
+        <ThemeProvider>
+            <AppContent />
+        </ThemeProvider>
+    );
 }
 
 export default App;

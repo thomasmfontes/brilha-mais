@@ -305,8 +305,8 @@ export default function InstructorDashboard() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Painel do Instrutor</h1>
-                    <p className="text-sm text-zinc-500 mt-1">Gestão de conteúdos e desempenho.</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Painel do Instrutor</h1>
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Gestão de conteúdos e desempenho.</p>
                 </div>
                 <button
                     onClick={() => setIsCreateModalOpen(true)}
@@ -335,13 +335,13 @@ export default function InstructorDashboard() {
             </div>
 
             {hasError && !isLoadingCourses && (
-                <div className="bg-amber-50/50 border border-amber-200 rounded-xl p-6 text-center space-y-4">
-                    <div className="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center mx-auto text-amber-600">
+                <div className="bg-amber-50/50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-xl p-6 text-center space-y-4">
+                    <div className="h-12 w-12 bg-amber-100 dark:bg-amber-500/20 rounded-xl flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
                         <LucideAlertCircle className="h-6 w-6" />
                     </div>
                     <div className="max-w-md mx-auto space-y-1">
-                        <h2 className="text-base font-semibold text-amber-900">Instabilidade Detectada</h2>
-                        <p className="text-amber-700/80 text-xs leading-relaxed">
+                        <h2 className="text-base font-semibold text-amber-900 dark:text-amber-300">Instabilidade Detectada</h2>
+                        <p className="text-amber-700/80 dark:text-amber-300/80 text-xs leading-relaxed">
                             Não conseguimos carregar todos os dados. Isso geralmente acontece durante atualizações do sistema.
                         </p>
                     </div>
@@ -358,13 +358,13 @@ export default function InstructorDashboard() {
             )}
 
             {/* Segmented Control Tabs */}
-            <div className="inline-flex p-1 bg-slate-100 rounded-xl gap-1 w-fit">
+            <div className="inline-flex p-1 bg-slate-100 dark:bg-zinc-900 dark:border dark:border-zinc-800 rounded-xl gap-1 w-fit">
                 <button
                     onClick={() => setActiveTab('cursos')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                         activeTab === 'cursos'
-                            ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                            : 'text-slate-500 hover:text-slate-900'
+                            ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold'
+                            : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
                     }`}
                 >
                     Cursos
@@ -373,8 +373,8 @@ export default function InstructorDashboard() {
                     onClick={() => setActiveTab('turmas')}
                     className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                         activeTab === 'turmas'
-                            ? 'bg-white text-slate-900 shadow-2xs font-semibold'
-                            : 'text-slate-500 hover:text-slate-900'
+                            ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold'
+                            : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'
                     }`}
                 >
                     Chamadas
@@ -382,11 +382,11 @@ export default function InstructorDashboard() {
             </div>
 
             {activeTab === 'cursos' ? (
-                <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                         <div>
-                            <h2 className="text-sm font-semibold text-slate-900">Meus Cursos</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Gerencie seus cursos publicados e rascunhos</p>
+                            <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Meus Cursos</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Gerencie seus cursos publicados e rascunhos</p>
                         </div>
                     </div>
 
@@ -394,7 +394,7 @@ export default function InstructorDashboard() {
                     <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left">
                             <thead>
-                                <tr className="border-b border-slate-100 text-xs font-medium text-slate-500 bg-slate-50/75">
+                                <tr className="border-b border-slate-100 dark:border-zinc-800 text-xs font-medium text-slate-500 dark:text-zinc-400 bg-slate-50/75 dark:bg-zinc-800/40">
                                     <th className="px-5 py-3">Informações do Curso</th>
                                     {(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') && (
                                         <th className="px-5 py-3">Criador</th>
@@ -404,7 +404,7 @@ export default function InstructorDashboard() {
                                     <th className="px-5 py-3 text-right">Gerenciamento</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
                                 {isLoadingCourses ? (
                                     [...Array(3)].map((_, i) => (
                                         <tr key={i}>
@@ -440,17 +440,17 @@ export default function InstructorDashboard() {
                                 ) : courses.length === 0 ? (
                                     <tr>
                                         <td colSpan={5} className="px-5 py-12 text-center">
-                                            <LucideFileText className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                            <p className="text-sm font-medium text-slate-700">Nenhum curso encontrado</p>
-                                            <p className="text-xs text-slate-400 mt-0.5">Comece criando um novo curso no botão acima</p>
+                                            <LucideFileText className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                            <p className="text-sm font-medium text-slate-700 dark:text-zinc-300">Nenhum curso encontrado</p>
+                                            <p className="text-xs text-slate-400 dark:text-zinc-500 mt-0.5">Comece criando um novo curso no botão acima</p>
                                         </td>
                                     </tr>
                                 ) : (
                                     courses.map((course, idx) => (
-                                        <tr key={idx} className="hover:bg-slate-50/50 transition-colors group">
+                                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-zinc-800/40 transition-colors group">
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="h-10 w-16 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                                                    <div className="h-10 w-16 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0">
                                                         <img
                                                             src={resolveThumbnail(course.thumbnail)}
                                                             alt=""
@@ -458,15 +458,15 @@ export default function InstructorDashboard() {
                                                         />
                                                     </div>
                                                     <div className="flex flex-col min-w-0">
-                                                        <span className="font-medium text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug line-clamp-1">
+                                                        <span className="font-medium text-sm text-slate-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug line-clamp-1">
                                                             {course.title}
                                                         </span>
                                                         <div className="flex items-center gap-2 mt-0.5">
-                                                            <span className="text-xs text-slate-400 font-normal">
+                                                            <span className="text-xs text-slate-400 dark:text-zinc-500 font-normal">
                                                                 {course.categoryName || (typeof course.category === 'object' ? (course.category as any)?.name : (course.category || 'Sem categoria'))}
                                                             </span>
                                                             {course.isGlobal && (
-                                                                <span className="text-[11px] font-medium bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded border border-slate-200">
+                                                                <span className="text-[11px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 px-1.5 py-0.2 rounded border border-slate-200 dark:border-zinc-700">
                                                                     Global
                                                                 </span>
                                                             )}
@@ -476,7 +476,7 @@ export default function InstructorDashboard() {
                                             </td>
                                             {(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') && (
                                                 <td className="px-5 py-3.5">
-                                                    <span className="text-xs font-medium text-slate-600">{(course as any).instructorName || '—'}</span>
+                                                    <span className="text-xs font-medium text-slate-600 dark:text-zinc-400">{(course as any).instructorName || '—'}</span>
                                                 </td>
                                             )}
                                             <td className="px-5 py-3.5">
@@ -487,8 +487,8 @@ export default function InstructorDashboard() {
                                                         updatingStatusId === course.id ? 'opacity-50' : ''
                                                     } ${
                                                         course.status === 'Publicado'
-                                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 hover:bg-emerald-100/80'
-                                                            : 'bg-amber-50 text-amber-700 border-amber-200/80 hover:bg-amber-100/80'
+                                                            ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/20 hover:bg-emerald-100/80 dark:hover:bg-emerald-500/20'
+                                                            : 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/20 hover:bg-amber-100/80 dark:hover:bg-amber-500/20'
                                                     }`}
                                                     title={course.status === 'Publicado' ? 'Clique para Privatizar' : 'Clique para Publicar'}
                                                 >
@@ -505,9 +505,9 @@ export default function InstructorDashboard() {
                                             <td className="px-5 py-3.5 text-center">
                                                 <Link
                                                     to={`/instructor/course/${course.id}/progress`}
-                                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-slate-700 hover:border-amber-400 hover:text-amber-700 transition-colors text-xs font-medium"
+                                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-400 dark:hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300 transition-colors text-xs font-medium"
                                                 >
-                                                    <LucideUsers className="h-3.5 w-3.5 text-slate-400" />
+                                                    <LucideUsers className="h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                                                     <span>{course.students}</span>
                                                 </Link>
                                             </td>
@@ -515,14 +515,14 @@ export default function InstructorDashboard() {
                                                 <div className="flex justify-end gap-1.5">
                                                     <Link
                                                         to={`/instructor/course/${course.id}/syllabus`}
-                                                        className="p-1.5 rounded-lg bg-slate-900 text-white hover:bg-amber-500 transition-colors shadow-2xs"
+                                                        className="p-1.5 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-amber-500 dark:hover:bg-amber-500 dark:hover:text-white transition-colors shadow-2xs"
                                                         title="Gerenciar Grade"
                                                     >
                                                         <LucideLayout className="h-3.5 w-3.5" />
                                                     </Link>
                                                     <button
                                                         onClick={() => handleEdit(course)}
-                                                        className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 transition-colors"
+                                                        className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                                         title="Editar"
                                                     >
                                                         <LucideEdit className="h-3.5 w-3.5" />
@@ -545,7 +545,7 @@ export default function InstructorDashboard() {
                                                                 }
                                                             }
                                                         })}
-                                                        className="p-1.5 rounded-lg border border-slate-200 text-slate-400 hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors"
+                                                        className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-400 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-500/30 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                                         title="Excluir"
                                                     >
                                                         <LucideTrash2 className="h-3.5 w-3.5" />
@@ -560,7 +560,7 @@ export default function InstructorDashboard() {
                     </div>
 
                     {/* Mobile: Course List (Cards) */}
-                    <div className="md:hidden divide-y divide-slate-100">
+                    <div className="md:hidden divide-y divide-slate-100 dark:divide-zinc-800">
                         {isLoadingCourses ? (
                             [1, 2, 3].map((_, i) => (
                                 <div key={i} className="p-4 space-y-3">
@@ -575,14 +575,14 @@ export default function InstructorDashboard() {
                             ))
                         ) : courses.length === 0 ? (
                             <div className="text-center py-8 px-4">
-                                <LucideFileText className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <p className="text-xs font-medium text-slate-500">Nenhum curso criado ainda.</p>
+                                <LucideFileText className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Nenhum curso criado ainda.</p>
                             </div>
                         ) : (
                             courses.map((course, idx) => (
                                 <div key={idx} className="p-4 space-y-3">
                                     <div className="flex gap-3">
-                                        <div className="h-14 w-20 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
+                                        <div className="h-14 w-20 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0">
                                             <img
                                                 src={resolveThumbnail(course.thumbnail)}
                                                 alt=""
@@ -590,17 +590,17 @@ export default function InstructorDashboard() {
                                             />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <h3 className="font-medium text-sm text-slate-900 line-clamp-2 leading-snug">{course.title}</h3>
+                                            <h3 className="font-medium text-sm text-slate-900 dark:text-zinc-100 line-clamp-2 leading-snug">{course.title}</h3>
                                             <div className="flex items-center gap-1.5 mt-1">
-                                                <span className="text-xs text-slate-400 font-normal">
+                                                <span className="text-xs text-slate-400 dark:text-zinc-500 font-normal">
                                                     {course.categoryName || (typeof course.category === 'object' ? (course.category as any)?.name : (course.category || 'Sem categoria'))}
                                                 </span>
                                                 {course.isGlobal && (
-                                                    <span className="text-[10px] font-medium bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">Global</span>
+                                                    <span className="text-[10px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 px-1.5 py-0.5 rounded border border-slate-200 dark:border-zinc-700">Global</span>
                                                 )}
                                             </div>
                                             {(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') && (
-                                                <span className="text-xs text-slate-500 block mt-1">
+                                                <span className="text-xs text-slate-500 dark:text-zinc-400 block mt-1">
                                                     {(course as any).instructorName}
                                                 </span>
                                             )}
@@ -613,8 +613,8 @@ export default function InstructorDashboard() {
                                             disabled={updatingStatusId === course.id}
                                             className={`h-8 px-2.5 rounded-lg text-xs font-medium border transition-colors inline-flex items-center gap-1.5 ${
                                                 course.status === 'Publicado'
-                                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-                                                    : 'bg-amber-50 text-amber-700 border-amber-200/80'
+                                                    ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/20'
+                                                    : 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/20'
                                             }`}
                                         >
                                             {updatingStatusId === course.id ? <LoadingSpinner size="xs" variant="current" /> : (
@@ -628,20 +628,20 @@ export default function InstructorDashboard() {
                                         <div className="flex gap-1.5">
                                             <Link
                                                 to={`/instructor/course/${course.id}/progress`}
-                                                className="h-8 px-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 flex items-center gap-1 text-xs font-medium"
+                                                className="h-8 px-2 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 flex items-center gap-1 text-xs font-medium"
                                             >
                                                 <LucideUsers className="h-3.5 w-3.5" />
                                                 <span>{course.students}</span>
                                             </Link>
                                             <Link
                                                 to={`/instructor/course/${course.id}/syllabus`}
-                                                className="h-8 w-8 rounded-lg bg-slate-900 text-white flex items-center justify-center hover:bg-amber-500 transition-colors shadow-2xs"
+                                                className="h-8 w-8 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center hover:bg-amber-500 dark:hover:bg-amber-500 dark:hover:text-white transition-colors shadow-2xs"
                                             >
                                                 <LucideLayout className="h-3.5 w-3.5" />
                                             </Link>
                                             <button
                                                 onClick={() => handleEdit(course)}
-                                                className="h-8 w-8 rounded-lg border border-slate-200 text-slate-600 flex items-center justify-center hover:bg-slate-100 transition-colors"
+                                                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                                             >
                                                 <LucideEdit className="h-3.5 w-3.5" />
                                             </button>
@@ -662,7 +662,7 @@ export default function InstructorDashboard() {
                                                         }
                                                     }
                                                 })}
-                                                className="h-8 w-8 rounded-lg border border-slate-200 text-slate-400 flex items-center justify-center hover:text-red-600 hover:border-red-200 hover:bg-red-50 transition-colors"
+                                                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-400 dark:text-zinc-400 flex items-center justify-center hover:text-red-600 dark:hover:text-red-400 hover:border-red-200 dark:hover:border-red-500/30 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                             >
                                                 <LucideTrash2 className="h-3.5 w-3.5" />
                                             </button>
@@ -675,17 +675,17 @@ export default function InstructorDashboard() {
                 </div>
             ) : (
                 /* Chamadas Tab */
-                <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
                         <div>
-                            <h2 className="text-sm font-semibold text-slate-900">Minhas Turmas</h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Turmas presenciais e listas de chamada</p>
+                            <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Minhas Turmas</h2>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Turmas presenciais e listas de chamada</p>
                         </div>
                     </div>
                     <div className="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {isLoadingTurmas ? (
                             [1, 2, 3].map(i => (
-                                <div key={i} className="bg-slate-50/75 border border-slate-200/80 rounded-xl p-5 space-y-3">
+                                <div key={i} className="bg-slate-50/75 dark:bg-zinc-800/40 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-5 space-y-3">
                                     <Skeleton className="h-5 w-3/4" variant="rounded" />
                                     <Skeleton className="h-3.5 w-full" variant="rectangle" />
                                     <Skeleton className="h-9 w-full mt-3" variant="rounded" />
@@ -693,19 +693,19 @@ export default function InstructorDashboard() {
                             ))
                         ) : myTurmas.length === 0 ? (
                             <div className="col-span-full text-center py-10">
-                                <LucideUsers className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                <p className="text-sm font-medium text-slate-600">Você não está atribuído a nenhuma turma presencial.</p>
+                                <LucideUsers className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                <p className="text-sm font-medium text-slate-600 dark:text-zinc-400">Você não está atribuído a nenhuma turma presencial.</p>
                             </div>
                         ) : (
                             myTurmas.map((turma, idx) => (
-                                <div key={idx} className="bg-white border border-slate-200/80 rounded-xl p-5 flex flex-col justify-between hover:border-amber-300 transition-all shadow-2xs">
+                                <div key={idx} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-5 flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-500/40 transition-all shadow-2xs">
                                     <div>
-                                        <h3 className="font-semibold text-base text-slate-900 mb-1 leading-snug">{turma.name}</h3>
-                                        {turma.description && <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">{turma.description}</p>}
+                                        <h3 className="font-semibold text-base text-slate-900 dark:text-zinc-100 mb-1 leading-snug">{turma.name}</h3>
+                                        {turma.description && <p className="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2 leading-relaxed">{turma.description}</p>}
                                     </div>
                                     <Link 
                                         to={`/instructor/turma/${turma.id}/meetings`}
-                                        className="mt-4 h-9 px-3 bg-slate-900 hover:bg-amber-500 text-white rounded-lg font-medium text-xs transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
+                                        className="mt-4 h-9 px-3 bg-slate-900 dark:bg-zinc-100 hover:bg-amber-500 dark:hover:bg-amber-500 text-white dark:text-zinc-900 dark:hover:text-white rounded-lg font-medium text-xs transition-colors flex items-center justify-center gap-1.5 shadow-2xs"
                                     >
                                         <LucideLayout className="h-3.5 w-3.5" />
                                         Gerenciar Chamadas
@@ -723,18 +723,18 @@ export default function InstructorDashboard() {
                     initial={{ scale: 0.96, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.96, opacity: 0 }}
-                    className="relative w-full max-w-lg bg-white border border-slate-200/80 rounded-2xl p-6 shadow-xl flex flex-col max-h-[90vh] overflow-hidden"
+                    className="relative w-full max-w-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col max-h-[90vh] overflow-hidden"
                 >
                     <div className="mb-5 flex items-start justify-between shrink-0">
                         <div>
-                            <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                                 {editingCourse ? 'Editar Conteúdo' : 'Novo Conteúdo'}
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">Preencha as informações para gerenciar seu curso.</p>
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Preencha as informações para gerenciar seu curso.</p>
                         </div>
                         <button
                             onClick={handleCloseModal}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                         >
                             <LucideX className="h-5 w-5" />
                         </button>
@@ -743,26 +743,26 @@ export default function InstructorDashboard() {
                     <form className="flex-1 flex flex-col min-h-0" onSubmit={handleSave}>
                         <div className="flex-1 overflow-y-auto space-y-4 pr-1 pb-4">
                             <div className="space-y-1.5">
-                                <label className="text-xs font-medium text-slate-700">Título do Curso</label>
+                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Título do Curso</label>
                                 <input
                                     required
                                     type="text"
                                     value={newCourse.title}
                                     onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
                                     placeholder="Ex: Domine o Mercado de Capitais"
-                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
                                 />
                             </div>
 
                             <div className="space-y-4">
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-medium text-slate-700">Área / Categoria</label>
+                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Área / Categoria</label>
                                     <div className="relative">
                                         <select
                                             required
                                             value={newCourse.category}
                                             onChange={(e) => setNewCourse({ ...newCourse, category: e.target.value })}
-                                            className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
+                                            className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
                                         >
                                             <option value="" disabled>Selecione uma categoria</option>
                                             {assignedCategories.length > 0 ? (
@@ -775,14 +775,14 @@ export default function InstructorDashboard() {
                                                 <option value="" disabled>Nenhuma área atribuída</option>
                                             )}
                                         </select>
-                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                        <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 dark:text-zinc-500">
                                             <LucidePlus className="h-4 w-4 rotate-45" />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-medium text-slate-700">Criador do Curso</label>
+                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Criador do Curso</label>
                                     <div className="relative">
                                         {(userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') ? (
                                             <>
@@ -790,7 +790,7 @@ export default function InstructorDashboard() {
                                                     required
                                                     value={newCourse.instructorId}
                                                     onChange={(e) => setNewCourse({ ...newCourse, instructorId: e.target.value })}
-                                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
+                                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
                                                 >
                                                     <option value="" disabled>Selecione um instrutor</option>
                                                     {instructors.length > 0 ? (
@@ -803,42 +803,42 @@ export default function InstructorDashboard() {
                                                         <option value="" disabled>Carregando instrutores...</option>
                                                     )}
                                                 </select>
-                                                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 dark:text-zinc-500">
                                                     <LucideUsers className="h-4 w-4" />
                                                 </div>
                                             </>
                                         ) : (
-                                            <div className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-slate-50 text-sm font-medium text-slate-600 flex items-center justify-between">
+                                            <div className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-800/50 text-sm font-medium text-slate-600 dark:text-zinc-300 flex items-center justify-between">
                                                 <span>{editingCourse ? (editingCourse as any).instructorName : 'Você (Criador)'}</span>
-                                                <LucideUsers className="h-4 w-4 text-slate-400" />
+                                                <LucideUsers className="h-4 w-4 text-slate-400 dark:text-zinc-500" />
                                             </div>
                                         )}
                                     </div>
-                                    <p className="text-[11px] text-slate-400 mt-1">
+                                    <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-1">
                                         Acesso Compartilhado: Visível para instrutores da mesma Área e Localidade.
                                     </p>
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-medium text-slate-700">Configurações de Visibilidade</label>
+                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Configurações de Visibilidade</label>
                                     <div 
                                         className={`flex items-center justify-between p-3.5 rounded-xl border transition-all cursor-pointer ${
-                                            newCourse.isGlobal ? 'bg-amber-50/40 border-amber-200' : 'bg-slate-50/50 border-slate-200 hover:border-slate-300'
+                                            newCourse.isGlobal ? 'bg-amber-50/40 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30' : 'bg-slate-50/50 dark:bg-zinc-800/40 border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
                                         }`}
                                         onClick={() => setNewCourse({ ...newCourse, isGlobal: !newCourse.isGlobal })}
                                     >
                                         <div className="flex items-center gap-3">
                                             <div className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
-                                                newCourse.isGlobal ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-600'
+                                                newCourse.isGlobal ? 'bg-amber-500 text-white' : 'bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300'
                                             }`}>
                                                 {newCourse.isGlobal ? <LucideGlobe className="h-4 w-4" /> : <LucideLock className="h-4 w-4" />}
                                             </div>
                                             <div>
-                                                <p className="text-xs font-semibold text-slate-900 leading-tight">Curso Global</p>
-                                                <p className="text-[11px] text-slate-500 mt-0.5">Visível em todas as unidades da rede</p>
+                                                <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 leading-tight">Curso Global</p>
+                                                <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">Visível em todas as unidades da rede</p>
                                             </div>
                                         </div>
-                                        <div className={`w-10 h-5 rounded-full relative transition-colors ${newCourse.isGlobal ? 'bg-amber-500' : 'bg-slate-300'}`}>
+                                        <div className={`w-10 h-5 rounded-full relative transition-colors ${newCourse.isGlobal ? 'bg-amber-500' : 'bg-slate-300 dark:bg-zinc-700'}`}>
                                             <motion.div 
                                                 animate={{ x: newCourse.isGlobal ? 22 : 2 }}
                                                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
@@ -850,13 +850,13 @@ export default function InstructorDashboard() {
 
                                 {!newCourse.isGlobal && (userRole === 'ADMIN' || userRole === 'SUPER_ADMIN') && (
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-medium text-slate-700">Localidade do Curso</label>
+                                        <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Localidade do Curso</label>
                                         <div className="relative">
                                             <select
                                                 required={!newCourse.isGlobal}
                                                 value={newCourse.locationId || ""}
                                                 onChange={(e) => setNewCourse({ ...newCourse, locationId: e.target.value || null })}
-                                                className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
+                                                className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 appearance-none cursor-pointer focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors pr-9"
                                             >
                                                 <option value="">Global / Sem Unidade</option>
                                                 {locations.map((loc) => (
@@ -865,38 +865,38 @@ export default function InstructorDashboard() {
                                                     </option>
                                                 ))}
                                             </select>
-                                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 dark:text-zinc-500">
                                                 <LucideMapPin className="h-4 w-4" />
                                             </div>
                                         </div>
-                                        <p className="text-[11px] text-slate-400">Define em qual unidade este curso local será exibido</p>
+                                        <p className="text-[11px] text-slate-400 dark:text-zinc-500">Define em qual unidade este curso local será exibido</p>
                                     </div>
                                 )}
 
                                 <div className="space-y-1.5">
                                     <div className="flex items-center justify-between">
-                                        <label className="text-xs font-medium text-slate-700">Identidade Visual (Capa)</label>
+                                        <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Identidade Visual (Capa)</label>
                                         <button 
                                             type="button"
                                             onClick={() => setIsGuideModalOpen(true)}
-                                            className="text-xs font-medium text-amber-600 hover:text-amber-700 flex items-center gap-1"
+                                            className="text-xs font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 flex items-center gap-1"
                                         >
                                             <LucideInfo className="h-3.5 w-3.5" />
                                             Guia de Capas
                                         </button>
                                     </div>
-                                    <div className="w-full h-36 bg-slate-50 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-amber-400 hover:bg-amber-50/30 transition-all cursor-pointer relative overflow-hidden text-center group">
+                                    <div className="w-full h-36 bg-slate-50 dark:bg-zinc-950 border border-dashed border-slate-300 dark:border-zinc-700 rounded-xl flex flex-col items-center justify-center gap-2 hover:border-amber-400 dark:hover:border-amber-500/50 hover:bg-amber-50/30 dark:hover:bg-amber-500/5 transition-all cursor-pointer relative overflow-hidden text-center group">
                                         {isUploading ? (
                                             <div className="flex flex-col items-center gap-2 w-full px-8">
                                                 <LoadingSpinner size="sm" />
-                                                <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                                                <div className="w-full bg-slate-200 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
                                                     <motion.div
                                                         className="bg-amber-500 h-full"
                                                         initial={{ width: 0 }}
                                                         animate={{ width: `${uploadProgress}%` }}
                                                     />
                                                 </div>
-                                                <span className="text-xs font-medium text-slate-600">
+                                                <span className="text-xs font-medium text-slate-600 dark:text-zinc-300">
                                                     {uploadProgress === 100 ? 'Processando...' : `${uploadProgress}%`}
                                                 </span>
                                             </div>
@@ -915,12 +915,12 @@ export default function InstructorDashboard() {
                                                 </>
                                             ) : (
                                                 <>
-                                                    <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-400 group-hover:text-amber-600 transition-colors shadow-2xs">
+                                                    <div className="p-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-400 dark:text-zinc-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors shadow-2xs">
                                                         <LucideImage className="h-5 w-5" />
                                                     </div>
                                                     <div>
-                                                        <p className="text-xs font-medium text-slate-700">Subir Imagem de Capa</p>
-                                                        <p className="text-[11px] text-slate-400">Recomendado 1920x1080 (16:9)</p>
+                                                        <p className="text-xs font-medium text-slate-700 dark:text-zinc-300">Subir Imagem de Capa</p>
+                                                        <p className="text-[11px] text-slate-400 dark:text-zinc-500">Recomendado 1920x1080 (16:9)</p>
                                                     </div>
                                                 </>
                                             )
@@ -931,12 +931,12 @@ export default function InstructorDashboard() {
                             </div>
                         </div>
 
-                        <div className="pt-4 border-t border-slate-100 shrink-0 flex items-center justify-end gap-2">
+                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 shrink-0 flex items-center justify-end gap-2">
                             <button
                                 type="button"
                                 onClick={handleCloseModal}
                                 disabled={isSaving}
-                                className="h-10 px-4 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 font-medium text-xs transition-colors"
+                                className="h-10 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 font-medium text-xs transition-colors"
                             >
                                 Cancelar
                             </button>
@@ -973,20 +973,20 @@ export default function InstructorDashboard() {
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    className="relative z-10 bg-white rounded-2xl overflow-hidden max-w-xl w-full shadow-xl border border-slate-200/80 max-h-[90vh] flex flex-col"
+                    className="relative z-10 bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden max-w-xl w-full shadow-xl border border-slate-200/80 dark:border-zinc-800 max-h-[90vh] flex flex-col"
                 >
-                    <div className="p-5 border-b border-slate-100 flex items-start justify-between shrink-0">
+                    <div className="p-5 border-b border-slate-100 dark:border-zinc-800 flex items-start justify-between shrink-0">
                         <div>
-                            <h2 className="text-lg font-bold tracking-tight text-slate-900">
+                            <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-zinc-100">
                                 Guia de Capas
                             </h2>
-                            <p className="text-xs text-slate-500 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                 Recomendações visuais para boa apresentação do curso.
                             </p>
                         </div>
                         <button 
                             onClick={() => setIsGuideModalOpen(false)} 
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
                         >
                             <LucideX className="h-5 w-5" />
                         </button>
@@ -995,9 +995,9 @@ export default function InstructorDashboard() {
                     <div className="flex-1 overflow-y-auto p-5 space-y-6">
                         {/* 1. O Formato e Resolução */}
                         <section className="space-y-3">
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">01. Formato & Resolução</h3>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">01. Formato & Resolução</h3>
                             
-                            <div className="relative aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                            <div className="relative aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-800">
                                 <img 
                                     src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200" 
                                     alt="Exemplo de Layout" 
@@ -1018,28 +1018,28 @@ export default function InstructorDashboard() {
 
                         {/* 2. Dicas de Composição */}
                         <section className="space-y-3">
-                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">02. Dicas de Composição</h3>
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">02. Dicas de Composição</h3>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                                    <div className="h-8 w-8 rounded-lg bg-amber-50 border border-amber-200/60 text-amber-600 flex items-center justify-center mb-2.5">
+                                <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-800">
+                                    <div className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2.5">
                                         <LucideEdit className="h-4 w-4" />
                                     </div>
-                                    <h4 className="text-xs font-semibold text-slate-900 mb-1">Tipografia</h4>
-                                    <p className="text-xs text-slate-500 leading-relaxed">Use fontes legíveis e com alto contraste. Evite textos minúsculos ou excesso de efeitos.</p>
+                                    <h4 className="text-xs font-semibold text-slate-900 dark:text-zinc-100 mb-1">Tipografia</h4>
+                                    <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">Use fontes legíveis e com alto contraste. Evite textos minúsculos ou excesso de efeitos.</p>
                                 </div>
-                                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                                    <div className="h-8 w-8 rounded-lg bg-amber-50 border border-amber-200/60 text-amber-600 flex items-center justify-center mb-2.5">
+                                <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/80 dark:border-zinc-800">
+                                    <div className="h-8 w-8 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2.5">
                                         <LucideLayout className="h-4 w-4" />
                                     </div>
-                                    <h4 className="text-xs font-semibold text-slate-900 mb-1">Hierarquia</h4>
-                                    <p className="text-xs text-slate-500 leading-relaxed">O assunto principal deve ser o ponto focal. Não polua a capa com excesso de logotipos.</p>
+                                    <h4 className="text-xs font-semibold text-slate-900 dark:text-zinc-100 mb-1">Hierarquia</h4>
+                                    <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">O assunto principal deve ser o ponto focal. Não polua a capa com excesso de logotipos.</p>
                                 </div>
                             </div>
                         </section>
 
                         {/* 3. Dica Final */}
-                        <div className="p-4 rounded-xl bg-slate-900 text-white space-y-2">
+                        <div className="p-4 rounded-xl bg-slate-900 dark:bg-zinc-800/80 dark:border dark:border-zinc-700 text-white space-y-2">
                             <div className="flex items-center gap-2 text-amber-400">
                                 <LucideAlertTriangle className="h-4 w-4" />
                                 <h4 className="text-xs font-semibold">Dica Importante</h4>
@@ -1059,32 +1059,32 @@ export default function InstructorDashboard() {
 function StatCard({ title, value, change, icon, isLoading }: { title: string, value: number, change: string, icon: React.ReactNode, isLoading?: boolean }) {
     if (isLoading) {
         return (
-            <div className="p-5 rounded-xl border border-slate-200/80 bg-white shadow-2xs space-y-3">
+            <div className="p-5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs space-y-3">
                 <div className="flex items-center justify-between">
-                    <div className="h-9 w-9 bg-slate-200 rounded-lg animate-shimmer" />
-                    <div className="h-4 w-20 bg-slate-100 rounded animate-shimmer" />
+                    <div className="h-9 w-9 bg-slate-200 dark:bg-zinc-800 rounded-lg animate-shimmer" />
+                    <div className="h-4 w-20 bg-slate-100 dark:bg-zinc-800/70 rounded animate-shimmer" />
                 </div>
                 <div className="space-y-1.5">
-                    <div className="h-3 w-20 bg-slate-100 rounded animate-shimmer" />
-                    <div className="h-7 w-16 bg-slate-200 rounded animate-shimmer" />
+                    <div className="h-3 w-20 bg-slate-100 dark:bg-zinc-800/70 rounded animate-shimmer" />
+                    <div className="h-7 w-16 bg-slate-200 dark:bg-zinc-800 rounded animate-shimmer" />
                 </div>
             </div>
         );
     }
 
     return (
-        <div className="p-5 rounded-xl border border-slate-200/80 bg-white shadow-2xs space-y-3 hover:border-slate-300 transition-all">
+        <div className="p-5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xs space-y-3 hover:border-slate-300 dark:hover:border-zinc-700 transition-all">
             <div className="flex items-center justify-between">
-                <div className="h-9 w-9 bg-amber-50 border border-amber-200/60 rounded-lg flex items-center justify-center text-amber-600">
+                <div className="h-9 w-9 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 rounded-lg flex items-center justify-center text-amber-600 dark:text-amber-400">
                     {icon}
                 </div>
-                <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/60">
+                <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-200/60 dark:border-emerald-500/20">
                     {change}
                 </span>
             </div>
             <div>
-                <p className="text-xs font-medium text-slate-500 mb-0.5">{title}</p>
-                <p className="text-2xl font-bold tracking-tight text-slate-900"><CountUp value={value} /></p>
+                <p className="text-xs font-medium text-slate-500 dark:text-zinc-400 mb-0.5">{title}</p>
+                <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50"><CountUp value={value} /></p>
             </div>
         </div>
     );

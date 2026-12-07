@@ -29,3 +29,18 @@ Ao criar ou refatorar telas e componentes no front-end (`apps/web`), siga rigoro
 6. **Grids e Categorias:**
    - Ícones limpos abrigados em contêineres discretos (`w-9 h-9 rounded-lg bg-zinc-50 border border-zinc-100`).
    - Rótulos em texto natural sem forçar caixa alta.
+
+## 🌙 Padrões do Modo Escuro (V2 Dark)
+1. **Canvas e Fundo:**
+   - Canvas principal neutro profundo: `#09090B` (`dark:bg-zinc-950` / `bg-background`).
+2. **Superfícies, Cards, Header e Sidebar:**
+   - Fundo de superfície principal: `#111113` / `dark:bg-zinc-900` (`bg-card`), com bordas nítidas e sutis (`dark:border-zinc-800/80` / `border-border`).
+   - Superfícies elevadas ou sutis: `dark:bg-zinc-800/60` com hover `dark:hover:bg-zinc-800`.
+3. **Tipografia:**
+   - Títulos e textos primários: `dark:text-zinc-50` / `dark:text-zinc-100`.
+   - Metadados, subtítulos e rótulos secundários: `dark:text-zinc-400`.
+4. **Acento da Marca e Anti-Patterns:**
+   - Manter o âmbar/dourado da marca (`#F19B0A` e `#D98B08`) com parcimônia para CTAs e destaques pontuais.
+   - Todos os anti-patterns da V2 permanecem estritamente proibidos no modo escuro (sem brilho neon, sem manchas de borrão nos cantos, sem micro-grades decorativas).
+5. **Estratégia de Migração:**
+   - Preferir tokens semânticos (`bg-background`, `bg-card`, `text-foreground`, `text-muted-foreground`, `border-border`) nas migrações de tela, reservando classes `dark:` pontuais para badges, alertas e detalhes coloridos.

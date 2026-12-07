@@ -18,6 +18,7 @@ import {
 import { formatCpfMask, formatPhoneMask, isValidCpf } from '../../utils/formatters';
 import { RichTextRenderer } from './RichTextRenderer';
 import { ConfirmModal } from '../ConfirmModal';
+import { ThemeTogglerButton } from '../motion';
 import logo from '../../assets/logo.png';
 
 interface DynamicFormRendererProps {
@@ -155,7 +156,7 @@ function SelectionCheckIndicator({
             } transition-colors duration-150 ${
                 checked
                     ? 'animate-check-container'
-                    : 'border-[1.5px] border-zinc-300 bg-white group-hover:border-zinc-400'
+                    : 'border-[1.5px] border-zinc-300 bg-white group-hover:border-zinc-400 dark:border-zinc-600 dark:bg-zinc-900 dark:group-hover:border-zinc-500'
             }`}
         >
             {checked && (
@@ -223,12 +224,12 @@ export function FormBrandHeader({
                         : 'h-10 sm:h-11 w-auto object-contain shrink-0'
                 }
             />
-            <span className="h-4 w-px bg-zinc-200 shrink-0" />
+            <span className="h-4 w-px bg-zinc-200 dark:bg-zinc-700 shrink-0" />
             <div className="min-w-0 leading-tight">
-                <p className="text-xs font-semibold text-zinc-900 truncate">
+                <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                     Portal de Inscrições
                 </p>
-                <p className="text-[11px] text-zinc-500 hidden sm:block truncate">
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400 hidden sm:block truncate">
                     Processo seletivo oficial
                 </p>
             </div>
@@ -237,7 +238,7 @@ export function FormBrandHeader({
 
     if (embedded) {
         return (
-            <div className="shrink-0 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 px-4 sm:px-6 h-14 flex items-center">
+            <div className="shrink-0 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800 px-4 sm:px-6 h-14 flex items-center">
                 {linkHome ? (
                     <Link
                         to="/"
@@ -257,8 +258,8 @@ export function FormBrandHeader({
 
     return (
         <>
-            <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200/70">
-                <div className="max-w-3xl mx-auto px-3.5 sm:px-4 h-16 flex items-center">
+            <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200/70 dark:border-zinc-800">
+                <div className="max-w-3xl mx-auto px-3.5 sm:px-4 h-16 flex items-center justify-between gap-3">
                     {linkHome ? (
                         <Link
                             to="/"
@@ -272,6 +273,7 @@ export function FormBrandHeader({
                             {brandContent}
                         </div>
                     )}
+                    <ThemeTogglerButton variant="outline" size="default" />
                 </div>
             </header>
             <div className="h-16 shrink-0" aria-hidden="true" />
@@ -514,10 +516,10 @@ export function DynamicFormRenderer({
             className={forceMobileLayout ? 'space-y-4' : 'space-y-4 sm:space-y-6'}
         >
             {/* Unified Institutional Brilha Mais Header Card */}
-            <header className="bg-white border border-zinc-200/80 rounded-2xl shadow-sm overflow-hidden">
+            <header className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-sm overflow-hidden">
                 {hasCoverBanner ? (
                     forceMobileLayout ? (
-                        <div className="relative w-full aspect-[16/9] bg-zinc-100 overflow-hidden border-b border-zinc-100">
+                        <div className="relative w-full aspect-[16/9] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-100 dark:border-zinc-800">
                             <img
                                 src={effectiveMobileCoverUrl!}
                                 alt={form.title}
@@ -526,7 +528,7 @@ export function DynamicFormRenderer({
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 via-black/5 to-transparent" />
                         </div>
                     ) : previewMode ? (
-                        <div className="relative w-full aspect-[2.25/1] bg-zinc-100 overflow-hidden border-b border-zinc-100">
+                        <div className="relative w-full aspect-[2.25/1] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-100 dark:border-zinc-800">
                             <img
                                 src={effectiveDesktopCoverUrl!}
                                 alt={form.title}
@@ -535,7 +537,7 @@ export function DynamicFormRenderer({
                             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 via-black/5 to-transparent" />
                         </div>
                     ) : (
-                        <div className="relative w-full aspect-[16/9] sm:aspect-[2.25/1] bg-zinc-100 overflow-hidden border-b border-zinc-100">
+                        <div className="relative w-full aspect-[16/9] sm:aspect-[2.25/1] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-100 dark:border-zinc-800">
                             <picture className="block w-full h-full">
                                 <source
                                     media="(min-width: 640px)"
@@ -556,10 +558,10 @@ export function DynamicFormRenderer({
                             forceMobileLayout
                                 ? 'px-5 py-4'
                                 : 'px-5 sm:px-8 py-4 sm:py-5'
-                        } bg-gradient-to-b from-amber-50/70 to-white border-b border-amber-100/80 flex items-center justify-between gap-3`}
+                        } bg-gradient-to-b from-amber-50/70 to-white dark:from-amber-500/10 dark:to-zinc-900 border-b border-amber-100/80 dark:border-zinc-800 flex items-center justify-between gap-3`}
                     >
                         <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-11 h-11 rounded-xl bg-white border border-amber-200/80 shadow-sm p-1.5 flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-xl bg-white dark:bg-zinc-950 border border-amber-200/80 dark:border-amber-500/20 shadow-sm p-1.5 flex items-center justify-center shrink-0">
                                 <img
                                     src={logo}
                                     alt="Brilha Mais"
@@ -567,10 +569,10 @@ export function DynamicFormRenderer({
                                 />
                             </div>
                             <div className="min-w-0">
-                                <p className="text-sm font-semibold text-zinc-900 truncate">
+                                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
                                     Projeto Brilha Mais
                                 </p>
-                                <p className="text-xs text-zinc-500 truncate">
+                                <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate">
                                     Formação humana, ética e profissional
                                 </p>
                             </div>
@@ -587,7 +589,7 @@ export function DynamicFormRenderer({
                 >
                     {form.location?.name && (
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 border border-zinc-200/80 text-xs font-medium text-zinc-700">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-50 border border-zinc-200/80 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-200">
                                 <MapPin className="h-3.5 w-3.5 text-[#F19B0A] shrink-0" />
                                 <span>Polo {form.location.name}</span>
                             </span>
@@ -599,7 +601,7 @@ export function DynamicFormRenderer({
                             forceMobileLayout
                                 ? 'text-[22px] leading-[1.22]'
                                 : 'text-[22px] sm:text-3xl leading-[1.22] sm:leading-tight'
-                        } font-bold tracking-tight text-zinc-950 break-words`}
+                        } font-bold tracking-tight text-zinc-950 dark:text-zinc-50 break-words`}
                     >
                         {form.title}
                     </h1>
@@ -609,8 +611,8 @@ export function DynamicFormRenderer({
                             content={form.description}
                             className={
                                 forceMobileLayout
-                                    ? 'text-sm text-zinc-600'
-                                    : 'text-sm sm:text-[15px] text-zinc-600'
+                                    ? 'text-sm text-zinc-600 dark:text-zinc-300'
+                                    : 'text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-300'
                             }
                         />
                     )}
@@ -620,7 +622,7 @@ export function DynamicFormRenderer({
                     <div
                         className={`${
                             forceMobileLayout ? 'px-5 py-3' : 'px-5 sm:px-8 py-3'
-                        } bg-zinc-50/70 border-t border-zinc-100 flex items-center gap-1.5 text-xs text-zinc-500`}
+                        } bg-zinc-50/70 dark:bg-zinc-950/60 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400`}
                     >
                         <span className="text-red-500 font-semibold">*</span>
                         <span>Campos obrigatórios para análise vocacional</span>
@@ -630,8 +632,8 @@ export function DynamicFormRenderer({
 
             {/* Submit Server Error */}
             {submitError && (
-                <div className="bg-red-50 border border-red-200/90 rounded-2xl p-4 flex items-start gap-3 text-red-800">
-                    <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+                <div className="bg-red-50 border border-red-200/90 text-red-800 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-300 rounded-2xl p-4 flex items-start gap-3">
+                    <AlertCircle className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                     <div className="text-sm leading-relaxed">{submitError}</div>
                 </div>
             )}
@@ -645,7 +647,7 @@ export function DynamicFormRenderer({
                 return (
                 <section
                     key={block.id || block.tempId || block.title || blockIdx}
-                    className={`bg-white border border-zinc-200/80 rounded-2xl shadow-sm overflow-hidden${
+                    className={`bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl shadow-sm overflow-hidden${
                         block.condition?.fieldKey ? ' animate-field-reveal' : ''
                     }`}
                 >
@@ -655,19 +657,19 @@ export function DynamicFormRenderer({
                             forceMobileLayout
                                 ? 'px-5 py-4'
                                 : 'px-5 sm:px-8 py-4 sm:py-5'
-                        } border-b border-zinc-100 bg-zinc-50/50 flex items-start gap-3 sm:gap-3.5`}
+                        } border-b border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50 flex items-start gap-3 sm:gap-3.5`}
                     >
-                        <span className="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-[#D98B08] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-[#D98B08] dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                             {String(blockIdx + 1).padStart(2, '0')}
                         </span>
                         <div className="space-y-1 min-w-0">
-                            <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 break-words">
+                            <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100 break-words">
                                 {block.title}
                             </h2>
                             {block.description && (
                                 <RichTextRenderer
                                     content={block.description}
-                                    className="text-xs sm:text-sm text-zinc-500"
+                                    className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400"
                                 />
                             )}
                         </div>
@@ -703,9 +705,9 @@ export function DynamicFormRenderer({
                                         <div
                                             key={field.key}
                                             id={`form-field-${field.key}`}
-                                            className={`${forceMobileLayout ? 'col-span-1' : 'sm:col-span-2'} scroll-mt-20 rounded-xl bg-zinc-50/80 border border-zinc-200/70 p-4 space-y-1.5`}
+                                            className={`${forceMobileLayout ? 'col-span-1' : 'sm:col-span-2'} scroll-mt-20 rounded-xl bg-zinc-50/80 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-800 p-4 space-y-1.5`}
                                         >
-                                            <h3 className="text-sm font-semibold text-zinc-900 break-words">
+                                            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 break-words">
                                                 {field.label}
                                             </h3>
                                             {field.description && (
@@ -782,7 +784,7 @@ export function DynamicFormRenderer({
                                         className={wrapperClasses}
                                     >
                                         <div className="space-y-1">
-                                            <label className="block text-sm font-semibold text-zinc-900 leading-snug break-words">
+                                            <label className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
                                                 {field.label}
                                                 {field.required && (
                                                     <span className="text-red-500 ml-1">
@@ -793,7 +795,7 @@ export function DynamicFormRenderer({
                                             {field.description && (
                                                 <RichTextRenderer
                                                     content={field.description}
-                                                    className="text-xs text-zinc-500"
+                                                    className="text-xs text-zinc-500 dark:text-zinc-400"
                                                 />
                                             )}
                                         </div>
@@ -859,10 +861,10 @@ export function DynamicFormRenderer({
                                                           ? '000.000.000-00'
                                                           : 'Sua resposta')
                                                 }
-                                                className={`w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border px-3.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 placeholder:truncate focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                                                className={`w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border px-3.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500 placeholder:truncate focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all ${
                                                     error
-                                                        ? 'border-red-300 bg-red-50/20 focus:border-red-500 focus:ring-red-500/15'
-                                                        : 'border-zinc-200/90 bg-zinc-50/40 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
+                                                        ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
+                                                        : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
                                                 }`}
                                             />
                                         )}
@@ -884,13 +886,13 @@ export function DynamicFormRenderer({
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className={`form-date-input w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border pl-3.5 pr-10 ${controlTextClass} text-zinc-900 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                                                    className={`form-date-input w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border pl-3.5 pr-10 ${controlTextClass} text-zinc-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all ${
                                                         error
-                                                            ? 'border-red-300 bg-red-50/20 focus:border-red-500 focus:ring-red-500/15'
-                                                            : 'border-zinc-200/90 bg-zinc-50/40 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
+                                                            ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
+                                                            : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
                                                     }`}
                                                 />
-                                                <Calendar className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                                                <Calendar className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 dark:text-zinc-500" />
                                             </div>
                                         )}
 
@@ -913,10 +915,10 @@ export function DynamicFormRenderer({
                                                     field.placeholder ||
                                                     'Sua resposta'
                                                 }
-                                                className={`w-full min-w-0 max-w-full overflow-x-hidden rounded-xl border px-3.5 py-3 sm:py-2.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 transition-all resize-y ${
+                                                className={`w-full min-w-0 max-w-full overflow-x-hidden rounded-xl border px-3.5 py-3 sm:py-2.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all resize-y ${
                                                     error
-                                                        ? 'border-red-300 bg-red-50/20 focus:border-red-500 focus:ring-red-500/15'
-                                                        : 'border-zinc-200/90 bg-zinc-50/40 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
+                                                        ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
+                                                        : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
                                                 }`}
                                             />
                                         )}
@@ -937,10 +939,10 @@ export function DynamicFormRenderer({
                                                             e.target.value,
                                                         )
                                                     }
-                                                    className={`w-full min-w-0 max-w-full appearance-none ${inputHeightClass} rounded-xl border pl-3.5 pr-10 ${controlTextClass} text-zinc-900 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                                                    className={`w-full min-w-0 max-w-full appearance-none ${inputHeightClass} rounded-xl border pl-3.5 pr-10 ${controlTextClass} text-zinc-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all ${
                                                         error
-                                                            ? 'border-red-300 bg-red-50/20 focus:border-red-500 focus:ring-red-500/15'
-                                                            : 'border-zinc-200/90 bg-zinc-50/40 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
+                                                            ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
+                                                            : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
                                                     }`}
                                                 >
                                                     <option value="">
@@ -955,7 +957,7 @@ export function DynamicFormRenderer({
                                                         </option>
                                                     ))}
                                                 </select>
-                                                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
+                                                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400 dark:text-zinc-500" />
                                             </div>
                                         )}
 
@@ -993,10 +995,10 @@ export function DynamicFormRenderer({
                                                             }
                                                             className={`group w-full text-left flex items-center gap-3 px-3.5 py-2.5 ${optionMinHeightClass} rounded-xl border cursor-pointer active:scale-[0.99] transition-all ${
                                                                 selected
-                                                                    ? 'border-[#F19B0A] bg-amber-50/60 text-zinc-950 shadow-sm'
+                                                                    ? 'border-[#F19B0A] bg-amber-50/60 text-zinc-950 dark:bg-amber-500/10 dark:text-zinc-50 shadow-sm'
                                                                     : error
-                                                                      ? 'border-red-200 bg-white hover:bg-zinc-50/70 text-zinc-700'
-                                                                      : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-700'
+                                                                      ? 'border-red-200 bg-white hover:bg-zinc-50/70 text-zinc-700 dark:border-red-500/40 dark:bg-zinc-950/60 dark:hover:bg-zinc-800/70 dark:text-zinc-200'
+                                                                      : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70 dark:text-zinc-200'
                                                             }`}
                                                         >
                                                             <SelectionCheckIndicator
@@ -1023,10 +1025,10 @@ export function DynamicFormRenderer({
                                                                 : ''
                                                         } ${
                                                             entry.value === '__OTHER__'
-                                                                ? 'border-[#F19B0A] bg-amber-50/60'
+                                                                ? 'border-[#F19B0A] bg-amber-50/60 dark:bg-amber-500/10'
                                                                 : error
-                                                                  ? 'border-red-200 bg-white'
-                                                                  : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300'
+                                                                  ? 'border-red-200 bg-white dark:border-red-500/40 dark:bg-zinc-950/60'
+                                                                  : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700'
                                                         }`}
                                                     >
                                                         <button
@@ -1042,7 +1044,7 @@ export function DynamicFormRenderer({
                                                                 }
                                                                 shape="circle"
                                                             />
-                                                            <span className="text-sm font-medium text-zinc-700 shrink-0">
+                                                            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 shrink-0">
                                                                 Outro:
                                                             </span>
                                                         </button>
@@ -1075,7 +1077,7 @@ export function DynamicFormRenderer({
                                                                 }
                                                             }}
                                                             placeholder="Especifique aqui..."
-                                                            className={`flex-1 min-w-0 bg-transparent border-b border-zinc-300 focus:border-[#F19B0A] focus:outline-none ${controlTextClass} text-zinc-900 py-0.5 px-1`}
+                                                            className={`flex-1 min-w-0 bg-transparent border-b border-zinc-300 dark:border-zinc-700 focus:border-[#F19B0A] focus:outline-none ${controlTextClass} text-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 py-0.5 px-1`}
                                                         />
                                                     </div>
                                                 )}
@@ -1123,10 +1125,10 @@ export function DynamicFormRenderer({
                                                             }}
                                                             className={`group w-full text-left flex items-center gap-3 px-3.5 py-2.5 ${optionMinHeightClass} rounded-xl border cursor-pointer active:scale-[0.99] transition-all ${
                                                                 checked
-                                                                    ? 'border-[#F19B0A] bg-amber-50/60 text-zinc-950 shadow-sm'
+                                                                    ? 'border-[#F19B0A] bg-amber-50/60 text-zinc-950 dark:bg-amber-500/10 dark:text-zinc-50 shadow-sm'
                                                                     : error
-                                                                      ? 'border-red-200 bg-white hover:bg-zinc-50/70 text-zinc-700'
-                                                                      : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-700'
+                                                                      ? 'border-red-200 bg-white hover:bg-zinc-50/70 text-zinc-700 dark:border-red-500/40 dark:bg-zinc-950/60 dark:hover:bg-zinc-800/70 dark:text-zinc-200'
+                                                                      : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 hover:bg-zinc-50/80 text-zinc-700 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70 dark:text-zinc-200'
                                                             }`}
                                                         >
                                                             <SelectionCheckIndicator
@@ -1149,10 +1151,10 @@ export function DynamicFormRenderer({
                                                         }}
                                                         className={`flex items-center gap-3 px-3.5 py-2.5 ${optionMinHeightClass} rounded-xl border transition-all cursor-pointer ${
                                                             otherChecked
-                                                                ? 'border-[#F19B0A] bg-amber-50/60'
+                                                                ? 'border-[#F19B0A] bg-amber-50/60 dark:bg-amber-500/10'
                                                                 : error
-                                                                  ? 'border-red-200 bg-white'
-                                                                  : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300'
+                                                                  ? 'border-red-200 bg-white dark:border-red-500/40 dark:bg-zinc-950/60'
+                                                                  : 'border-zinc-200/80 bg-zinc-50/30 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:border-zinc-700'
                                                         }`}
                                                     >
                                                         <button
@@ -1166,7 +1168,7 @@ export function DynamicFormRenderer({
                                                                 checked={otherChecked}
                                                                 shape="square"
                                                             />
-                                                            <span className="text-sm font-medium text-zinc-700 shrink-0">
+                                                            <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 shrink-0">
                                                                 Outro:
                                                             </span>
                                                         </button>
@@ -1199,7 +1201,7 @@ export function DynamicFormRenderer({
                                                                 }
                                                             }}
                                                             placeholder="Especifique aqui..."
-                                                            className={`flex-1 min-w-0 bg-transparent border-b border-zinc-300 focus:border-[#F19B0A] focus:outline-none ${controlTextClass} text-zinc-900 py-0.5 px-1`}
+                                                            className={`flex-1 min-w-0 bg-transparent border-b border-zinc-300 dark:border-zinc-700 focus:border-[#F19B0A] focus:outline-none ${controlTextClass} text-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 py-0.5 px-1`}
                                                         />
                                                     </div>
                                                 )}
@@ -1208,7 +1210,7 @@ export function DynamicFormRenderer({
                                         })()}
 
                                         {error && (
-                                            <p className="flex items-center gap-1.5 text-xs font-medium text-red-600 pt-0.5">
+                                            <p className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400 pt-0.5">
                                                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                                                 <span>{error}</span>
                                             </p>
@@ -1223,10 +1225,10 @@ export function DynamicFormRenderer({
             })}
 
             {/* Single-Page Submit Bar */}
-            <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
                 {pendingErrorCount > 0 && (
-                    <div className="rounded-xl bg-red-50 border border-red-200/80 px-4 py-2.5 flex items-center gap-2 text-xs font-medium text-red-700">
-                        <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+                    <div className="rounded-xl bg-red-50 border border-red-200/80 text-red-700 dark:bg-red-500/10 dark:border-red-500/20 dark:text-red-300 px-4 py-2.5 flex items-center gap-2 text-xs font-medium">
+                        <AlertCircle className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0" />
                         <span>
                             Há {pendingErrorCount}{' '}
                             {pendingErrorCount === 1
@@ -1248,11 +1250,11 @@ export function DynamicFormRenderer({
                         type="button"
                         onClick={() => setIsClearModalOpen(true)}
                         disabled={isSubmitting}
-                        className={`text-xs font-medium text-zinc-500 hover:text-zinc-900 inline-flex items-center justify-center gap-1.5 ${
+                        className={`text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 inline-flex items-center justify-center gap-1.5 ${
                             forceMobileLayout
                                 ? 'self-center px-3 py-2'
                                 : 'self-center sm:self-center px-3 py-2 sm:px-2.5 sm:py-1.5'
-                        } rounded-lg hover:bg-zinc-100 transition-colors cursor-pointer`}
+                        } rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer`}
                     >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>Limpar ficha</span>

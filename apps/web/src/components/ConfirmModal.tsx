@@ -99,9 +99,9 @@ export function ConfirmModal({
     }, [isOpen, isLoading, onClose]);
 
     const variantStyles = {
-        danger: "bg-red-50 text-red-600 border-red-200/60",
-        primary: "bg-amber-50 text-amber-600 border-amber-200/60",
-        warning: "bg-amber-50 text-amber-600 border-amber-200/60"
+        danger: "bg-red-50 text-red-600 border-red-200/60 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20",
+        primary: "bg-amber-50 text-amber-600 border-amber-200/60 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20",
+        warning: "bg-amber-50 text-amber-600 border-amber-200/60 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20"
     };
 
     const buttonStyles = {
@@ -167,28 +167,28 @@ export function ConfirmModal({
                                   }
                         }
                         transition={POPUP_ENTER_TRANSITION}
-                        className="relative z-[100000] w-full max-w-md bg-white rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-200/80 text-left space-y-5"
+                        className="relative z-[100000] w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-slate-200/80 dark:border-zinc-800 text-left space-y-5"
                     >
                         <div className="flex items-start gap-3.5">
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${variantStyles[display.variant]}`}>
                                 <LucideAlertCircle className="h-5 w-5" />
                             </div>
                             <div className="space-y-1 min-w-0 flex-1">
-                                <h2 id="confirm-modal-title" className="text-base sm:text-lg font-semibold text-slate-900 leading-snug">
+                                <h2 id="confirm-modal-title" className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-snug">
                                     {display.title}
                                 </h2>
-                                <p id="confirm-modal-description" className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                                <p id="confirm-modal-description" className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
                                     {display.description}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+                        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
                             <button
                                 type="button"
                                 onClick={onClose}
                                 disabled={isLoading}
-                                className="h-10 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors disabled:opacity-50"
+                                className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors disabled:opacity-50"
                             >
                                 {display.cancelText}
                             </button>

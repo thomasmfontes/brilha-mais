@@ -44,17 +44,17 @@ export function WelcomeVideoModal({ isOpen, onClose }: WelcomeVideoModalProps) {
 
     return (
         <PortalModal isOpen={isOpen} onClose={onClose} preventCloseOnOverlayClick={true}>
-            <div className="bg-white rounded-2xl shadow-2xl relative max-w-sm w-full border border-zinc-200/80 p-6 sm:p-7 flex flex-col items-center text-center overflow-hidden">
+            <div className="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl relative max-w-sm w-full border border-zinc-200/80 dark:border-zinc-800 p-6 sm:p-7 flex flex-col items-center text-center overflow-hidden">
                 {/* Badge */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-medium mb-3 shadow-2xs">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-300 text-xs font-medium mb-3 shadow-2xs">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F19B0A]" />
                     <span>Boas-vindas</span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 mb-1">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 mb-1">
                     Prepare-se para Brilhar Mais!
                 </h2>
-                <p className="text-xs text-zinc-500 mb-5">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-5">
                     Assista a esta mensagem especial para iniciar sua jornada.
                 </p>
 
@@ -63,7 +63,7 @@ export function WelcomeVideoModal({ isOpen, onClose }: WelcomeVideoModalProps) {
                     <div
                         onClick={hasStarted ? togglePlay : handleStart}
                         style={{ height: '48dvh', maxHeight: '460px', aspectRatio: '9/16' }}
-                        className="rounded-xl overflow-hidden bg-black border border-zinc-200/80 shadow-sm relative mx-auto cursor-pointer group"
+                        className="rounded-xl overflow-hidden bg-black border border-zinc-200/80 dark:border-zinc-800 shadow-sm relative mx-auto cursor-pointer group"
                     >
                         <video
                             ref={videoRef}
@@ -147,7 +147,7 @@ export function WelcomeVideoModal({ isOpen, onClose }: WelcomeVideoModalProps) {
                                         />
                                     ))}
                                 </div>
-                                <p className="text-xs text-zinc-400 font-medium">
+                                <p className="text-xs text-zinc-400 dark:text-zinc-500 font-medium">
                                     Assista ao vídeo para liberar o acesso ao portal
                                 </p>
                             </motion.div>

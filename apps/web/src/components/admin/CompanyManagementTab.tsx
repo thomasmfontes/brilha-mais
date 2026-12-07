@@ -67,7 +67,7 @@ interface PartnerCompany {
 
 // Skeletons matching AdminDashboard pattern
 const StatSkeleton = () => (
-  <div className="p-5 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between">
+  <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex items-center justify-between">
     <div className="space-y-2">
       <Skeleton className="h-3 w-20" variant="rectangle" />
       <Skeleton className="h-7 w-16" variant="rounded" />
@@ -77,7 +77,7 @@ const StatSkeleton = () => (
 );
 
 const CompanyRowSkeleton = () => (
-  <tr className="border-b border-slate-100 last:border-0">
+  <tr className="border-b border-slate-100 dark:border-zinc-800 last:border-0">
     <td className="px-5 py-3.5">
       <div className="space-y-1.5">
         <Skeleton className="h-4 w-36" variant="rectangle" />
@@ -114,7 +114,7 @@ const CompanyRowSkeleton = () => (
 );
 
 const CompanyCardSkeleton = () => (
-  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 overflow-hidden">
+  <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 overflow-hidden">
     <div className="flex items-start justify-between gap-3">
       <div className="space-y-1.5 flex-1 min-w-0">
         <Skeleton className="h-4 w-40" variant="rectangle" />
@@ -122,11 +122,11 @@ const CompanyCardSkeleton = () => (
       </div>
       <Skeleton className="h-6 w-16 shrink-0" variant="rounded" />
     </div>
-    <div className="space-y-2 pt-3 border-t border-slate-100">
+    <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-zinc-800">
       <Skeleton className="h-3 w-36" variant="rectangle" />
       <Skeleton className="h-3 w-48" variant="rectangle" />
     </div>
-    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+    <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-between">
       <Skeleton className="h-4 w-28" variant="rectangle" />
       <div className="flex gap-1.5">
         <Skeleton className="h-7 w-7" variant="rounded" />
@@ -147,16 +147,16 @@ function AdminStat({
   value: number;
 }) {
   return (
-    <div className="p-5 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors shadow-2xs flex items-center justify-between">
+    <div className="p-5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 transition-colors shadow-2xs flex items-center justify-between">
       <div className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
           {label}
         </p>
-        <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
+        <p className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
           <CountUp value={value} />
         </p>
       </div>
-      <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+      <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
         {icon}
       </div>
     </div>
@@ -207,17 +207,17 @@ function FilterSelect({
           w-full sm:w-auto min-w-[150px] h-9 flex items-center justify-between px-3 rounded-lg text-xs font-medium outline-none focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 transition-colors select-none cursor-pointer
           ${
             isActive
-              ? "bg-amber-50/80 border border-amber-300 text-amber-900 shadow-2xs"
+              ? "bg-amber-50/80 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 shadow-2xs"
               : isOpen
-                ? "bg-slate-100 border border-slate-300 text-slate-900"
-                : "bg-white border border-slate-200/80 hover:bg-slate-50 hover:border-slate-300 text-slate-600"
+                ? "bg-slate-100 dark:bg-zinc-800 border border-slate-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100"
+                : "bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-800/80 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-300"
           }
         `}
       >
         <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
           <div
             className={`shrink-0 transition-colors ${
-              isActive ? "text-amber-600" : "text-slate-400"
+              isActive ? "text-amber-600 dark:text-amber-400" : "text-slate-400 dark:text-zinc-500"
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -229,10 +229,10 @@ function FilterSelect({
         <div
           className={`shrink-0 transition-transform duration-200 ${
             isOpen
-              ? "rotate-180 text-slate-900"
+              ? "rotate-180 text-slate-900 dark:text-zinc-100"
               : isActive
-                ? "text-amber-600"
-                : "text-slate-400"
+                ? "text-amber-600 dark:text-amber-400"
+                : "text-slate-400 dark:text-zinc-500"
           }`}
         >
           <ChevronDown className="h-3 w-3" />
@@ -246,7 +246,7 @@ function FilterSelect({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 top-full left-0 mt-1.5 w-[200px] bg-white border border-slate-200/90 rounded-xl shadow-lg overflow-hidden"
+            className="absolute z-50 top-full left-0 mt-1.5 w-[200px] bg-white dark:bg-zinc-900 border border-slate-200/90 dark:border-zinc-800 rounded-xl shadow-lg overflow-hidden"
           >
             <div className="max-h-[260px] overflow-y-auto custom-scrollbar p-1 flex flex-col gap-0.5">
               <button
@@ -257,13 +257,13 @@ function FilterSelect({
                 }}
                 className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                   value === "all" || value === "ALL"
-                    ? "bg-amber-50 text-amber-800 font-semibold"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold"
+                    : "text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100"
                 }`}
               >
                 <span>Todos os Status</span>
                 {(value === "all" || value === "ALL") && (
-                  <Check className="h-3.5 w-3.5 text-amber-600 shrink-0 ml-1" />
+                  <Check className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 ml-1" />
                 )}
               </button>
               {options
@@ -280,13 +280,13 @@ function FilterSelect({
                       }}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between cursor-pointer ${
                         isSelected
-                          ? "bg-amber-50 text-amber-800 font-semibold"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                          ? "bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 font-semibold"
+                          : "text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 hover:text-slate-900 dark:hover:text-zinc-100"
                       }`}
                     >
                       <span className="truncate">{opt.name}</span>
                       {isSelected && (
-                        <Check className="h-3.5 w-3.5 text-amber-600 shrink-0 ml-1" />
+                        <Check className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 ml-1" />
                       )}
                     </button>
                   );
@@ -592,19 +592,19 @@ export default function CompanyManagementTab() {
       </div>
 
       {/* Desktop Table View (Matching Banco de Talentos unified pattern) */}
-      <div className="hidden xl:block bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden relative z-20">
+      <div className="hidden xl:block bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden relative z-20">
         {/* Header Interno com Filtros */}
-        <div className="p-3.5 border-b border-slate-100 bg-slate-50/50">
+        <div className="p-3.5 border-b border-slate-100 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-800/30">
           <div className="flex flex-col md:flex-row gap-2.5 items-center justify-between">
             <div className="flex flex-col md:flex-row gap-2.5 items-center flex-1 w-full md:w-auto">
               <div className="relative w-full md:w-72">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
                 <input
                   type="text"
                   placeholder="Buscar por empresa, contato, e-mail..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+                  className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
                 />
               </div>
 
@@ -625,9 +625,9 @@ export default function CompanyManagementTab() {
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
-              <span className="text-xs text-slate-500 hidden sm:inline">
+              <span className="text-xs text-slate-500 dark:text-zinc-400 hidden sm:inline">
                 Total:{" "}
-                <strong className="text-slate-900 font-semibold">
+                <strong className="text-slate-900 dark:text-zinc-100 font-semibold">
                   {filteredCompanies.length}
                 </strong>{" "}
                 {filteredCompanies.length === 1 ? "empresa" : "empresas"}
@@ -660,7 +660,7 @@ export default function CompanyManagementTab() {
         <div className="w-full overflow-x-auto custom-scrollbar">
           <table className="w-full text-left min-w-[1000px]">
             <thead>
-              <tr className="border-b border-slate-200/80 text-xs font-semibold text-slate-600 bg-slate-50/75">
+              <tr className="border-b border-slate-200/80 dark:border-zinc-800 text-xs font-semibold text-slate-600 dark:text-zinc-400 bg-slate-50/75 dark:bg-zinc-800/40">
                 <th className="px-5 py-3 w-[28%]">Empresa</th>
                 <th className="px-5 py-3 w-[26%]">Contato RH</th>
                 <th className="px-5 py-3 w-[12%] text-center">Status / LGPD</th>
@@ -678,15 +678,15 @@ export default function CompanyManagementTab() {
               ) : filteredCompanies.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="p-12 text-center">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-3">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-400 dark:text-zinc-500 mx-auto mb-3">
                       <Building2 className="w-6 h-6" />
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                       {search || statusFilter !== "all"
                         ? "Nenhuma empresa encontrada"
                         : "Nenhuma empresa parceira cadastrada"}
                     </h3>
-                    <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                    <p className="text-xs text-slate-500 dark:text-zinc-400 max-w-sm mx-auto mt-1">
                       {search || statusFilter !== "all"
                         ? "A busca atual não retornou resultados com os filtros selecionados."
                         : "Cadastre empresas conveniadas para emitir convites e abrir o acesso ao Banco de Talentos."}
@@ -697,19 +697,19 @@ export default function CompanyManagementTab() {
                 filteredCompanies.map((c) => (
                   <tr
                     key={c.id}
-                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60 transition-colors"
+                    className="border-b border-slate-100 dark:border-zinc-800 last:border-0 hover:bg-slate-50/60 dark:hover:bg-zinc-800/40 transition-colors"
                   >
                     {/* Empresa */}
                     <td className="px-5 py-3.5">
                       <div className="min-w-0">
-                        <p className="font-semibold text-slate-900 truncate text-xs sm:text-sm">
+                        <p className="font-semibold text-slate-900 dark:text-zinc-100 truncate text-xs sm:text-sm">
                           {c.name}
                         </p>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                        <p className="text-[11px] text-slate-400 dark:text-zinc-500 truncate mt-0.5">
                           {c.tradeName || c.segment || "Empresa Parceira"}
                         </p>
                         {c.cnpj && (
-                          <p className="text-[11px] font-mono text-slate-500 font-medium truncate mt-0.5">
+                          <p className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 font-medium truncate mt-0.5">
                             {formatCnpjMask(c.cnpj)}
                           </p>
                         )}
@@ -718,14 +718,14 @@ export default function CompanyManagementTab() {
 
                     {/* Contato RH */}
                     <td className="px-5 py-3.5">
-                      <p className="font-medium text-slate-800 text-xs truncate leading-snug">
+                      <p className="font-medium text-slate-800 dark:text-zinc-200 text-xs truncate leading-snug">
                         {c.contactName}
                       </p>
-                      <p className="text-[11px] text-slate-400 truncate mt-0.5">
+                      <p className="text-[11px] text-slate-400 dark:text-zinc-500 truncate mt-0.5">
                         {c.contactEmail}
                       </p>
                       {c.contactPhone && (
-                        <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
+                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium truncate mt-0.5">
                           {formatPhoneMask(c.contactPhone)}
                         </p>
                       )}
@@ -748,7 +748,7 @@ export default function CompanyManagementTab() {
                               </div>
                             }
                           >
-                            <div className="w-8 h-8 rounded-xl bg-slate-50 text-slate-400 border border-slate-200/80 flex items-center justify-center cursor-help transition-all hover:bg-slate-100 hover:border-slate-300 shadow-2xs">
+                            <div className="w-8 h-8 rounded-xl bg-slate-50 dark:bg-zinc-800 text-slate-400 dark:text-zinc-400 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center cursor-help transition-all hover:bg-slate-100 dark:hover:bg-zinc-700 hover:border-slate-300 shadow-2xs">
                               <AlertCircle className="w-4 h-4 text-slate-400" />
                             </div>
                           </Tooltip>
@@ -766,8 +766,8 @@ export default function CompanyManagementTab() {
                               </div>
                             }
                           >
-                            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 hover:border-emerald-300 shadow-2xs">
-                              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                            <div className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-500/20 flex items-center justify-center cursor-help transition-all hover:bg-emerald-100 dark:hover:bg-emerald-500/20 hover:border-emerald-300 shadow-2xs">
+                              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                             </div>
                           </Tooltip>
                         ) : c.isInviteExpired ? (
@@ -784,8 +784,8 @@ export default function CompanyManagementTab() {
                               </div>
                             }
                           >
-                            <div className="w-8 h-8 rounded-xl bg-red-50 text-red-600 border border-red-200/80 flex items-center justify-center cursor-help transition-all hover:bg-red-100 hover:border-red-300 shadow-2xs">
-                              <AlertCircle className="w-4 h-4 text-red-600" />
+                            <div className="w-8 h-8 rounded-xl bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200/80 dark:border-red-500/20 flex items-center justify-center cursor-help transition-all hover:bg-red-100 dark:hover:bg-red-500/20 hover:border-red-300 shadow-2xs">
+                              <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400" />
                             </div>
                           </Tooltip>
                         ) : (
@@ -802,8 +802,8 @@ export default function CompanyManagementTab() {
                               </div>
                             }
                           >
-                            <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center cursor-help transition-all hover:bg-amber-100 hover:border-amber-300 shadow-2xs">
-                              <Clock className="w-4 h-4 text-amber-600" />
+                            <div className="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200/80 dark:border-amber-500/20 flex items-center justify-center cursor-help transition-all hover:bg-amber-100 dark:hover:bg-amber-500/20 hover:border-amber-300 shadow-2xs">
+                              <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                             </div>
                           </Tooltip>
                         )}
@@ -815,29 +815,29 @@ export default function CompanyManagementTab() {
                       <button
                         type="button"
                         onClick={() => setPipelineModalCompany(c)}
-                        className="inline-flex items-center justify-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer group"
+                        className="inline-flex items-center justify-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer group"
                       >
                         <Tooltip content={`${c.pipelineStats?.saved || 0} em Triagem`}>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 group-hover:bg-white text-slate-700 border border-slate-200/60 text-xs font-medium">
-                            <Bookmark className="w-3 h-3 text-sky-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 group-hover:bg-white dark:group-hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
+                            <Bookmark className="w-3 h-3 text-sky-600 dark:text-sky-400" />
                             <span>{c.pipelineStats?.saved || 0}</span>
                           </span>
                         </Tooltip>
                         <Tooltip content={`${c.pipelineStats?.interview || 0} em Entrevista`}>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 group-hover:bg-amber-100/70 text-amber-700 border border-amber-200/60 text-xs font-medium">
-                            <UserCheck className="w-3 h-3 text-amber-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 group-hover:bg-amber-100/70 dark:group-hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-xs font-medium">
+                            <UserCheck className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                             <span>{c.pipelineStats?.interview || 0}</span>
                           </span>
                         </Tooltip>
                         <Tooltip content={`${c.pipelineStats?.hired || 0} Contratados`}>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 group-hover:bg-emerald-100/70 text-emerald-700 border border-emerald-200/60 text-xs font-medium">
-                            <Award className="w-3 h-3 text-emerald-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 group-hover:bg-emerald-100/70 dark:group-hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-xs font-medium">
+                            <Award className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                             <span>{c.pipelineStats?.hired || 0}</span>
                           </span>
                         </Tooltip>
                         <Tooltip content={`${c.pipelineStats?.archived || 0} Arquivados`}>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 group-hover:bg-slate-200/70 text-slate-600 border border-slate-200/60 text-xs font-medium">
-                            <Archive className="w-3 h-3 text-slate-500" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 group-hover:bg-slate-200/70 dark:group-hover:bg-zinc-700 text-slate-600 dark:text-zinc-400 border border-slate-200/60 dark:border-zinc-700 text-xs font-medium">
+                            <Archive className="w-3 h-3 text-slate-500 dark:text-zinc-400" />
                             <span>{c.pipelineStats?.archived || 0}</span>
                           </span>
                         </Tooltip>
@@ -852,13 +852,13 @@ export default function CompanyManagementTab() {
                             <CopyButton
                               content={`${window.location.origin}/empresa/ativar?token=${c.inviteToken}`}
                               iconClassName="w-4 h-4"
-                              copiedIconClassName="text-emerald-600"
+                              copiedIconClassName="text-emerald-600 dark:text-emerald-400"
                               onCopy={() =>
                                 toast.success(
                                   "Link oficial copiado para a área de transferência!",
                                 )
                               }
-                              className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 justify-center shadow-2xs cursor-pointer"
+                              className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 justify-center shadow-2xs cursor-pointer"
                             />
                           </Tooltip>
                         )}
@@ -868,12 +868,12 @@ export default function CompanyManagementTab() {
                             type="button"
                             onClick={() => handleReissueInvite(c)}
                             disabled={reissuingId === c.id}
-                            className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 flex items-center justify-center transition-all shadow-2xs cursor-pointer group disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <RefreshCw
                               className={`w-4 h-4 group-hover:scale-105 transition-transform ${
                                 reissuingId === c.id
-                                  ? "animate-spin text-amber-600"
+                                  ? "animate-spin text-amber-600 dark:text-amber-400"
                                   : ""
                               }`}
                             />
@@ -896,7 +896,7 @@ export default function CompanyManagementTab() {
                               });
                               setEditingCompany(c);
                             }}
-                            className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
+                            className="w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 hover:bg-amber-50 dark:hover:bg-amber-500/10 text-slate-500 dark:text-zinc-400 hover:text-amber-600 dark:hover:text-amber-400 border border-zinc-200/80 dark:border-zinc-700 hover:border-amber-300 dark:hover:border-amber-500/40 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
                           >
                             <Edit2 className="w-4 h-4 group-hover:scale-105 transition-transform" />
                           </button>
@@ -906,10 +906,10 @@ export default function CompanyManagementTab() {
                           <button
                             type="button"
                             onClick={() => handleToggleActive(c)}
-                            className={`w-8 h-8 rounded-xl bg-white border border-zinc-200/80 flex items-center justify-center transition-all shadow-2xs cursor-pointer group ${
+                            className={`w-8 h-8 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700 flex items-center justify-center transition-all shadow-2xs cursor-pointer group ${
                               c.isActive
-                                ? "hover:bg-red-50 text-slate-500 hover:text-red-600 hover:border-red-300"
-                                : "hover:bg-emerald-50 text-slate-500 hover:text-emerald-600 hover:border-emerald-300"
+                                ? "hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:border-red-300 dark:hover:border-red-500/40"
+                                : "hover:bg-emerald-50 dark:hover:bg-emerald-500/10 text-slate-500 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-500/40"
                             }`}
                           >
                             <Trash2 className="w-4 h-4 group-hover:scale-105 transition-transform" />
@@ -928,15 +928,15 @@ export default function CompanyManagementTab() {
       {/* Mobile Card List (Matching Banco de Talentos mobile pattern) */}
       <div className="xl:hidden space-y-4">
         {/* Mobile Filter & Action Header */}
-        <div className="bg-white border border-slate-200/80 rounded-xl p-3 shadow-2xs space-y-3">
+        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-3 shadow-2xs space-y-3">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 dark:text-zinc-500" />
             <input
               type="text"
               placeholder="Buscar por empresa, contato, e-mail..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-9 bg-white border border-slate-200/80 rounded-lg pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
+              className="w-full h-9 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-lg pl-9 pr-3 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
             />
           </div>
 
@@ -983,12 +983,12 @@ export default function CompanyManagementTab() {
             <CompanyCardSkeleton />
           </>
         ) : filteredCompanies.length === 0 ? (
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-8 text-center shadow-2xs">
-            <Building2 className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-8 text-center shadow-2xs">
+            <Building2 className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
               Nenhuma empresa encontrada
             </h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 dark:text-zinc-500 mt-1">
               A busca atual não retornou resultados.
             </p>
           </div>
@@ -996,18 +996,18 @@ export default function CompanyManagementTab() {
           filteredCompanies.map((c) => (
             <div
               key={c.id}
-              className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4"
+              className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-5 shadow-2xs space-y-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-semibold text-sm text-slate-900 truncate leading-snug">
+                  <h3 className="font-semibold text-sm text-slate-900 dark:text-zinc-100 truncate leading-snug">
                     {c.name}
                   </h3>
-                  <p className="text-xs text-slate-400 truncate mt-0.5">
+                  <p className="text-xs text-slate-400 dark:text-zinc-500 truncate mt-0.5">
                     {c.tradeName || c.segment || "Empresa Parceira"}
                   </p>
                   {c.cnpj && (
-                    <p className="text-[11px] font-mono text-slate-500 font-medium truncate mt-0.5">
+                    <p className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 font-medium truncate mt-0.5">
                       {formatCnpjMask(c.cnpj)}
                     </p>
                   )}
@@ -1015,40 +1015,40 @@ export default function CompanyManagementTab() {
 
                 <div className="shrink-0">
                   {!c.isActive ? (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700">
                       Inativa
                     </span>
                   ) : c.termsAccepted ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                      <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20">
+                      <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                       Ativa
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200/60">
-                      <Clock className="w-3 h-3 text-amber-600" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20">
+                      <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                       Pendente
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-50/70 border border-slate-200/60 space-y-1.5 text-xs text-slate-600">
+              <div className="p-3 rounded-xl bg-slate-50/70 dark:bg-zinc-950/60 border border-slate-200/60 dark:border-zinc-800 space-y-1.5 text-xs text-slate-600 dark:text-zinc-300">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400 font-medium">Contato:</span>
-                  <span className="font-medium text-slate-800">
+                  <span className="text-slate-400 dark:text-zinc-500 font-medium">Contato:</span>
+                  <span className="font-medium text-slate-800 dark:text-zinc-200">
                     {c.contactName}
                   </span>
                 </div>
                 <div className="flex items-center justify-between truncate">
-                  <span className="text-slate-400 font-medium">E-mail:</span>
-                  <span className="text-slate-600 truncate">{c.contactEmail}</span>
+                  <span className="text-slate-400 dark:text-zinc-500 font-medium">E-mail:</span>
+                  <span className="text-slate-600 dark:text-zinc-300 truncate">{c.contactEmail}</span>
                 </div>
                 {c.contactPhone && (
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400 font-medium">
+                    <span className="text-slate-400 dark:text-zinc-500 font-medium">
                       Telefone / Whats:
                     </span>
-                    <span className="text-slate-600 font-medium">
+                    <span className="text-slate-600 dark:text-zinc-300 font-medium">
                       {formatPhoneMask(c.contactPhone)}
                     </span>
                   </div>
@@ -1056,59 +1056,59 @@ export default function CompanyManagementTab() {
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] text-slate-400 font-medium">
+                <span className="text-[11px] text-slate-400 dark:text-zinc-500 font-medium">
                   Funil de Talentos:
                 </span>
                 <button
                   type="button"
                   onClick={() => setPipelineModalCompany(c)}
-                  className="flex items-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
                   <span
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200/60 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200/60 dark:border-zinc-700 text-[11px] font-medium"
                     title="Triagem"
                   >
-                    <Bookmark className="w-3 h-3 text-sky-600" />{" "}
+                    <Bookmark className="w-3 h-3 text-sky-600 dark:text-sky-400" />{" "}
                     {c.pipelineStats?.saved || 0}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/60 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-500/20 text-[11px] font-medium"
                     title="Entrevista"
                   >
-                    <UserCheck className="w-3 h-3 text-amber-600" />{" "}
+                    <UserCheck className="w-3 h-3 text-amber-600 dark:text-amber-400" />{" "}
                     {c.pipelineStats?.interview || 0}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/20 text-[11px] font-medium"
                     title="Contratados"
                   >
-                    <Award className="w-3 h-3 text-emerald-600" />{" "}
+                    <Award className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />{" "}
                     {c.pipelineStats?.hired || 0}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200/60 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 border border-slate-200/60 dark:border-zinc-700 text-[11px] font-medium"
                     title="Arquivados"
                   >
-                    <Archive className="w-3 h-3 text-slate-500" />{" "}
+                    <Archive className="w-3 h-3 text-slate-500 dark:text-zinc-400" />{" "}
                     {c.pipelineStats?.archived || 0}
                   </span>
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2 flex-wrap">
+              <div className="pt-3 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2 flex-wrap">
                 {c.inviteToken && !c.termsAccepted && (
                   <CopyButton
                     content={`${window.location.origin}/empresa/ativar?token=${c.inviteToken}`}
                     label="Copiar Link"
                     copiedLabel="Copiado"
                     iconClassName="w-3.5 h-3.5"
-                    copiedIconClassName="text-emerald-600"
+                    copiedIconClassName="text-emerald-600 dark:text-emerald-400"
                     onCopy={() =>
                       toast.success(
                         "Link oficial copiado para a área de transferência!",
                       )
                     }
-                    className="h-8 px-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold cursor-pointer"
+                    className="h-8 px-3 rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-semibold cursor-pointer"
                   />
                 )}
 
@@ -1116,11 +1116,11 @@ export default function CompanyManagementTab() {
                   type="button"
                   onClick={() => handleReissueInvite(c)}
                   disabled={reissuingId === c.id}
-                  className="h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="h-8 px-3 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw
                     className={`w-3.5 h-3.5 ${
-                      reissuingId === c.id ? "animate-spin text-amber-600" : ""
+                      reissuingId === c.id ? "animate-spin text-amber-600 dark:text-amber-400" : ""
                     }`}
                   />
                   <span>Reemitir</span>
@@ -1141,7 +1141,7 @@ export default function CompanyManagementTab() {
                     });
                     setEditingCompany(c);
                   }}
-                  className="h-8 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+                  className="h-8 px-3 rounded-lg bg-slate-900 dark:bg-zinc-100 hover:bg-slate-800 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                   <span>Editar</span>
@@ -1157,21 +1157,21 @@ export default function CompanyManagementTab() {
         isOpen={showCreateModal}
         onClose={() => setShowCreateModal(false)}
       >
-        <div className="relative w-full max-w-xl bg-white border border-slate-200/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+        <div className="relative w-full max-w-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
           {/* Header (Fixo) */}
-          <div className="p-6 pb-4 border-b border-slate-100 bg-white shrink-0 flex items-start justify-between gap-4">
+          <div className="p-6 pb-4 border-b border-slate-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0 flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+              <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">
                 Cadastrar Empresa Parceira
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                 Cadastre a organização conveniada para liberar acesso corporativo ao Banco de Talentos.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowCreateModal(false)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1185,17 +1185,17 @@ export default function CompanyManagementTab() {
             <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs custom-scrollbar">
               {/* Seção 1: Dados da Organização */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
-                  <Building2 className="w-3.5 h-3.5 text-amber-600" />
-                  <h3 className="text-[11px] font-semibold text-slate-700 tracking-wider uppercase">
+                <div className="flex items-center gap-2 pb-1 border-b border-slate-100 dark:border-zinc-800">
+                  <Building2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <h3 className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 tracking-wider uppercase">
                     Dados da Organização
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Nome Fantasia <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Nome Fantasia <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="text"
@@ -1205,13 +1205,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       placeholder="Nome de divulgação da empresa ou marca"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Razão Social <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Razão Social <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1220,13 +1220,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, tradeName: e.target.value })
                       }
                       placeholder="Razão social oficial"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      CNPJ <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      CNPJ <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1236,13 +1236,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, cnpj: formatCnpjMask(e.target.value) })
                       }
                       placeholder="00.000.000/0000-00"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Setor de Atuação <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Setor de Atuação <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1251,7 +1251,7 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, segment: e.target.value })
                       }
                       placeholder="Ex: Tecnologia, Varejo, Jurídico, Serviços..."
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -1259,17 +1259,17 @@ export default function CompanyManagementTab() {
 
               {/* Seção 2: Contato de Recursos Humanos */}
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
-                  <Users className="w-3.5 h-3.5 text-amber-600" />
-                  <h3 className="text-[11px] font-semibold text-slate-700 tracking-wider uppercase">
+                <div className="flex items-center gap-2 pb-1 border-b border-slate-100 dark:border-zinc-800">
+                  <Users className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <h3 className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 tracking-wider uppercase">
                     Ponto de Contato RH
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Nome do Responsável <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Nome do Responsável <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="text"
@@ -1279,13 +1279,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, contactName: e.target.value })
                       }
                       placeholder="Nome completo do recrutador ou gestor"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      E-mail Corporativo <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      E-mail Corporativo <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="email"
@@ -1298,13 +1298,13 @@ export default function CompanyManagementTab() {
                         })
                       }
                       placeholder="rh@empresa.com.br"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Telefone / WhatsApp <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Telefone / WhatsApp <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1317,7 +1317,7 @@ export default function CompanyManagementTab() {
                         })
                       }
                       placeholder="(11) 98765-4321"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -1325,8 +1325,8 @@ export default function CompanyManagementTab() {
 
               {/* Seção 3: Observações Internas */}
               <div className="space-y-2 pt-2">
-                <label className="block text-xs font-medium text-slate-700">
-                  Observações Internas <span className="text-slate-400 text-[11px] font-normal">(visível apenas para coordenação)</span>
+                <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300">
+                  Observações Internas <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(visível apenas para coordenação)</span>
                 </label>
                 <textarea
                   rows={3}
@@ -1335,17 +1335,17 @@ export default function CompanyManagementTab() {
                     setFormData({ ...formData, notes: e.target.value })
                   }
                   placeholder="Anotações internas sobre perfil de vagas, convênio ou requisitos..."
-                  className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none resize-none transition-all shadow-2xs"
+                  className="w-full p-3 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none resize-none transition-all shadow-2xs"
                 />
               </div>
             </div>
 
             {/* Rodapé de Ações Fixo */}
-            <div className="p-4 px-6 border-t border-slate-100 bg-slate-50/60 flex items-center justify-end gap-2.5 shrink-0">
+            <div className="p-4 px-6 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/60 flex items-center justify-end gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="h-10 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
+                className="h-10 px-4 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-2xs"
               >
                 Cancelar
               </button>
@@ -1376,21 +1376,21 @@ export default function CompanyManagementTab() {
         isOpen={!!editingCompany}
         onClose={() => setEditingCompany(null)}
       >
-        <div className="relative w-full max-w-xl bg-white border border-slate-200/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
+        <div className="relative w-full max-w-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] text-left">
           {/* Header (Fixo) */}
-          <div className="p-6 pb-4 border-b border-slate-100 bg-white shrink-0 flex items-start justify-between gap-4">
+          <div className="p-6 pb-4 border-b border-slate-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0 flex items-start justify-between gap-4">
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-slate-900 tracking-tight">
+              <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">
                 Editar Empresa Parceira
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                 Atualize as informações cadastrais e contatos da organização conveniada.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setEditingCompany(null)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -1404,17 +1404,17 @@ export default function CompanyManagementTab() {
             <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs custom-scrollbar">
               {/* Seção 1: Dados da Organização */}
               <div className="space-y-3">
-                <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
-                  <Building2 className="w-3.5 h-3.5 text-amber-600" />
-                  <h3 className="text-[11px] font-semibold text-slate-700 tracking-wider uppercase">
+                <div className="flex items-center gap-2 pb-1 border-b border-slate-100 dark:border-zinc-800">
+                  <Building2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <h3 className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 tracking-wider uppercase">
                     Dados da Organização
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Nome Fantasia <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Nome Fantasia <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="text"
@@ -1424,13 +1424,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, name: e.target.value })
                       }
                       placeholder="Nome de divulgação da empresa ou marca"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Razão Social <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Razão Social <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1439,13 +1439,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, tradeName: e.target.value })
                       }
                       placeholder="Razão social oficial"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      CNPJ <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      CNPJ <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1455,13 +1455,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, cnpj: formatCnpjMask(e.target.value) })
                       }
                       placeholder="00.000.000/0000-00"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Setor de Atuação <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Setor de Atuação <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1470,7 +1470,7 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, segment: e.target.value })
                       }
                       placeholder="Ex: Tecnologia, Varejo, Jurídico, Serviços..."
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -1478,17 +1478,17 @@ export default function CompanyManagementTab() {
 
               {/* Seção 2: Contato de Recursos Humanos */}
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
-                  <Users className="w-3.5 h-3.5 text-amber-600" />
-                  <h3 className="text-[11px] font-semibold text-slate-700 tracking-wider uppercase">
+                <div className="flex items-center gap-2 pb-1 border-b border-slate-100 dark:border-zinc-800">
+                  <Users className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                  <h3 className="text-[11px] font-semibold text-slate-700 dark:text-zinc-300 tracking-wider uppercase">
                     Ponto de Contato RH
                   </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Nome do Responsável <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Nome do Responsável <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="text"
@@ -1498,13 +1498,13 @@ export default function CompanyManagementTab() {
                         setFormData({ ...formData, contactName: e.target.value })
                       }
                       placeholder="Nome completo do responsável no RH"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      E-mail Corporativo <span className="text-amber-600 font-semibold">*</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      E-mail Corporativo <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
                     </label>
                     <input
                       type="email"
@@ -1517,13 +1517,13 @@ export default function CompanyManagementTab() {
                         })
                       }
                       placeholder="rh@empresa.com.br"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">
-                      Telefone / WhatsApp <span className="text-slate-400 text-[11px] font-normal">(opcional)</span>
+                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
+                      Telefone / WhatsApp <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
                     </label>
                     <input
                       type="text"
@@ -1536,7 +1536,7 @@ export default function CompanyManagementTab() {
                         })
                       }
                       placeholder="(11) 98765-4321"
-                      className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
                 </div>
@@ -1544,8 +1544,8 @@ export default function CompanyManagementTab() {
 
               {/* Seção 3: Observações Internas */}
               <div className="space-y-2 pt-2">
-                <label className="block text-xs font-medium text-slate-700">
-                  Observações Internas <span className="text-slate-400 text-[11px] font-normal">(visível apenas para coordenação)</span>
+                <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300">
+                  Observações Internas <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(visível apenas para coordenação)</span>
                 </label>
                 <textarea
                   rows={3}
@@ -1554,17 +1554,17 @@ export default function CompanyManagementTab() {
                     setFormData({ ...formData, notes: e.target.value })
                   }
                   placeholder="Anotações internas sobre perfil de vagas, convênio ou requisitos..."
-                  className="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none resize-none transition-all shadow-2xs"
+                  className="w-full p-3 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none resize-none transition-all shadow-2xs"
                 />
               </div>
             </div>
 
             {/* Rodapé de Ações Fixo */}
-            <div className="p-4 px-6 border-t border-slate-100 bg-slate-50/60 flex items-center justify-end gap-2.5 shrink-0">
+            <div className="p-4 px-6 border-t border-slate-100 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-950/60 flex items-center justify-end gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setEditingCompany(null)}
-                className="h-10 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
+                className="h-10 px-4 rounded-lg border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-2xs"
               >
                 Cancelar
               </button>
@@ -1595,31 +1595,31 @@ export default function CompanyManagementTab() {
         isOpen={!!createdInviteData}
         onClose={() => setCreatedInviteData(null)}
       >
-        <div className="relative w-full max-w-md bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xl text-left space-y-4">
+        <div className="relative w-full max-w-md bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 shadow-2xl text-left space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                 <Link2 className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-base font-bold text-slate-900 leading-snug">
+                <h2 className="text-base font-bold text-slate-900 dark:text-zinc-100 leading-snug">
                   Link de Ativação
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5 truncate">
+                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 truncate">
                   {createdInviteData?.contactName} • {createdInviteData?.companyName}
                 </p>
               </div>
             </div>
             <button
               onClick={() => setCreatedInviteData(null)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-700 block">
+            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 block">
               Link de acesso exclusivo
             </label>
             <div className="flex items-center gap-2">
@@ -1629,31 +1629,31 @@ export default function CompanyManagementTab() {
                 readOnly
                 value={`${window.location.origin}/empresa/ativar?token=${createdInviteData?.inviteToken}`}
                 onFocus={(e) => e.target.select()}
-                className="flex-1 h-10 px-3.5 bg-slate-50 border border-slate-200/90 rounded-xl text-xs font-mono text-slate-700 outline-none focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors cursor-text select-all"
+                className="flex-1 h-10 px-3.5 bg-slate-50 dark:bg-zinc-950 border border-slate-200/90 dark:border-zinc-800 rounded-xl text-xs font-mono text-slate-700 dark:text-zinc-200 outline-none focus:outline-none focus:bg-white dark:focus:bg-zinc-950 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors cursor-text select-all"
               />
               <CopyButton
                 content={`${window.location.origin}/empresa/ativar?token=${createdInviteData?.inviteToken}`}
                 label="Copiar"
                 copiedLabel="Copiado"
                 iconClassName="w-3.5 h-3.5"
-                copiedIconClassName="text-emerald-600"
+                copiedIconClassName="text-emerald-600 dark:text-emerald-400"
                 onCopy={() => {
                   inviteInputRef.current?.select();
                   toast.success("Link copiado!");
                 }}
-                className="h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs cursor-pointer shrink-0"
+                className="h-10 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs font-semibold shadow-2xs cursor-pointer shrink-0"
               />
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-400 dark:text-zinc-500">
               Válido por 7 dias. O recrutador aceitará o termo da LGPD no primeiro acesso.
             </p>
           </div>
 
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <div className="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={() => setCreatedInviteData(null)}
-              className="h-10 px-4 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+              className="h-10 px-4 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-slate-50 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
             >
               Concluir
             </button>

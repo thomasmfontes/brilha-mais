@@ -281,7 +281,7 @@ export default function InstructorSyllabus() {
             </div>
             <div className="space-y-6">
                 {[...Array(2)].map((_, i) => (
-                    <div key={i} className="bg-white border border-slate-200/80 rounded-2xl h-[320px] shadow-2xs flex flex-col p-6 space-y-4">
+                    <div key={i} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl h-[320px] shadow-2xs flex flex-col p-6 space-y-4">
                         <div className="flex items-center gap-3">
                             <Skeleton className="h-7 w-20" variant="rounded" />
                             <Skeleton className="h-6 w-52" variant="rounded" />
@@ -293,7 +293,7 @@ export default function InstructorSyllabus() {
         </div>
     );
     if (!courseTitle) return (
-        <div className="p-12 text-center text-sm font-medium text-slate-500">
+        <div className="p-12 text-center text-sm font-medium text-slate-500 dark:text-zinc-400">
             Curso não encontrado
         </div>
     );
@@ -731,10 +731,10 @@ export default function InstructorSyllabus() {
 
     const getMaterialIcon = (type: string) => {
         switch (type) {
-            case 'PDF': return <LucideFileText className="h-4 w-4 text-rose-500" />;
-            case 'HTML': return <LucideGlobe className="h-4 w-4 text-blue-500" />;
-            case 'ZIP': return <LucideFileJson className="h-4 w-4 text-amber-500" />;
-            default: return <LucideFileText className="h-4 w-4 text-slate-400" />;
+            case 'PDF': return <LucideFileText className="h-4 w-4 text-rose-500 dark:text-rose-400" />;
+            case 'HTML': return <LucideGlobe className="h-4 w-4 text-blue-500 dark:text-blue-400" />;
+            case 'ZIP': return <LucideFileJson className="h-4 w-4 text-amber-500 dark:text-amber-400" />;
+            default: return <LucideFileText className="h-4 w-4 text-slate-400 dark:text-zinc-500" />;
         }
     };
 
@@ -745,18 +745,18 @@ export default function InstructorSyllabus() {
                 <div className="flex items-center gap-3.5">
                     <Link
                         to="/instructor"
-                        className="p-2 rounded-lg border border-slate-200/80 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-2xs"
+                        className="p-2 rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
                         title="Voltar para painel"
                     >
                         <LucideChevronLeft className="h-5 w-5" />
                     </Link>
                     <div>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-0.5">
-                            <Link to="/instructor" className="hover:text-slate-700 transition-colors">Painel</Link>
-                            <span className="text-slate-300">/</span>
-                            <span className="truncate max-w-[200px] md:max-w-sm text-slate-700 font-medium">{courseTitle}</span>
+                        <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400 mb-0.5">
+                            <Link to="/instructor" className="hover:text-slate-700 dark:hover:text-zinc-200 transition-colors">Painel</Link>
+                            <span className="text-slate-300 dark:text-zinc-700">/</span>
+                            <span className="truncate max-w-[200px] md:max-w-sm text-slate-700 dark:text-zinc-300 font-medium">{courseTitle}</span>
                         </div>
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Grade Curricular</h1>
+                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-zinc-50">Grade Curricular</h1>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -784,18 +784,18 @@ export default function InstructorSyllabus() {
                     const isExpanded = !!expandedModules[moduleKey];
 
                     return (
-                    <div key={moduleKey} className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
+                    <div key={moduleKey} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl shadow-2xs overflow-hidden">
                         {/* Module Header */}
                         <div
                             onClick={() => toggleModule(moduleKey)}
-                            className={`px-4 sm:px-5 py-3.5 sm:py-4 ${isExpanded ? "border-b border-slate-200/80" : ""} bg-slate-50/70 flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-2.5 sm:gap-3 cursor-pointer select-none`}
+                            className={`px-4 sm:px-5 py-3.5 sm:py-4 ${isExpanded ? "border-b border-slate-200/80 dark:border-zinc-800" : ""} bg-slate-50/70 dark:bg-zinc-800/40 flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-2.5 sm:gap-3 cursor-pointer select-none`}
                         >
                             <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
-                                <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1 border border-slate-200 text-xs text-slate-600 shadow-2xs focus-within:border-slate-400 focus-within:ring-1 focus-within:ring-slate-400/20 transition-all">
-                                    <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider select-none">Módulo</span>
+                                <div className="flex items-center gap-1.5 bg-white dark:bg-zinc-900 rounded-lg px-2.5 py-1 border border-slate-200 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-300 shadow-2xs focus-within:border-slate-400 dark:focus-within:border-zinc-500 focus-within:ring-1 focus-within:ring-slate-400/20 transition-all">
+                                    <span className="text-[11px] font-medium text-slate-400 dark:text-zinc-500 uppercase tracking-wider select-none">Módulo</span>
                                     <input
                                         type="number"
-                                        className="w-7 bg-transparent text-center font-bold text-xs text-slate-800 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                        className="w-7 bg-transparent text-center font-bold text-xs text-slate-800 dark:text-zinc-100 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                         value={jumpIndices[`m-${mIdx}`] !== undefined ? jumpIndices[`m-${mIdx}`] : String(mIdx + 1).padStart(2, '0')}
                                         onChange={(e) => setJumpIndices(prev => ({ ...prev, [`m-${mIdx}`]: e.target.value }))}
                                         onKeyDown={(e) => e.key === 'Enter' && jumpModule(mIdx)}
@@ -813,13 +813,13 @@ export default function InstructorSyllabus() {
                             </div>
                             <input
                                 onClick={(e) => e.stopPropagation()}
-                                className="w-full order-last sm:order-none sm:w-auto sm:flex-1 min-w-0 bg-transparent text-base font-semibold text-slate-900 outline-none focus:text-slate-900 placeholder:text-slate-400 transition-colors"
+                                className="w-full order-last sm:order-none sm:w-auto sm:flex-1 min-w-0 bg-transparent text-base font-semibold text-slate-900 dark:text-zinc-100 outline-none focus:text-slate-900 dark:focus:text-white placeholder:text-slate-400 dark:placeholder:text-zinc-500 transition-colors"
                                 value={module.title}
                                 onChange={(e) => updateModuleTitle(mIdx, e.target.value)}
                                 placeholder="Nome do módulo"
                             />
                             <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
-                                <span className="text-[11px] sm:text-xs font-medium text-slate-500 bg-white border border-slate-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">
+                                <span className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-zinc-400 bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-700 px-2 py-0.5 rounded-md whitespace-nowrap">
                                     {module.lessons.length} {module.lessons.length === 1 ? "aula" : "aulas"}
                                 </span>
                                 <button
@@ -828,7 +828,7 @@ export default function InstructorSyllabus() {
                                         e.stopPropagation();
                                         removeModule(mIdx);
                                     }}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                    className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                                     title="Excluir módulo"
                                 >
                                     <LucideTrash2 className="h-4 w-4" />
@@ -839,7 +839,7 @@ export default function InstructorSyllabus() {
                                         e.stopPropagation();
                                         toggleModule(moduleKey);
                                     }}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+                                    className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition-colors"
                                     title={isExpanded ? "Recolher módulo" : "Expandir módulo"}
                                     aria-expanded={isExpanded}
                                 >
@@ -858,18 +858,18 @@ export default function InstructorSyllabus() {
                         >
                             <div className="min-h-0 overflow-hidden">
                         {/* Lessons List Area */}
-                        <div className="p-4 md:p-6 space-y-4 bg-slate-50/40">
+                        <div className="p-4 md:p-6 space-y-4 bg-slate-50/40 dark:bg-zinc-950/40">
                             {module.lessons.map((lesson, lIdx) => (
-                                <div key={lesson.id || `new-${mIdx}-${lIdx}`} className="bg-white border border-slate-200/80 rounded-xl p-4 md:p-5 shadow-2xs space-y-4 transition-colors hover:border-slate-300">
+                                <div key={lesson.id || `new-${mIdx}-${lIdx}`} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-4 md:p-5 shadow-2xs space-y-4 transition-colors hover:border-slate-300 dark:hover:border-zinc-700">
                                     {/* Lesson Header Row */}
-                                    <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                                    <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
                                         <div className="flex items-center gap-2.5 min-w-0">
                                             <div className="flex items-center gap-1.5 shrink-0">
-                                                <div className="flex items-center gap-1 bg-slate-100/80 rounded-md px-2 py-0.5 border border-slate-200/60 text-xs text-slate-600 focus-within:border-slate-400 focus-within:bg-white transition-all">
-                                                    <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider select-none">Aula</span>
+                                                <div className="flex items-center gap-1 bg-slate-100/80 dark:bg-zinc-800 rounded-md px-2 py-0.5 border border-slate-200/60 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-300 focus-within:border-slate-400 dark:focus-within:border-zinc-500 focus-within:bg-white dark:focus-within:bg-zinc-950 transition-all">
+                                                    <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase tracking-wider select-none">Aula</span>
                                                     <input
                                                         type="number"
-                                                        className="w-6 bg-transparent text-center font-bold text-xs text-slate-800 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                                        className="w-6 bg-transparent text-center font-bold text-xs text-slate-800 dark:text-zinc-100 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                                         value={jumpIndices[`l-${mIdx}-${lIdx}`] !== undefined ? jumpIndices[`l-${mIdx}-${lIdx}`] : String(lIdx + 1).padStart(2, '0')}
                                                         onChange={(e) => setJumpIndices(prev => ({ ...prev, [`l-${mIdx}-${lIdx}`]: e.target.value }))}
                                                         onKeyDown={(e) => e.key === 'Enter' && jumpLesson(mIdx, lIdx)}
@@ -886,14 +886,14 @@ export default function InstructorSyllabus() {
                                                 )}
                                             </div>
                                             {lesson.title && (
-                                                <span className="text-xs text-slate-500 truncate hidden sm:inline">
+                                                <span className="text-xs text-slate-500 dark:text-zinc-400 truncate hidden sm:inline">
                                                     — {lesson.title}
                                                 </span>
                                             )}
                                         </div>
                                         <button
                                             onClick={() => removeLesson(mIdx, lIdx)}
-                                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                                             title="Remover aula"
                                         >
                                             <LucideTrash2 className="h-4 w-4" />
@@ -904,9 +904,9 @@ export default function InstructorSyllabus() {
                                         {/* Lesson Info */}
                                         <div className="lg:col-span-8 space-y-4">
                                             <div>
-                                                <label className="text-xs font-medium text-slate-700 mb-1.5 block">Título da aula</label>
+                                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5 block">Título da aula</label>
                                                 <input
-                                                    className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400/20 transition-colors"
+                                                    className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors"
                                                     value={lesson.title}
                                                     onChange={(e) => updateLesson(mIdx, lIdx, { title: e.target.value })}
                                                     placeholder="Ex: Introdução e conceitos fundamentais"
@@ -914,11 +914,11 @@ export default function InstructorSyllabus() {
                                             </div>
 
                                             <div>
-                                                <label className="text-xs font-medium text-slate-700 mb-1.5 block">
-                                                    Descrição da aula <span className="text-slate-400 font-normal">(opcional)</span>
+                                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5 block">
+                                                    Descrição da aula <span className="text-slate-400 dark:text-zinc-500 font-normal">(opcional)</span>
                                                 </label>
                                                 <textarea
-                                                    className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400/20 transition-colors min-h-[72px] resize-y"
+                                                    className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors min-h-[72px] resize-y"
                                                     value={lesson.description || ''}
                                                     onChange={(e) => updateLesson(mIdx, lIdx, { description: e.target.value })}
                                                     placeholder="Uma breve introdução sobre o que será tratado nesta aula..."
@@ -927,13 +927,13 @@ export default function InstructorSyllabus() {
 
                                             {lesson.contentType === 'VIDEO' && (
                                                 <div className="space-y-1.5">
-                                                    <label className="text-xs font-medium text-slate-700 block">Link ou ID do YouTube</label>
+                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Link ou ID do YouTube</label>
                                                     <div className="relative">
                                                         <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-500">
                                                             <LucidePlay className="h-4 w-4 fill-current" />
                                                         </div>
                                                         <input
-                                                            className="w-full bg-white border border-slate-200 rounded-lg pl-9 pr-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400/20 transition-colors"
+                                                            className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg pl-9 pr-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors"
                                                             value={lesson.youtubeId || ''}
                                                             onChange={(e) => handleYoutubeIdChange(mIdx, lIdx, e.target.value)}
                                                             placeholder="Cole a URL ou código do vídeo"
@@ -944,22 +944,22 @@ export default function InstructorSyllabus() {
 
                                             {lesson.contentType === 'PDF' && (
                                                 <div className="space-y-1.5">
-                                                    <label className="text-xs font-medium text-slate-700 block">Arquivo PDF da aula</label>
+                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Arquivo PDF da aula</label>
                                                     
                                                     {lesson.pdfUrl ? (
-                                                        <div className="flex items-center justify-between p-3 bg-emerald-50/60 border border-emerald-200/80 rounded-lg">
+                                                        <div className="flex items-center justify-between p-3 bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200/80 dark:border-emerald-500/20 rounded-lg">
                                                             <div className="flex items-center gap-3 min-w-0">
-                                                                <div className="h-9 w-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                                                <div className="h-9 w-9 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                                                                     <LucideFileText className="h-4 w-4" />
                                                                 </div>
                                                                 <div className="min-w-0">
-                                                                    <p className="text-xs font-semibold text-emerald-900 truncate">PDF Carregado</p>
-                                                                    <p className="text-[11px] text-emerald-600 truncate">Conteúdo protegido para alunos</p>
+                                                                    <p className="text-xs font-semibold text-emerald-900 dark:text-emerald-200 truncate">PDF Carregado</p>
+                                                                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">Conteúdo protegido para alunos</p>
                                                                 </div>
                                                             </div>
                                                             <button 
                                                                 onClick={() => updateLesson(mIdx, lIdx, { pdfUrl: undefined })}
-                                                                className="p-1.5 rounded-lg text-emerald-600 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                                                className="p-1.5 rounded-lg text-emerald-600 dark:text-emerald-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                                                                 title="Remover PDF"
                                                             >
                                                                 <LucideTrash2 className="h-4 w-4" />
@@ -972,20 +972,20 @@ export default function InstructorSyllabus() {
                                                                 fileInputRef.current?.click();
                                                             }}
                                                             disabled={!!uploadingFor}
-                                                            className="w-full py-6 border border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center gap-1.5 text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition-colors disabled:opacity-50"
+                                                            className="w-full py-6 border border-dashed border-slate-300 dark:border-zinc-700 rounded-lg flex flex-col items-center justify-center gap-1.5 text-slate-500 dark:text-zinc-400 hover:border-slate-400 dark:hover:border-zinc-600 hover:bg-slate-50 dark:hover:bg-zinc-800/40 transition-colors disabled:opacity-50"
                                                         >
                                                             {uploadingFor === `${mIdx}-${lIdx}-pdfMain` ? (
-                                                                <div className="flex items-center gap-2 text-xs font-medium text-amber-600">
+                                                                <div className="flex items-center gap-2 text-xs font-medium text-amber-600 dark:text-amber-400">
                                                                     <LoadingSpinner size="sm" variant="primary" />
                                                                     <span>Enviando... {uploadProgress}%</span>
                                                                 </div>
                                                             ) : (
                                                                 <>
-                                                                    <div className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-500">
+                                                                    <div className="h-8 w-8 rounded-lg bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-500 dark:text-zinc-400">
                                                                         <LucideUploadCloud className="h-4 w-4" />
                                                                     </div>
-                                                                    <span className="text-xs font-medium text-slate-700">Selecionar arquivo PDF da aula</span>
-                                                                    <span className="text-[11px] text-slate-400">PDF de até 50MB</span>
+                                                                    <span className="text-xs font-medium text-slate-700 dark:text-zinc-300">Selecionar arquivo PDF da aula</span>
+                                                                    <span className="text-[11px] text-slate-400 dark:text-zinc-500">PDF de até 50MB</span>
                                                                 </>
                                                             )}
                                                         </button>
@@ -996,21 +996,21 @@ export default function InstructorSyllabus() {
                                             {lesson.contentType === 'ESSAY' && (
                                                 <div className="space-y-4">
                                                     <div className="space-y-1.5">
-                                                        <label className="text-xs font-medium text-slate-700 block">Instruções / Enunciado do Desafio</label>
+                                                        <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Instruções / Enunciado do Desafio</label>
                                                         <textarea
-                                                            className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400/20 transition-colors min-h-[100px] resize-y"
+                                                            className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors min-h-[100px] resize-y"
                                                             value={lesson.content || ''}
                                                             onChange={(e) => updateLesson(mIdx, lIdx, { content: e.target.value })}
                                                             placeholder="Descreva o que o aluno deve fazer neste desafio..."
                                                         />
                                                     </div>
                                                     <div className="space-y-1.5">
-                                                        <label className="text-xs font-medium text-slate-700 block">
-                                                            Prazo de entrega <span className="text-slate-400 font-normal">(opcional)</span>
+                                                        <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">
+                                                            Prazo de entrega <span className="text-slate-400 dark:text-zinc-500 font-normal">(opcional)</span>
                                                         </label>
                                                         <input
                                                             type="datetime-local"
-                                                            className="w-full bg-white border border-slate-200 rounded-lg px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-1 focus:ring-slate-400/20 transition-colors"
+                                                            className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors"
                                                             value={lesson.deadline ? new Date(new Date(lesson.deadline).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : ''}
                                                             onChange={(e) => {
                                                                 const val = e.target.value;
@@ -1030,12 +1030,12 @@ export default function InstructorSyllabus() {
                                                 <div className="space-y-3 pt-2">
                                                     <div className="flex items-center justify-between">
                                                         <div className="flex items-center gap-1.5">
-                                                            <LucideHelpCircle className="h-4 w-4 text-slate-500" />
-                                                            <span className="text-xs font-semibold text-slate-800">Questões do Quiz</span>
+                                                            <LucideHelpCircle className="h-4 w-4 text-slate-500 dark:text-zinc-400" />
+                                                            <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200">Questões do Quiz</span>
                                                         </div>
                                                         <button
                                                             onClick={() => addQuestion(mIdx, lIdx)}
-                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors shadow-2xs"
+                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-xs font-medium text-slate-700 dark:text-zinc-200 transition-colors shadow-2xs"
                                                         >
                                                             <LucidePlus className="h-3.5 w-3.5" /> Adicionar pergunta
                                                         </button>
@@ -1043,14 +1043,14 @@ export default function InstructorSyllabus() {
 
                                                     <div className="space-y-3">
                                                         {lesson.quiz?.questions.map((q, qIdx) => (
-                                                            <div key={qIdx} className="bg-slate-50/70 border border-slate-200/80 rounded-lg p-3.5 md:p-4 space-y-3 relative">
-                                                                <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/60">
+                                                            <div key={qIdx} className="bg-slate-50/70 dark:bg-zinc-950/60 border border-slate-200/80 dark:border-zinc-800 rounded-lg p-3.5 md:p-4 space-y-3 relative">
+                                                                <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/60 dark:border-zinc-800">
                                                                     <div className="flex items-center gap-1.5">
-                                                                        <div className="flex items-center gap-1 bg-white rounded-md px-2 py-0.5 border border-slate-200 text-xs text-slate-600 focus-within:border-slate-400 transition-all">
-                                                                            <span className="text-[10px] font-medium text-slate-400 uppercase select-none">Questão</span>
+                                                                        <div className="flex items-center gap-1 bg-white dark:bg-zinc-900 rounded-md px-2 py-0.5 border border-slate-200 dark:border-zinc-700 text-xs text-slate-600 dark:text-zinc-300 focus-within:border-slate-400 dark:focus-within:border-zinc-500 transition-all">
+                                                                            <span className="text-[10px] font-medium text-slate-400 dark:text-zinc-500 uppercase select-none">Questão</span>
                                                                             <input
                                                                                 type="number"
-                                                                                className="w-5 bg-transparent text-center font-bold text-xs text-slate-800 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                                                                className="w-5 bg-transparent text-center font-bold text-xs text-slate-800 dark:text-zinc-100 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                                                                 value={jumpIndices[`q-${mIdx}-${lIdx}-${qIdx}`] !== undefined ? jumpIndices[`q-${mIdx}-${lIdx}-${qIdx}`] : String(qIdx + 1).padStart(2, '0')}
                                                                                 onChange={(e) => setJumpIndices(prev => ({ ...prev, [`q-${mIdx}-${lIdx}-${qIdx}`]: e.target.value }))}
                                                                                 onKeyDown={(e) => e.key === 'Enter' && jumpQuestion(mIdx, lIdx, qIdx)}
@@ -1068,7 +1068,7 @@ export default function InstructorSyllabus() {
                                                                     </div>
                                                                     <button
                                                                         onClick={() => removeQuestion(mIdx, lIdx, qIdx)}
-                                                                        className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                                                        className="p-1 rounded-md text-slate-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                                                                         title="Remover pergunta"
                                                                     >
                                                                         <LucideTrash2 className="h-3.5 w-3.5" />
@@ -1076,9 +1076,9 @@ export default function InstructorSyllabus() {
                                                                 </div>
 
                                                                 <div className="space-y-1">
-                                                                    <label className="text-xs font-medium text-slate-700 block">Enunciado da pergunta</label>
+                                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Enunciado da pergunta</label>
                                                                     <input
-                                                                        className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 transition-colors font-medium"
+                                                                        className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 transition-colors font-medium"
                                                                         value={q.text}
                                                                         onChange={(e) => updateQuestionText(mIdx, lIdx, qIdx, e.target.value)}
                                                                         placeholder="Ex: Qual o principal benefício do método?"
@@ -1086,11 +1086,11 @@ export default function InstructorSyllabus() {
                                                                 </div>
 
                                                                 <div className="space-y-1">
-                                                                    <label className="text-xs font-medium text-slate-700 block">
-                                                                        Explicação da resposta <span className="text-slate-400 font-normal">(opcional)</span>
+                                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">
+                                                                        Explicação da resposta <span className="text-slate-400 dark:text-zinc-500 font-normal">(opcional)</span>
                                                                     </label>
                                                                     <textarea
-                                                                        className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-700 placeholder:text-slate-400 outline-none focus:border-slate-400 transition-colors min-h-[56px] resize-none"
+                                                                        className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-700 dark:text-zinc-200 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 transition-colors min-h-[56px] resize-none"
                                                                         value={q.explanation || ''}
                                                                         onChange={(e) => updateQuestionExplanation(mIdx, lIdx, qIdx, e.target.value)}
                                                                         placeholder="Ex: A resposta correta é a B porque..."
@@ -1099,11 +1099,11 @@ export default function InstructorSyllabus() {
 
                                                                 <div className="space-y-2 pt-1">
                                                                     <div className="flex items-center justify-between">
-                                                                        <span className="text-xs font-medium text-slate-600">Alternativas</span>
+                                                                        <span className="text-xs font-medium text-slate-600 dark:text-zinc-400">Alternativas</span>
                                                                         <button
                                                                             onClick={() => addOption(mIdx, lIdx, qIdx)}
                                                                             disabled={(q.options?.length || 0) >= 5}
-                                                                            className="text-xs text-amber-600 hover:text-amber-700 font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                                                                            className="text-xs text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-medium inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
                                                                         >
                                                                             <LucidePlus className="h-3 w-3" />
                                                                             <span>{(q.options?.length || 0) >= 5 ? 'Limite de 5' : 'Adicionar opção'}</span>
@@ -1117,17 +1117,17 @@ export default function InstructorSyllabus() {
                                                                                     className={`h-7 w-7 shrink-0 rounded-md flex items-center justify-center border transition-all ${
                                                                                         opt.isCorrect
                                                                                             ? 'bg-emerald-600 border-emerald-600 text-white shadow-2xs'
-                                                                                            : 'bg-white border-slate-200 text-slate-300 hover:border-slate-400'
+                                                                                            : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-700 text-slate-300 dark:text-zinc-600 hover:border-slate-400 dark:hover:border-zinc-500'
                                                                                     }`}
                                                                                     title={opt.isCorrect ? "Alternativa correta" : "Marcar como correta"}
                                                                                 >
                                                                                     <LucideCheck className="h-3.5 w-3.5" />
                                                                                 </button>
                                                                                 <input
-                                                                                    className={`flex-1 bg-white border rounded-lg px-3 py-1.5 text-xs outline-none transition-all ${
+                                                                                    className={`flex-1 bg-white dark:bg-zinc-900 border rounded-lg px-3 py-1.5 text-xs outline-none transition-all ${
                                                                                         opt.isCorrect
-                                                                                            ? 'border-emerald-300 ring-1 ring-emerald-200 text-slate-900 font-medium'
-                                                                                            : 'border-slate-200 focus:border-slate-400 text-slate-700'
+                                                                                            ? 'border-emerald-300 dark:border-emerald-500/40 ring-1 ring-emerald-200 dark:ring-emerald-500/20 text-slate-900 dark:text-zinc-100 font-medium'
+                                                                                            : 'border-slate-200 dark:border-zinc-800 focus:border-slate-400 dark:focus:border-amber-500 text-slate-700 dark:text-zinc-200'
                                                                                     }`}
                                                                                     value={opt.text}
                                                                                     onChange={(e) => updateOption(mIdx, lIdx, qIdx, oIdx, { text: e.target.value })}
@@ -1135,7 +1135,7 @@ export default function InstructorSyllabus() {
                                                                                 />
                                                                                 <button
                                                                                     onClick={() => removeOption(mIdx, lIdx, qIdx, oIdx)}
-                                                                                    className="h-7 w-7 shrink-0 rounded-md text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors flex items-center justify-center"
+                                                                                    className="h-7 w-7 shrink-0 rounded-md text-slate-300 dark:text-zinc-600 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors flex items-center justify-center"
                                                                                     title="Remover opção"
                                                                                 >
                                                                                     <LucideX className="h-3.5 w-3.5" />
@@ -1153,8 +1153,8 @@ export default function InstructorSyllabus() {
 
                                         {/* Type Selector (Desktop right-side) */}
                                         <div className="lg:col-span-4 space-y-3.5">
-                                            <div className="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
-                                                <label className="text-xs font-medium text-slate-700 mb-2.5 block">Tipo de conteúdo</label>
+                                            <div className="bg-slate-50/70 dark:bg-zinc-950/60 p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800">
+                                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 mb-2.5 block">Tipo de conteúdo</label>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     {([
                                                         { value: 'VIDEO', label: 'Vídeo', icon: <LucidePlay className="h-4 w-4" /> },
@@ -1170,8 +1170,8 @@ export default function InstructorSyllabus() {
                                                                 onClick={() => updateLesson(mIdx, lIdx, { contentType: opt.value as any })}
                                                                 className={`flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-lg border text-xs transition-all ${
                                                                     isActive
-                                                                        ? 'bg-slate-900 border-slate-900 text-white font-semibold shadow-2xs'
-                                                                        : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50 font-medium'
+                                                                        ? 'bg-slate-900 dark:bg-zinc-100 border-slate-900 dark:border-zinc-100 text-white dark:text-zinc-900 font-semibold shadow-2xs'
+                                                                        : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 font-medium'
                                                                 }`}
                                                             >
                                                                 {opt.icon}
@@ -1183,16 +1183,16 @@ export default function InstructorSyllabus() {
                                             </div>
 
                                             {lesson.contentType === 'PDF' && (
-                                                <div className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 bg-white">
+                                                <div className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950/60">
                                                     <div className="flex items-center gap-2.5 min-w-0">
                                                         <div className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
-                                                            lesson.allowPdfDownload !== false ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-400'
+                                                            lesson.allowPdfDownload !== false ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500'
                                                         }`}>
                                                             <LucideDownload className="h-4 w-4" />
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <p className="text-xs font-medium text-slate-800">Liberar download</p>
-                                                            <p className="text-[11px] text-slate-400 truncate">Permitir salvar arquivo</p>
+                                                            <p className="text-xs font-medium text-slate-800 dark:text-zinc-200">Liberar download</p>
+                                                            <p className="text-[11px] text-slate-400 dark:text-zinc-500 truncate">Permitir salvar arquivo</p>
                                                         </div>
                                                     </div>
                                                     <button
@@ -1204,7 +1204,7 @@ export default function InstructorSyllabus() {
                                                             updateLesson(mIdx, lIdx, { allowPdfDownload: !isAllowed });
                                                         }}
                                                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                                            lesson.allowPdfDownload !== false ? 'bg-amber-500' : 'bg-slate-200'
+                                                            lesson.allowPdfDownload !== false ? 'bg-amber-500' : 'bg-slate-200 dark:bg-zinc-700'
                                                         }`}
                                                     >
                                                         <span
@@ -1218,16 +1218,16 @@ export default function InstructorSyllabus() {
                                             )}
 
                                             {lesson.contentType === 'VIDEO' && (
-                                                <div className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 bg-white">
+                                                <div className="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950/60">
                                                     <div className="flex items-center gap-2.5 min-w-0">
                                                         <div className={`h-8 w-8 rounded-lg flex items-center justify-center transition-colors ${
-                                                            lesson.allowSeeking !== false ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-400'
+                                                            lesson.allowSeeking !== false ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500'
                                                         }`}>
                                                             {lesson.allowSeeking !== false ? <LucideUnlock className="h-4 w-4" /> : <LucideLock className="h-4 w-4" />}
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <p className="text-xs font-medium text-slate-800">Liberar avanço</p>
-                                                            <p className="text-[11px] text-slate-400 truncate">Pular partes do vídeo</p>
+                                                            <p className="text-xs font-medium text-slate-800 dark:text-zinc-200">Liberar avanço</p>
+                                                            <p className="text-[11px] text-slate-400 dark:text-zinc-500 truncate">Pular partes do vídeo</p>
                                                         </div>
                                                     </div>
                                                     <button
@@ -1239,7 +1239,7 @@ export default function InstructorSyllabus() {
                                                             updateLesson(mIdx, lIdx, { allowSeeking: !isAllowed });
                                                         }}
                                                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                                                            lesson.allowSeeking !== false ? 'bg-amber-500' : 'bg-slate-200'
+                                                            lesson.allowSeeking !== false ? 'bg-amber-500' : 'bg-slate-200 dark:bg-zinc-700'
                                                         }`}
                                                     >
                                                         <span
@@ -1255,42 +1255,42 @@ export default function InstructorSyllabus() {
                                     </div>
 
                                     {/* Materials Section */}
-                                    <div className="mt-5 pt-4 border-t border-slate-100">
+                                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800">
                                         <div className="flex items-center justify-between gap-3 mb-3">
-                                            <span className="text-xs font-medium text-slate-700">Materiais de apoio</span>
+                                            <span className="text-xs font-medium text-slate-700 dark:text-zinc-300">Materiais de apoio</span>
                                             <button
                                                 onClick={() => {
                                                     setPendingUploadTarget(`${mIdx}-${lIdx}`);
                                                     fileInputRef.current?.click();
                                                 }}
                                                 disabled={!!uploadingFor}
-                                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors shadow-2xs disabled:opacity-50"
+                                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:bg-slate-50 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 text-xs font-medium transition-colors shadow-2xs disabled:opacity-50"
                                             >
                                                 {uploadingFor === `${mIdx}-${lIdx}` ? (
                                                     <><LoadingSpinner size="xs" variant="primary" /> <span className="text-[11px]">{uploadProgress === 100 ? 'Processando...' : `${uploadProgress}%`}</span></>
                                                 ) : (
-                                                    <><LucideUploadCloud className="h-3.5 w-3.5 text-slate-500" /> <span>Anexar</span></>
+                                                    <><LucideUploadCloud className="h-3.5 w-3.5 text-slate-500 dark:text-zinc-400" /> <span>Anexar</span></>
                                                 )}
                                             </button>
                                         </div>
 
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                             {lesson.materials?.map((mat: any, matIdx: number) => (
-                                                <div key={matIdx} className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50/70 border border-slate-200/80">
+                                                <div key={matIdx} className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50/70 dark:bg-zinc-950/60 border border-slate-200/80 dark:border-zinc-800">
                                                     <div className="flex items-center gap-2.5 min-w-0">
-                                                        <div className="h-8 w-8 shrink-0 rounded-md bg-white border border-slate-200 flex items-center justify-center">
+                                                        <div className="h-8 w-8 shrink-0 rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-700 flex items-center justify-center">
                                                             {getMaterialIcon(mat.type)}
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <p className="text-xs font-medium text-slate-800 truncate">{mat.name}</p>
-                                                            <p className="text-[11px] text-slate-400">
-                                                                <span className="font-medium text-slate-600">{mat.type}</span> • {mat.size}
+                                                            <p className="text-xs font-medium text-slate-800 dark:text-zinc-200 truncate">{mat.name}</p>
+                                                            <p className="text-[11px] text-slate-400 dark:text-zinc-500">
+                                                                <span className="font-medium text-slate-600 dark:text-zinc-300">{mat.type}</span> • {mat.size}
                                                             </p>
                                                         </div>
                                                     </div>
                                                     <button
                                                         onClick={() => removeMaterial(mIdx, lIdx, matIdx)}
-                                                        className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                                        className="p-1 rounded-md text-slate-400 dark:text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors"
                                                         title="Remover material"
                                                     >
                                                         <LucideX className="h-3.5 w-3.5" />
@@ -1298,8 +1298,8 @@ export default function InstructorSyllabus() {
                                                 </div>
                                             ))}
                                             {(!lesson.materials || lesson.materials.length === 0) && (
-                                                <div className="md:col-span-2 text-center py-4 border border-dashed border-slate-200 rounded-lg bg-slate-50/40">
-                                                    <p className="text-xs text-slate-400">Nenhum anexo para esta aula</p>
+                                                <div className="md:col-span-2 text-center py-4 border border-dashed border-slate-200 dark:border-zinc-800 rounded-lg bg-slate-50/40 dark:bg-zinc-950/40">
+                                                    <p className="text-xs text-slate-400 dark:text-zinc-500">Nenhum anexo para esta aula</p>
                                                 </div>
                                             )}
                                         </div>
@@ -1311,7 +1311,7 @@ export default function InstructorSyllabus() {
                         <div className="px-4 md:px-6 pb-4 md:pb-6">
                             <button
                                 onClick={() => addLesson(mIdx)}
-                                className="w-full py-2.5 border border-dashed border-slate-300 hover:border-slate-400 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-50/70 transition-colors text-xs font-medium flex items-center justify-center gap-1.5"
+                                className="w-full py-2.5 border border-dashed border-slate-300 dark:border-zinc-700 hover:border-slate-400 dark:hover:border-zinc-600 rounded-xl text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-50/70 dark:hover:bg-zinc-800/40 transition-colors text-xs font-medium flex items-center justify-center gap-1.5"
                             >
                                 <LucidePlus className="h-4 w-4" />
                                 <span>Adicionar aula</span>
@@ -1325,9 +1325,9 @@ export default function InstructorSyllabus() {
 
                 <button
                     onClick={addModule}
-                    className="w-full py-3.5 border border-dashed border-slate-300 hover:border-amber-400/80 rounded-2xl text-slate-600 hover:text-amber-800 hover:bg-amber-50/20 transition-colors text-xs font-medium flex items-center justify-center gap-2"
+                    className="w-full py-3.5 border border-dashed border-slate-300 dark:border-zinc-700 hover:border-amber-400/80 dark:hover:border-amber-500/50 rounded-2xl text-slate-600 dark:text-zinc-300 hover:text-amber-800 dark:hover:text-amber-300 hover:bg-amber-50/20 dark:hover:bg-amber-500/5 transition-colors text-xs font-medium flex items-center justify-center gap-2"
                 >
-                    <LucidePlus className="h-4 w-4 text-amber-600" />
+                    <LucidePlus className="h-4 w-4 text-amber-600 dark:text-amber-400" />
                     <span>Novo módulo de estudo</span>
                 </button>
             </div>

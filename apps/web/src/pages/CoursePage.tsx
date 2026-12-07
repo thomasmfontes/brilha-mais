@@ -182,7 +182,7 @@ export default function CoursePage() {
         <div className="min-h-screen bg-background flex flex-col overflow-hidden">
             <div className="lg:max-w-[1200px] lg:mx-auto lg:flex w-full h-full">
                 {/* Main Content Skeleton */}
-                <div className="flex-1 flex flex-col h-full border-r border-slate-100">
+                <div className="flex-1 flex flex-col h-full border-r border-slate-100 dark:border-zinc-800">
                     {/* Header Breadcrumb Skeleton */}
                     <div className="hidden lg:flex items-center gap-3 px-8 py-6">
                         <Skeleton className="h-4 w-32" variant="rectangle" />
@@ -203,7 +203,7 @@ export default function CoursePage() {
                     </div>
                 </div>
                 {/* Sidebar Skeleton */}
-                <div className="hidden lg:flex flex-col w-80 xl:w-96 bg-slate-50 h-full p-6 space-y-6">
+                <div className="hidden lg:flex flex-col w-80 xl:w-96 bg-slate-50 dark:bg-zinc-900/60 h-full p-6 space-y-6">
                     <div className="space-y-4">
                         <Skeleton className="h-6 w-1/2" variant="rounded" />
                         <Skeleton className="h-12 w-full" variant="rounded" />
@@ -334,10 +334,10 @@ export default function CoursePage() {
     const hasPrev = currentLessonIdx > 0 || currentModuleIdx > 0;
 
     if (!isEnrolled) return (
-        <div className="min-h-screen w-full bg-[#FAFAF9] flex flex-col justify-center items-center p-6 md:p-12 relative">
+        <div className="min-h-screen w-full bg-[#FAFAF9] dark:bg-zinc-950 flex flex-col justify-center items-center p-6 md:p-12 relative">
             <Link
                 to="/explore"
-                className="absolute top-6 left-6 p-2 rounded-lg border border-slate-200/80 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-2xs z-20 flex items-center gap-1.5 text-xs font-medium"
+                className="absolute top-6 left-6 p-2 rounded-lg border border-slate-200/80 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-2xs z-20 flex items-center gap-1.5 text-xs font-medium"
                 title="Voltar ao catálogo"
             >
                 <LucideChevronLeft className="h-4 w-4" />
@@ -352,7 +352,7 @@ export default function CoursePage() {
             >
                 {/* Visual Side */}
                 <div className="w-full sm:max-w-md lg:max-w-lg lg:w-[480px] shrink-0">
-                    <div className="aspect-video rounded-2xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100">
+                    <div className="aspect-video rounded-2xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900">
                         <img 
                             src={resolveThumbnail(course.thumbnail)} 
                             alt={course.title} 
@@ -365,17 +365,17 @@ export default function CoursePage() {
                 <div className="flex-1 flex flex-col space-y-5 text-center lg:text-left">
                     <div className="space-y-3">
                         <div className="inline-flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200/60 text-amber-700 text-xs font-medium uppercase tracking-wider">
+                            <span className="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200/60 text-amber-700 dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-300 text-xs font-medium uppercase tracking-wider">
                                 {typeof course.category === 'object' ? (course.category as any)?.name : course.category || "Curso"}
                             </span>
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight">
+                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-tight">
                             {course.title}
                         </h1>
                         
                         {course.description && (
-                            <p className="text-slate-600 text-sm leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            <p className="text-slate-600 dark:text-zinc-400 text-sm leading-relaxed max-w-xl mx-auto lg:mx-0">
                                 {course.description}
                             </p>
                         )}
@@ -408,18 +408,18 @@ export default function CoursePage() {
     return (
         <div className="bg-background text-foreground h-screen overflow-hidden">
             <div className="w-full h-full lg:flex">
-                <div className="flex-1 min-w-0 lg:border-r border-slate-200/80 flex flex-col h-full overflow-y-auto custom-scrollbar">
+                <div className="flex-1 min-w-0 lg:border-r border-slate-200/80 dark:border-zinc-800/80 flex flex-col h-full overflow-y-auto custom-scrollbar">
                     {/* Desktop Breadcrumbs & Quick Nav */}
-                    <div className="hidden lg:flex items-center justify-between px-6 py-3 border-b border-slate-200/80 bg-white shrink-0">
+                    <div className="hidden lg:flex items-center justify-between px-6 py-3 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shrink-0">
                         <div className="flex items-center gap-2 min-w-0">
-                            <Link to="/dashboard" className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-2xs">
+                            <Link to="/dashboard" className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-2xs">
                                 <LucideChevronLeft className="h-3.5 w-3.5" />
                                 <span>Painel</span>
                             </Link>
-                            <span className="text-slate-300">/</span>
-                            <span className="text-xs text-slate-500 truncate max-w-xs">{normalizeTitle(course.title)}</span>
-                            <span className="text-slate-300">/</span>
-                            <span className="text-xs font-semibold text-slate-800 truncate max-w-md">{normalizeTitle(currentLesson?.title)}</span>
+                            <span className="text-slate-300 dark:text-zinc-700">/</span>
+                            <span className="text-xs text-slate-500 dark:text-zinc-400 truncate max-w-xs">{normalizeTitle(course.title)}</span>
+                            <span className="text-slate-300 dark:text-zinc-700">/</span>
+                            <span className="text-xs font-semibold text-slate-800 dark:text-zinc-100 truncate max-w-md">{normalizeTitle(currentLesson?.title)}</span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                             <button 
@@ -431,7 +431,7 @@ export default function CoursePage() {
                                     }
                                 }} 
                                 disabled={!hasPrev} 
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-2xs" 
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-30 transition-colors shadow-2xs" 
                                 title="Aula anterior"
                             >
                                 <LucideChevronLeft className="h-3.5 w-3.5" />
@@ -442,7 +442,7 @@ export default function CoursePage() {
                                     if (nextIndices) goToLesson(nextIndices.mIdx, nextIndices.lIdx);
                                 }} 
                                 disabled={!hasNext || isNextLocked} 
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 disabled:opacity-30 transition-colors shadow-2xs" 
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-30 transition-colors shadow-2xs" 
                                 title="Próxima aula"
                             >
                                 <span className="hidden xl:inline">Próxima</span>
@@ -452,27 +452,27 @@ export default function CoursePage() {
                     </div>
 
                     {/* Mobile Navigation Sub-header */}
-                    <div className="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200/80 px-4 py-2.5 flex items-center justify-between shadow-2xs">
+                    <div className="lg:hidden sticky top-0 z-40 bg-white dark:bg-zinc-900 border-b border-slate-200/80 dark:border-zinc-800/80 px-4 py-2.5 flex items-center justify-between shadow-2xs">
                         <div className="flex items-center gap-2">
                             <Link 
                                 to="/dashboard"
-                                className="h-8 w-8 flex items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shadow-2xs"
+                                className="h-8 w-8 flex items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
                                 title="Voltar ao Painel"
                             >
                                 <LucideChevronLeft className="h-4 w-4" />
                             </Link>
                             <button 
                                 onClick={() => setIsSyllabusOpen(true)}
-                                className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 shadow-2xs"
+                                className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50 dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors shadow-2xs"
                             >
-                                <LucideBookOpen className="h-3.5 w-3.5 text-amber-600" />
+                                <LucideBookOpen className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                                 <span>Trilha</span>
                             </button>
                         </div>
 
                         <div className="flex-1 px-3 text-center truncate">
-                            <p className="text-[10px] text-slate-400 font-medium leading-none mb-0.5 uppercase tracking-wider">Aula atual</p>
-                            <p className="text-xs font-semibold text-slate-900 truncate">{normalizeTitle(currentLesson?.title)}</p>
+                            <p className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium leading-none mb-0.5 uppercase tracking-wider">Aula atual</p>
+                            <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">{normalizeTitle(currentLesson?.title)}</p>
                         </div>
 
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -485,7 +485,7 @@ export default function CoursePage() {
                                     }
                                 }} 
                                 disabled={!hasPrev}
-                                className="h-8 w-8 rounded-lg border border-slate-200/80 bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 disabled:opacity-30 transition-colors shadow-2xs"
+                                className="h-8 w-8 rounded-lg border border-slate-200/80 bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50 disabled:opacity-30 transition-colors shadow-2xs"
                                 title="Aula anterior"
                             >
                                 <LucideChevronLeft className="h-3.5 w-3.5" />
@@ -495,7 +495,7 @@ export default function CoursePage() {
                                     if (nextIndices) goToLesson(nextIndices.mIdx, nextIndices.lIdx);
                                 }} 
                                 disabled={!hasNext || isNextLocked}
-                                className="h-8 w-8 rounded-lg border border-slate-200/80 bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 disabled:opacity-30 transition-colors shadow-2xs"
+                                className="h-8 w-8 rounded-lg border border-slate-200/80 bg-white flex items-center justify-center text-slate-600 hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50 disabled:opacity-30 transition-colors shadow-2xs"
                                 title="Próxima aula"
                             >
                                 <LucideChevronRight className="h-3.5 w-3.5" />
@@ -506,8 +506,8 @@ export default function CoursePage() {
                     <div className="w-full">
                         {!currentLesson ? (
                             <div className="w-full aspect-video bg-card flex flex-col items-center justify-center p-8">
-                                <LucideFileText className="h-10 w-10 text-slate-300 mb-3" />
-                                <h2 className="text-sm font-semibold text-slate-600">Nenhum conteúdo disponível</h2>
+                                <LucideFileText className="h-10 w-10 text-slate-300 dark:text-zinc-600 mb-3" />
+                                <h2 className="text-sm font-semibold text-slate-600 dark:text-zinc-400">Nenhum conteúdo disponível</h2>
                             </div>
                         ) : (
                             <>
@@ -524,9 +524,9 @@ export default function CoursePage() {
                                     </div>
                                 )}
                                 {currentLesson.contentType === 'PDF' && (currentLesson.pdfUrl || !currentLesson.description) && (
-                                    <div className="w-full aspect-video bg-white relative group/pdfview overflow-hidden border-b border-border/10">
+                                    <div className="w-full aspect-video bg-white dark:bg-zinc-950 relative group/pdfview overflow-hidden border-b border-border/10 dark:border-zinc-800/80">
                                         {currentLesson.pdfUrl ? (
-                                            <div className="w-full h-full flex flex-col relative bg-slate-100">
+                                            <div className="w-full h-full flex flex-col relative bg-slate-100 dark:bg-zinc-950">
                                                 <CustomPDFViewer url={currentLesson.pdfUrl} />
                                                 
                                                 {currentLesson.allowPdfDownload !== false && (
@@ -545,24 +545,24 @@ export default function CoursePage() {
                                                 )}
                                             </div>
                                         ) : (
-                                            <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50">
-                                                <LucideFileText className="h-12 w-12 text-slate-300 mb-3" />
-                                                <h2 className="text-sm font-semibold text-slate-700">Nenhum PDF disponível</h2>
-                                                <p className="text-slate-400 text-xs mt-1">O instrutor ainda não enviou o conteúdo principal desta aula.</p>
+                                            <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-50 dark:bg-zinc-950">
+                                                <LucideFileText className="h-12 w-12 text-slate-300 dark:text-zinc-600 mb-3" />
+                                                <h2 className="text-sm font-semibold text-slate-700 dark:text-zinc-300">Nenhum PDF disponível</h2>
+                                                <p className="text-slate-400 dark:text-zinc-500 text-xs mt-1">O instrutor ainda não enviou o conteúdo principal desta aula.</p>
                                             </div>
                                         )}
                                     </div>
                                 )}
                                 {currentLesson.contentType === 'QUIZ' && (
-                                    <div className="w-full bg-slate-50/50 p-6 md:p-10 min-h-[460px] flex items-center justify-center">
-                                        <div className="w-full max-w-2xl bg-white border border-slate-200/80 rounded-2xl p-6 md:p-8 shadow-2xs space-y-6">
-                                            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+                                    <div className="w-full bg-slate-50/50 dark:bg-zinc-950/60 p-6 md:p-10 min-h-[460px] flex items-center justify-center">
+                                        <div className="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-8 shadow-2xs space-y-6">
+                                            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-zinc-800">
                                                 <div>
-                                                    <h2 className="text-base font-semibold text-slate-900 tracking-tight">Mini Teste</h2>
-                                                    <p className="text-xs text-slate-500">Valide seu conhecimento sobre a aula</p>
+                                                    <h2 className="text-base font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">Mini Teste</h2>
+                                                    <p className="text-xs text-slate-500 dark:text-zinc-400">Valide seu conhecimento sobre a aula</p>
                                                 </div>
                                                 {currentLesson.quiz?.questions && !quizSubmitted && (!currentLesson.completed || Object.keys(quizAnswers).length > 0) && (
-                                                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-xs font-medium text-slate-600">
+                                                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 text-xs font-medium text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
                                                         <span>Questão {currentQuestionIdx + 1} de {currentLesson.quiz.questions.length}</span>
                                                     </div>
                                                 )}
@@ -598,41 +598,41 @@ export default function CoursePage() {
                                                                             }
                                                                             className="space-y-4"
                                                                         >
-                                                                        <p className="font-semibold text-sm md:text-base text-slate-900 leading-snug">{q.text}</p>
+                                                                        <p className="font-semibold text-sm md:text-base text-slate-900 dark:text-zinc-100 leading-snug">{q.text}</p>
                                                                         <div className="grid gap-2.5">
                                                                             {q.options.map((opt: any, oIdx: number) => {
                                                                                 const isSelected = quizAnswers[currentQuestionIdx] === oIdx;
                                                                                 const isCorrect = opt.isCorrect;
                                                                                 
-                                                                                let borderColor = 'border-slate-200';
-                                                                                let bgColor = 'bg-white';
-                                                                                let textColor = 'text-slate-700';
-                                                                                let iconBg = 'border-slate-300 bg-white text-transparent';
+                                                                                let borderColor = 'border-slate-200 dark:border-zinc-800';
+                                                                                let bgColor = 'bg-white dark:bg-zinc-950/60';
+                                                                                let textColor = 'text-slate-700 dark:text-zinc-200';
+                                                                                let iconBg = 'border-slate-300 bg-white dark:border-zinc-600 dark:bg-zinc-900 text-transparent';
                                                                                 let iconInner = null;
 
                                                                                 if (showFeedback) {
                                                                                     if (isCorrect) {
-                                                                                        borderColor = 'border-emerald-300';
-                                                                                        bgColor = 'bg-emerald-50/70';
-                                                                                        textColor = 'text-emerald-950 font-medium';
+                                                                                        borderColor = 'border-emerald-300 dark:border-emerald-500/40';
+                                                                                        bgColor = 'bg-emerald-50/70 dark:bg-emerald-500/10';
+                                                                                        textColor = 'text-emerald-950 dark:text-emerald-200 font-medium';
                                                                                         iconBg = 'border-emerald-500 bg-emerald-500 text-white';
                                                                                         iconInner = <LucideCheck className="h-3 w-3" />;
                                                                                     } else if (isSelected && !isCorrect) {
-                                                                                        borderColor = 'border-rose-300';
-                                                                                        bgColor = 'bg-rose-50/70';
-                                                                                        textColor = 'text-rose-950 font-medium';
+                                                                                        borderColor = 'border-rose-300 dark:border-rose-500/40';
+                                                                                        bgColor = 'bg-rose-50/70 dark:bg-rose-500/10';
+                                                                                        textColor = 'text-rose-950 dark:text-rose-200 font-medium';
                                                                                         iconBg = 'border-rose-500 bg-rose-500 text-white';
                                                                                         iconInner = <LucideX className="h-3 w-3" />;
                                                                                     } else {
-                                                                                        borderColor = 'border-slate-100';
-                                                                                        bgColor = 'bg-slate-50/50';
-                                                                                        textColor = 'text-slate-400';
-                                                                                        iconBg = 'border-slate-200 bg-slate-100/50';
+                                                                                        borderColor = 'border-slate-100 dark:border-zinc-800/60';
+                                                                                        bgColor = 'bg-slate-50/50 dark:bg-zinc-900/40';
+                                                                                        textColor = 'text-slate-400 dark:text-zinc-500';
+                                                                                        iconBg = 'border-slate-200 bg-slate-100/50 dark:border-zinc-700 dark:bg-zinc-800/50';
                                                                                     }
                                                                                 } else if (isSelected) {
-                                                                                    borderColor = 'border-amber-400';
-                                                                                    bgColor = 'bg-amber-50/40';
-                                                                                    textColor = 'text-slate-900 font-medium';
+                                                                                    borderColor = 'border-amber-400 dark:border-amber-500/70';
+                                                                                    bgColor = 'bg-amber-50/40 dark:bg-amber-500/10';
+                                                                                    textColor = 'text-slate-900 dark:text-zinc-50 font-medium';
                                                                                     iconBg = 'border-amber-500 bg-amber-500 text-white';
                                                                                     iconInner = <LucideCheck className="h-3 w-3" />;
                                                                                 }
@@ -645,7 +645,7 @@ export default function CoursePage() {
                                                                                             if (!showFeedback) setQuizAnswers({ ...quizAnswers, [currentQuestionIdx]: oIdx });
                                                                                         }}
                                                                                         className={`rounded-xl border text-left text-xs md:text-sm transition-all ${borderColor} ${bgColor} ${textColor} ${
-                                                                                            (!showFeedback && !isSelected) ? 'hover:border-slate-300 hover:bg-slate-50/80 cursor-pointer' : ''
+                                                                                            (!showFeedback && !isSelected) ? 'hover:border-slate-300 hover:bg-slate-50/80 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70 cursor-pointer' : ''
                                                                                         } ${isSelected && !showFeedback ? 'ring-1 ring-amber-300/40' : ''}`}
                                                                                     >
                                                                                         <div className="p-3.5 flex items-center justify-between gap-3">
@@ -655,12 +655,12 @@ export default function CoursePage() {
                                                                                             </div>
                                                                                         </div>
                                                                                         {showExplanation && (
-                                                                                            <div className="px-3.5 pb-3 border-t border-emerald-200/50">
+                                                                                            <div className="px-3.5 pb-3 border-t border-emerald-200/50 dark:border-emerald-500/20">
                                                                                                 <div className="flex items-start gap-2 pt-2">
-                                                                                                    <LucideBookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 mt-0.5" />
+                                                                                                    <LucideBookOpen className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
                                                                                                     <div>
-                                                                                                        <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 mb-0.5">Explicação</p>
-                                                                                                        <p className="text-xs text-emerald-900 leading-relaxed">{q.explanation}</p>
+                                                                                                        <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-0.5">Explicação</p>
+                                                                                                        <p className="text-xs text-emerald-900 dark:text-emerald-200/90 leading-relaxed">{q.explanation}</p>
                                                                                                     </div>
                                                                                                 </div>
                                                                                             </div>
@@ -675,7 +675,7 @@ export default function CoursePage() {
                                                             </AnimatePresence>
                                                         </AutoHeight>
 
-                                                        <div key="quiz-actions" className="flex items-center gap-3 mt-8 pt-6 border-t border-slate-100">
+                                                        <div key="quiz-actions" className="flex items-center gap-3 mt-8 pt-6 border-t border-slate-100 dark:border-zinc-800">
                                                             {!showFeedback ? (
                                                                     <button 
                                                                         key="btn-confirm-answer"
@@ -683,7 +683,7 @@ export default function CoursePage() {
                                                                         disabled={quizAnswers[currentQuestionIdx] === undefined}
                                                                         className={`w-full py-2.5 px-4 rounded-lg font-semibold text-xs transition-colors flex items-center justify-center gap-2 ${
                                                                             quizAnswers[currentQuestionIdx] === undefined
-                                                                                ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed shadow-none'
+                                                                                ? 'bg-slate-100 text-slate-400 border border-slate-200 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700 cursor-not-allowed shadow-none'
                                                                                 : 'bg-amber-500 hover:bg-amber-600 text-white shadow-2xs active:scale-[0.99]'
                                                                         }`}
                                                                     >
@@ -696,7 +696,7 @@ export default function CoursePage() {
                                                                         key="btn-prev-q"
                                                                         onClick={handlePrevQuestion}
                                                                         disabled={currentQuestionIdx === 0}
-                                                                        className="flex-1 py-2.5 px-4 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 rounded-lg font-medium text-xs disabled:opacity-0 transition-colors flex items-center justify-center gap-1.5"
+                                                                        className="flex-1 py-2.5 px-4 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:text-zinc-200 rounded-lg font-medium text-xs disabled:opacity-0 transition-colors flex items-center justify-center gap-1.5"
                                                                     >
                                                                         <LucideChevronLeft className="h-3.5 w-3.5" />
                                                                         <span>Anterior</span>
@@ -706,7 +706,7 @@ export default function CoursePage() {
                                                                         <button 
                                                                             key="btn-next-q"
                                                                             onClick={handleNextQuestion}
-                                                                            className="flex-[2] py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-semibold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5"
+                                                                            className="flex-[2] py-2.5 px-4 bg-slate-900 hover:bg-slate-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-950 rounded-lg font-semibold text-xs shadow-2xs transition-colors flex items-center justify-center gap-1.5"
                                                                         >
                                                                             <span>Próxima pergunta</span>
                                                                             <LucideChevronRight className="h-3.5 w-3.5" />
@@ -718,7 +718,7 @@ export default function CoursePage() {
                                                                             disabled={isSubmittingQuiz || Object.keys(quizAnswers).length < (currentLesson.quiz?.questions?.length || 0)}
                                                                             className={`flex-[2] py-2.5 px-4 rounded-lg font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 ${
                                                                                 isSubmittingQuiz || Object.keys(quizAnswers).length < (currentLesson.quiz?.questions?.length || 0)
-                                                                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed shadow-none'
+                                                                                    ? 'bg-slate-100 text-slate-400 border border-slate-200 dark:bg-zinc-800 dark:text-zinc-500 dark:border-zinc-700 cursor-not-allowed shadow-none'
                                                                                     : 'bg-amber-500 hover:bg-amber-600 text-white shadow-2xs active:scale-[0.99]'
                                                                             }`}
                                                                         >
@@ -741,24 +741,24 @@ export default function CoursePage() {
                                                     </div>
                                                 ) : (
                                                     <div key="quiz-results-block" className="text-center py-4 flex flex-col items-center justify-center">
-                                                        <div className="h-11 w-11 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mb-3">
+                                                        <div className="h-11 w-11 bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 rounded-full flex items-center justify-center mb-3">
                                                             <LucideCheck className="h-5 w-5" />
                                                         </div>
-                                                        <h3 className="text-lg font-bold text-slate-900 tracking-tight mb-0.5">Parabéns!</h3>
-                                                        <p className="text-slate-500 text-xs mb-5">Você concluiu este mini teste</p>
+                                                        <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100 tracking-tight mb-0.5">Parabéns!</h3>
+                                                        <p className="text-slate-500 dark:text-zinc-400 text-xs mb-5">Você concluiu este mini teste</p>
                                                         
-                                                        <div className="w-full bg-slate-50/70 rounded-xl p-5 mb-5 text-left border border-slate-200/70">
-                                                            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200/60">
+                                                        <div className="w-full bg-slate-50/70 dark:bg-zinc-950/60 rounded-xl p-5 mb-5 text-left border border-slate-200/70 dark:border-zinc-800">
+                                                            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200/60 dark:border-zinc-800">
                                                                 <div>
-                                                                    <h4 className="text-xs font-semibold text-slate-900">Desempenho Geral</h4>
-                                                                    <p className="text-[11px] text-slate-500">Resumo do teste</p>
+                                                                    <h4 className="text-xs font-semibold text-slate-900 dark:text-zinc-100">Desempenho Geral</h4>
+                                                                    <p className="text-[11px] text-slate-500 dark:text-zinc-400">Resumo do teste</p>
                                                                 </div>
-                                                                <div className="bg-amber-50 text-amber-800 border border-amber-200/60 px-2.5 py-1 rounded-md text-xs font-semibold">
+                                                                <div className="bg-amber-50 text-amber-800 border border-amber-200/60 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20 px-2.5 py-1 rounded-md text-xs font-semibold">
                                                                     {(currentLesson.quiz?.questions || []).filter((q: any, idx: number) => quizAnswers[idx] === q.options.findIndex((o: any) => o.isCorrect)).length} / {currentLesson.quiz?.questions?.length} Acertos
                                                                 </div>
                                                             </div>
                                                             
-                                                            <div className="divide-y divide-slate-200/60 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                                                            <div className="divide-y divide-slate-200/60 dark:divide-zinc-800 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                                                                 {(currentLesson.quiz?.questions || []).map((q: any, idx: number) => {
                                                                     const selectedIdx = quizAnswers[idx];
                                                                     const correctIdx = q.options.findIndex((o: any) => o.isCorrect);
@@ -767,22 +767,22 @@ export default function CoursePage() {
                                                                     return (
                                                                         <div key={idx} className="py-3.5 flex items-start gap-3 first:pt-0 last:pb-0">
                                                                             <div className={`h-5 w-5 shrink-0 rounded-full flex items-center justify-center text-xs mt-0.5 ${
-                                                                                isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+                                                                                isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400' : 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'
                                                                             }`}>
                                                                                 {isCorrect ? <LucideCheck className="h-3 w-3" /> : <LucideX className="h-3 w-3" />}
                                                                             </div>
                                                                             <div className="flex-1 min-w-0 space-y-1">
-                                                                                <p className="text-xs font-semibold text-slate-900">{q.text}</p>
+                                                                                <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100">{q.text}</p>
                                                                                 <div className="text-xs">
-                                                                                    <span className="text-slate-400 text-[11px] block">
+                                                                                    <span className="text-slate-400 dark:text-zinc-500 text-[11px] block">
                                                                                         {isCorrect ? 'Resposta correta:' : 'A resposta correta é:'}
                                                                                     </span>
-                                                                                    <span className={`font-medium ${isCorrect ? 'text-emerald-700' : 'text-slate-800'}`}>
+                                                                                    <span className={`font-medium ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-800 dark:text-zinc-200'}`}>
                                                                                         {q.options[correctIdx]?.text}
                                                                                     </span>
                                                                                 </div>
                                                                                 {q.explanation && (
-                                                                                    <p className="text-xs text-slate-500 border-t border-slate-200/50 pt-1 mt-1">{q.explanation}</p>
+                                                                                    <p className="text-xs text-slate-500 dark:text-zinc-400 border-t border-slate-200/50 dark:border-zinc-800 pt-1 mt-1">{q.explanation}</p>
                                                                                 )}
                                                                             </div>
                                                                         </div>
@@ -816,8 +816,8 @@ export default function CoursePage() {
                     <div className="p-6 lg:p-8">
                         <div className="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
                             <div className="space-y-1">
-                                <p className="text-xs font-medium text-amber-700">Conteúdo da aula</p>
-                                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight">{currentLesson?.title || 'Aula'}</h1>
+                                <p className="text-xs font-medium text-amber-700 dark:text-amber-400">Conteúdo da aula</p>
+                                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight leading-tight">{currentLesson?.title || 'Aula'}</h1>
                             </div>
                             {hasNext && !isNextLocked && (
                                 <button 
@@ -832,12 +832,12 @@ export default function CoursePage() {
                             )}
                         </div>
                         {(currentLesson?.description || course.description) && (
-                            <div className="prose prose-slate max-w-none space-y-3">
+                            <div className="prose prose-slate dark:prose-invert max-w-none space-y-3">
                                 {parseLessonDescription(currentLesson?.description || course.description).map((segment, idx) =>
                                     segment.type === 'prompt' ? (
                                         <PromptCard key={idx} prompt={segment.content} />
                                     ) : (
-                                        <p key={idx} className="text-slate-600 text-sm border-l-2 border-amber-400/80 pl-3.5 py-0.5 leading-relaxed whitespace-pre-wrap">
+                                        <p key={idx} className="text-slate-600 dark:text-zinc-300 text-sm border-l-2 border-amber-400/80 pl-3.5 py-0.5 leading-relaxed whitespace-pre-wrap">
                                             {segment.content}
                                         </p>
                                     )
@@ -847,9 +847,9 @@ export default function CoursePage() {
                         
                         {/* Materials Grid */}
                         {currentLesson?.materials?.length > 0 && (
-                            <div className="mt-10 pt-8 border-t border-slate-100">
-                                <h3 className="text-xs font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                                    <LucideFileText className="h-4 w-4 text-slate-500" />
+                            <div className="mt-10 pt-8 border-t border-slate-100 dark:border-zinc-800">
+                                <h3 className="text-xs font-semibold text-slate-800 dark:text-zinc-200 mb-4 flex items-center gap-2">
+                                    <LucideFileText className="h-4 w-4 text-slate-500 dark:text-zinc-400" />
                                     Materiais Complementares
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -863,15 +863,15 @@ export default function CoursePage() {
                                                 key={idx}
                                                 title={mat.name}
                                                 onClick={() => downloadMaterial(mat.url?.startsWith('http') ? mat.url : `${API_URL}${mat.url}`, mat.name, currentLesson.id, mat.url)}
-                                                className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 hover:bg-slate-100/50 transition-colors group text-left"
+                                                className="w-full flex items-center justify-between p-3 rounded-lg bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 hover:bg-slate-100/50 dark:bg-zinc-900 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/70 transition-colors group text-left"
                                             >
                                                 <div className="flex items-center gap-2.5 min-w-0">
-                                                    <div className="h-8 w-8 shrink-0 bg-white border border-slate-200 rounded-md flex items-center justify-center text-slate-600 transition-colors">
+                                                    <div className="h-8 w-8 shrink-0 bg-white border border-slate-200 dark:bg-zinc-800 dark:border-zinc-700 rounded-md flex items-center justify-center text-slate-600 dark:text-zinc-300 transition-colors">
                                                         <LucideDownload className="h-4 w-4" />
                                                     </div>
-                                                    <span className="text-xs font-medium text-slate-800 truncate">{mat.name}</span>
+                                                    <span className="text-xs font-medium text-slate-800 dark:text-zinc-200 truncate">{mat.name}</span>
                                                 </div>
-                                                <LucideChevronRight className="h-4 w-4 shrink-0 ml-2 text-slate-300 group-hover:text-slate-600 transition-colors" />
+                                                <LucideChevronRight className="h-4 w-4 shrink-0 ml-2 text-slate-300 group-hover:text-slate-600 dark:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors" />
                                             </button>
                                         );
                                     })}
@@ -882,21 +882,21 @@ export default function CoursePage() {
                     </div>
                 </div>
 
-                <div className="hidden lg:flex flex-col w-80 xl:w-96 flex-shrink-0 bg-white border-l border-slate-200/80 h-full overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-200/80 bg-white shrink-0 z-30">
+                <div className="hidden lg:flex flex-col w-80 xl:w-96 flex-shrink-0 bg-white dark:bg-zinc-900 border-l border-slate-200/80 dark:border-zinc-800/80 h-full overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shrink-0 z-30">
                         <div className="flex items-center justify-between gap-3 mb-2">
-                            <h2 className="text-sm font-bold text-slate-900 truncate tracking-tight" title={course.title}>
+                            <h2 className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate tracking-tight" title={course.title}>
                                 {normalizeTitle(course.title)}
                             </h2>
-                            <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/60 shrink-0">
+                            <span className="text-xs font-semibold text-amber-700 bg-amber-50 border-amber-200/60 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/20 px-2 py-0.5 rounded border shrink-0">
                                 {progressPct}%
                             </span>
                         </div>
                         <div className="space-y-1.5">
-                            <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                            <div className="h-1.5 w-full bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                                 <div style={{ width: `${progressPct}%` }} className="h-full bg-amber-500 transition-all duration-300" />
                             </div>
-                            <p className="text-[11px] text-slate-500 font-medium">
+                            <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
                                 {completedLessons} de {totalLessons} aulas concluídas
                             </p>
                         </div>
@@ -922,32 +922,32 @@ export default function CoursePage() {
                             animate={{ x: 0 }}
                             exit={{ x: '100%' }}
                             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-                            className="fixed top-0 right-0 h-full w-[320px] bg-white z-[160] lg:hidden shadow-lg flex flex-col"
+                            className="fixed top-0 right-0 h-full w-[320px] bg-white dark:bg-zinc-900 border-l border-transparent dark:border-zinc-800 z-[160] lg:hidden shadow-lg flex flex-col"
                         >
-                            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                            <div className="px-5 py-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between bg-slate-50 dark:bg-zinc-950">
                                 <div className="flex items-center gap-2">
-                                    <LucideBookOpen className="h-4 w-4 text-amber-600" />
-                                    <span className="text-sm font-semibold text-slate-900">Trilha do Curso</span>
+                                    <LucideBookOpen className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+                                    <span className="text-sm font-semibold text-slate-900 dark:text-zinc-100">Trilha do Curso</span>
                                 </div>
                                 <button
                                     onClick={() => setIsSyllabusOpen(false)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                                 >
                                     <LucideX className="h-4 w-4" />
                                 </button>
                             </div>
-                            <div className="px-5 py-4 border-b border-slate-200/80 bg-white shrink-0 z-30">
+                            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 shrink-0 z-30">
                                 <div className="flex items-center justify-between gap-3 mb-2">
-                                    <span className="text-xs font-semibold text-slate-900">Progresso</span>
-                                    <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/60 shrink-0">
+                                    <span className="text-xs font-semibold text-slate-900 dark:text-zinc-100">Progresso</span>
+                                    <span className="text-xs font-semibold text-amber-700 bg-amber-50 border-amber-200/60 dark:text-amber-300 dark:bg-amber-500/10 dark:border-amber-500/20 px-2 py-0.5 rounded border shrink-0">
                                         {progressPct}%
                                     </span>
                                 </div>
                                 <div className="space-y-1.5">
-                                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                    <div className="h-1.5 w-full bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
                                         <div style={{ width: `${progressPct}%` }} className="h-full bg-amber-500 transition-all duration-300" />
                                     </div>
-                                    <p className="text-[11px] text-slate-500 font-medium">
+                                    <p className="text-[11px] text-slate-500 dark:text-zinc-400 font-medium">
                                         {completedLessons} de {totalLessons} aulas concluídas
                                     </p>
                                 </div>

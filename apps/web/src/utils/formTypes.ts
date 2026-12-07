@@ -122,18 +122,18 @@ export const TRIAGE_STATUS_META: Record<
 > = {
     PENDING: {
         label: 'Pendente',
-        badgeClass: 'bg-zinc-100 text-zinc-700 border-zinc-200/80',
-        dotClass: 'bg-zinc-400',
+        badgeClass: 'bg-zinc-100 text-zinc-700 border-zinc-200/80 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700',
+        dotClass: 'bg-zinc-400 dark:bg-zinc-500',
     },
     APPROVED: {
         label: 'Aprovado',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-        dotClass: 'bg-emerald-500',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20',
+        dotClass: 'bg-emerald-500 dark:bg-emerald-400',
     },
     REJECTED: {
         label: 'Recusado',
-        badgeClass: 'bg-red-50 text-red-700 border-red-200/80',
-        dotClass: 'bg-red-500',
+        badgeClass: 'bg-red-50 text-red-700 border-red-200/80 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/20',
+        dotClass: 'bg-red-500 dark:bg-red-400',
     },
 };
 

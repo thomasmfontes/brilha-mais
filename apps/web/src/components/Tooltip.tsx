@@ -153,7 +153,7 @@ export function Tooltip({
                                     transition={{ duration: 0.12, ease: 'easeOut' }}
                                 >
                                     <div
-                                        className={`relative px-3 py-1.5 bg-slate-900/95 text-white text-xs rounded-xl shadow-xl border border-slate-700/60 backdrop-blur-md max-w-xs text-left ${
+                                        className={`relative px-3 py-1.5 bg-slate-900/95 dark:bg-[#202024]/95 text-white text-xs rounded-xl shadow-xl dark:shadow-2xl dark:shadow-black/60 border border-slate-700/60 dark:border-zinc-700/80 backdrop-blur-md max-w-xs text-left ${
                                             isStringContent ? 'whitespace-nowrap' : 'whitespace-normal'
                                         }`}
                                     >
@@ -161,13 +161,13 @@ export function Tooltip({
                                         {/* Seta apontando exatamente para o ícone (compensando o shiftX se houver) */}
                                         {actualPosition === 'top' && (
                                             <div
-                                                className="absolute top-full -translate-x-1/2 border-4 border-transparent border-t-slate-900/95"
+                                                className="absolute top-full -translate-x-1/2 border-4 border-transparent border-t-slate-900/95 dark:border-t-[#202024]/95"
                                                 style={{ left: `calc(50% - ${shiftX}px)` }}
                                             />
                                         )}
                                         {actualPosition === 'bottom' && (
                                             <div
-                                                className="absolute bottom-full -translate-x-1/2 border-4 border-transparent border-b-slate-900/95"
+                                                className="absolute bottom-full -translate-x-1/2 border-4 border-transparent border-b-slate-900/95 dark:border-b-[#202024]/95"
                                                 style={{ left: `calc(50% - ${shiftX}px)` }}
                                             />
                                         )}

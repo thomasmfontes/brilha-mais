@@ -70,11 +70,11 @@ function CertificatePreviewContent({ cert }: { cert: CertificateItem }) {
     return (
         <div ref={containerRef} className="w-full flex flex-col items-center justify-center p-1 md:p-3 overflow-hidden min-h-[220px] md:min-h-[380px] relative">
             {!isPageLoaded && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-50/90 rounded-xl z-10">
-                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/60 text-[#F19B0A] flex items-center justify-center shadow-xs">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-zinc-50/90 dark:bg-zinc-900/90 rounded-xl z-10">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20 text-[#F19B0A] dark:text-amber-400 flex items-center justify-center shadow-xs">
                         <LucideLoader2 className="h-6 w-6 animate-spin text-[#F19B0A]" />
                     </div>
-                    <p className="text-xs font-medium text-zinc-500 animate-pulse">
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 animate-pulse">
                         Carregando visualizador...
                     </p>
                 </div>
@@ -168,14 +168,14 @@ export default function CertificatesPage() {
         <div className="space-y-8 w-full pb-10">
             {/* Header */}
             <div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Certificados</h1>
-                <p className="text-sm text-zinc-500 mt-1">Suas conquistas e certificações oficiais emitidas.</p>
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Certificados</h1>
+                <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Suas conquistas e certificações oficiais emitidas.</p>
             </div>
 
             {isLoading ? (
                 <div className="grid md:grid-cols-2 gap-5">
                     {[...Array(2)].map((_, i) => (
-                        <div key={i} className="bg-white border border-zinc-200/80 rounded-2xl p-6">
+                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6">
                             <Skeleton className="h-20 w-full" variant="rounded" />
                         </div>
                     ))}
@@ -188,18 +188,18 @@ export default function CertificatesPage() {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: idx * 0.04 }}
-                            className="p-5 sm:p-6 rounded-2xl border border-zinc-200/80 bg-white hover:border-zinc-300 hover:shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                            className="p-5 sm:p-6 rounded-2xl border border-zinc-200/80 bg-white hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900 dark:hover:border-zinc-700 hover:shadow-sm transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                         >
                             <div className="flex items-center gap-4 min-w-0">
-                                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#F19B0A] shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
+                                <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20 flex items-center justify-center text-[#F19B0A] dark:text-amber-400 shrink-0 group-hover:scale-105 transition-transform shadow-2xs">
                                     <LucideAward className="w-6 h-6" />
                                 </div>
                                 <div className="min-w-0">
-                                    <h3 className="text-base font-semibold truncate text-zinc-900 group-hover:text-[#F19B0A] transition-colors" title={cert.name}>
+                                    <h3 className="text-base font-semibold truncate text-zinc-900 dark:text-zinc-100 group-hover:text-[#F19B0A] dark:group-hover:text-amber-400 transition-colors" title={cert.name}>
                                         {cert.name}
                                     </h3>
-                                    <p className="text-xs text-zinc-500 truncate mt-1 flex items-center gap-1.5">
-                                        <LucideCalendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                                    <p className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-1 flex items-center gap-1.5">
+                                        <LucideCalendar className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
                                         <span>Emitido em {new Date(cert.createdAt).toLocaleDateString('pt-BR')}</span>
                                     </p>
                                 </div>
@@ -208,10 +208,10 @@ export default function CertificatesPage() {
                             <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                                 <button
                                     onClick={() => setPreviewCert(cert)}
-                                    className="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200/70 text-zinc-700 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors active:scale-[0.98]"
+                                    className="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors active:scale-[0.98]"
                                     title="Visualizar Certificado"
                                 >
-                                    <LucideEye className="w-4 h-4 text-zinc-500" />
+                                    <LucideEye className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
                                     <span>Visualizar</span>
                                 </button>
                                 <button
@@ -233,13 +233,13 @@ export default function CertificatesPage() {
                 </div>
             ) : (
                 /* Clean Empty State */
-                <div className="min-h-[340px] flex flex-col items-center justify-center text-center p-8 sm:p-12 bg-white rounded-2xl border border-zinc-200/80 shadow-2xs">
-                    <div className="w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-center text-[#F19B0A] mb-4 shadow-2xs">
+                <div className="min-h-[340px] flex flex-col items-center justify-center text-center p-8 sm:p-12 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 shadow-2xs">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20 flex items-center justify-center text-[#F19B0A] dark:text-amber-400 mb-4 shadow-2xs">
                         <LucideAward className="w-7 h-7" />
                     </div>
                     <div>
-                        <h2 className="text-base sm:text-lg font-semibold text-zinc-900">Nenhum certificado emitido</h2>
-                        <p className="text-xs sm:text-sm text-zinc-500 max-w-sm mx-auto mt-1 leading-relaxed">
+                        <h2 className="text-base sm:text-lg font-semibold text-zinc-900 dark:text-zinc-100">Nenhum certificado emitido</h2>
+                        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 max-w-sm mx-auto mt-1 leading-relaxed">
                             Assim que você concluir um curso e seu certificado for gerado, ele aparecerá aqui para você visualizar e baixar.
                         </p>
                     </div>
@@ -253,18 +253,18 @@ export default function CertificatesPage() {
                     onClose={() => setPreviewCert(null)}
                     className="relative z-[100000] w-full max-w-4xl"
                 >
-                    <div className="w-full bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col border border-zinc-200">
+                    <div className="w-full bg-white dark:bg-zinc-900 rounded-2xl shadow-xl overflow-hidden flex flex-col border border-zinc-200 dark:border-zinc-800">
                         {/* Cabeçalho */}
-                        <div className="px-5 py-4 sm:px-6 sm:py-4 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/80">
+                        <div className="px-5 py-4 sm:px-6 sm:py-4 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/80 dark:bg-zinc-900">
                             <div className="flex items-center gap-3 min-w-0 pr-3">
-                                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-[#F19B0A] shrink-0">
+                                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/60 dark:bg-amber-500/10 dark:border-amber-500/20 flex items-center justify-center text-[#F19B0A] dark:text-amber-400 shrink-0">
                                     <LucideAward className="w-4 h-4" />
                                 </div>
                                 <div className="min-w-0">
-                                    <h2 className="font-semibold text-sm sm:text-base text-zinc-900 truncate leading-snug">
+                                    <h2 className="font-semibold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 truncate leading-snug">
                                         {previewCert.name}
                                     </h2>
-                                    <p className="text-xs text-zinc-500 mt-0.5">
+                                    <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
                                         Emitido em {new Date(previewCert.createdAt).toLocaleDateString('pt-BR')}
                                     </p>
                                 </div>
@@ -286,7 +286,7 @@ export default function CertificatesPage() {
 
                                 <button
                                     onClick={() => setPreviewCert(null)}
-                                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-100 hover:bg-zinc-200/80 text-zinc-500 hover:text-zinc-800 flex items-center justify-center transition-colors active:scale-[0.98]"
+                                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-100 hover:bg-zinc-200/80 text-zinc-500 hover:text-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-100 flex items-center justify-center transition-colors active:scale-[0.98]"
                                 >
                                     <LucideX className="w-4 h-4" />
                                 </button>
@@ -294,7 +294,7 @@ export default function CertificatesPage() {
                         </div>
 
                         {/* Corpo do Documento */}
-                        <div className="bg-zinc-100/70 p-3 sm:p-6 flex items-center justify-center overflow-hidden">
+                        <div className="bg-zinc-100/70 dark:bg-zinc-950/80 p-3 sm:p-6 flex items-center justify-center overflow-hidden">
                             <CertificatePreviewContent cert={previewCert} />
                         </div>
                     </div>

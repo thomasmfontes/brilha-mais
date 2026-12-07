@@ -576,11 +576,11 @@ export default function AdminFormEditorPage() {
         <span
             className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium border shrink-0 ${
                 watchedValues.isActive
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
-                    : 'bg-slate-100 text-slate-600 border-slate-200/80'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20'
+                    : 'bg-slate-100 text-slate-600 border-slate-200/80 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700'
             }`}
         >
-            <span className={`h-1.5 w-1.5 rounded-full ${watchedValues.isActive ? 'bg-emerald-500' : 'bg-slate-400'}`} />
+            <span className={`h-1.5 w-1.5 rounded-full ${watchedValues.isActive ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-slate-400 dark:bg-zinc-500'}`} />
             {watchedValues.isActive ? 'Ativo' : 'Rascunho'}
         </span>
     );
@@ -597,7 +597,7 @@ export default function AdminFormEditorPage() {
                     <div className="flex items-center justify-between gap-2">
                         <Link
                             to="/admin/formularios"
-                            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200/80 bg-white active:bg-slate-50 text-xs font-medium text-slate-600 shadow-2xs"
+                            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 active:bg-slate-50 dark:active:bg-zinc-800 text-xs font-medium text-slate-600 dark:text-zinc-300 shadow-2xs"
                         >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             <span>Formulários</span>
@@ -605,10 +605,10 @@ export default function AdminFormEditorPage() {
                         {statusBadge}
                     </div>
                     <div className="space-y-1">
-                        <h1 className="text-xl font-bold tracking-tight text-slate-900 leading-snug line-clamp-2">
+                        <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 leading-snug line-clamp-2">
                             {pageTitle}
                         </h1>
-                        <p className="text-xs text-slate-500 leading-relaxed">
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
                             Organize os blocos temáticos da ficha única, edite os campos e defina regras condicionais inline.
                         </p>
                     </div>
@@ -618,19 +618,19 @@ export default function AdminFormEditorPage() {
                 <div className="hidden sm:flex items-start gap-3.5 min-w-0">
                     <Link
                         to="/admin/formularios"
-                        className="h-10 w-10 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors shrink-0 mt-0.5 shadow-2xs"
+                        className="h-10 w-10 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors shrink-0 mt-0.5 shadow-2xs"
                         title="Voltar aos Formulários"
                     >
                         <ArrowLeft className="h-4 w-4" />
                     </Link>
                     <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2.5">
-                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 truncate">
+                            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-zinc-50 truncate">
                                 {pageTitle}
                             </h1>
                             {statusBadge}
                         </div>
-                        <p className="text-sm text-slate-500 mt-1">
+                        <p className="text-sm text-slate-500 dark:text-zinc-400 mt-1">
                             Organize os blocos temáticos da ficha única, edite os campos e defina regras condicionais inline.
                         </p>
                     </div>
@@ -644,9 +644,9 @@ export default function AdminFormEditorPage() {
                             setPreviewScreen('form');
                             setIsPreviewOpen(true);
                         }}
-                        className="h-10 px-4 rounded-xl border border-slate-200/80 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 inline-flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
+                        className="h-10 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-xs font-medium text-slate-700 dark:text-zinc-200 inline-flex items-center justify-center gap-2 transition-all shadow-2xs cursor-pointer"
                     >
-                        <Eye className="h-4 w-4 text-slate-500 shrink-0" />
+                        <Eye className="h-4 w-4 text-slate-500 dark:text-zinc-400 shrink-0" />
                         <span>Pré-visualizar</span>
                     </button>
 
@@ -668,17 +668,17 @@ export default function AdminFormEditorPage() {
                 className="space-y-6"
             >
                 {/* Segmented Tab Switcher */}
-                <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 rounded-xl border border-slate-200/60">
+                <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-slate-100 dark:bg-zinc-900 rounded-xl border border-slate-200/60 dark:border-zinc-800">
                     <button
                         type="button"
                         onClick={() => setActiveTab('builder')}
                         className={`px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer min-w-0 ${
                             activeTab === 'builder'
-                                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                                : 'text-slate-600 hover:text-slate-900 font-medium'
+                                ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'
                         }`}
                     >
-                        <SlidersHorizontal className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                        <SlidersHorizontal className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                         <span className="sm:hidden truncate">Estrutura & Campos</span>
                         <span className="hidden sm:inline whitespace-nowrap">Estrutura da Ficha & Campos</span>
                     </button>
@@ -687,11 +687,11 @@ export default function AdminFormEditorPage() {
                         onClick={() => setActiveTab('settings')}
                         className={`px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer min-w-0 ${
                             activeTab === 'settings'
-                                ? 'bg-white text-slate-900 font-semibold shadow-2xs'
-                                : 'text-slate-600 hover:text-slate-900 font-medium'
+                                ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200 font-medium'
                         }`}
                     >
-                        <Settings className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+                        <Settings className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                         <span className="sm:hidden truncate">Configurações</span>
                         <span className="hidden sm:inline whitespace-nowrap">Configurações & Regras</span>
                     </button>
@@ -700,21 +700,21 @@ export default function AdminFormEditorPage() {
                 {activeTab === 'builder' ? (
                     <div className="space-y-6">
                         {/* Form Presentation Card */}
-                        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-2xs">
+                        <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xs">
                             <div className="h-1.5 bg-[#F19B0A]" />
                             <div className="p-4 sm:p-7 space-y-5 sm:space-y-6">
                                 {/* Cover banners: Desktop & Mobile */}
                                 <div className="space-y-3">
                                     <div className="space-y-0.5">
                                         <div className="flex items-center gap-2">
-                                            <h2 className="text-sm font-semibold text-slate-900">
+                                            <h2 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                                                 Banner de capa
                                             </h2>
-                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-medium text-slate-500">
+                                            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800 text-[11px] font-medium text-slate-500 dark:text-zinc-400">
                                                 Opcional
                                             </span>
                                         </div>
-                                        <p className="text-xs text-slate-500 leading-relaxed">
+                                        <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">
                                             Envie artes dedicadas para computador e celular. Se apenas uma versão for enviada, ela será exibida automaticamente em todos os dispositivos.
                                         </p>
                                     </div>
@@ -736,17 +736,17 @@ export default function AdminFormEditorPage() {
 
                                     <div className="grid grid-cols-1 md:grid-cols-[1.265fr_1fr] gap-4">
                                         {/* Desktop Cover Slot */}
-                                        <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 sm:p-3.5 space-y-3">
+                                        <div className="rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60 p-3 sm:p-3.5 space-y-3">
                                             <div className="flex items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2.5 min-w-0">
-                                                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 shrink-0">
+                                                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 shrink-0">
                                                         <Monitor className="h-3.5 w-3.5" />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <p className="text-xs font-semibold text-slate-900 truncate">
+                                                        <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">
                                                             Versão Desktop
                                                         </p>
-                                                        <p className="text-[11px] text-slate-500 truncate">
+                                                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
                                                             <span className="hidden sm:inline">Proporção </span>2.25:1 · 1600×710 px
                                                         </p>
                                                     </div>
@@ -757,7 +757,7 @@ export default function AdminFormEditorPage() {
                                                             type="button"
                                                             disabled={uploadingCoverTarget !== null}
                                                             onClick={() => desktopCoverInputRef.current?.click()}
-                                                            className="h-7 px-2.5 rounded-lg border border-slate-200/90 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+                                                            className="h-7 px-2.5 rounded-lg border border-slate-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-[11px] font-semibold text-slate-700 dark:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
                                                         >
                                                             {uploadingCoverTarget === 'desktop' ? 'Enviando...' : 'Trocar'}
                                                         </button>
@@ -767,7 +767,7 @@ export default function AdminFormEditorPage() {
                                                             onClick={() =>
                                                                 setValue('coverImageUrl', '', { shouldDirty: true })
                                                             }
-                                                            className="h-7 w-7 rounded-lg border border-slate-200/90 bg-white hover:bg-red-50 hover:border-red-200 text-slate-500 hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
+                                                            className="h-7 w-7 rounded-lg border border-slate-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-500/30 text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
                                                             title="Remover capa Desktop"
                                                         >
                                                             <Trash2 className="h-3.5 w-3.5" />
@@ -777,7 +777,7 @@ export default function AdminFormEditorPage() {
                                             </div>
 
                                             {resolvedDesktopCover ? (
-                                                <div className="relative w-full aspect-[2.25/1] rounded-xl overflow-hidden border border-slate-200/80 bg-white">
+                                                <div className="relative w-full aspect-[2.25/1] rounded-xl overflow-hidden border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
                                                     <img
                                                         src={resolvedDesktopCover}
                                                         alt="Banner de capa Desktop"
@@ -790,25 +790,25 @@ export default function AdminFormEditorPage() {
                                                     type="button"
                                                     disabled={uploadingCoverTarget !== null}
                                                     onClick={() => desktopCoverInputRef.current?.click()}
-                                                    className="w-full aspect-[2.25/1] rounded-xl border border-dashed border-slate-300/90 bg-white hover:border-[#F19B0A] hover:bg-amber-50/20 flex flex-col items-center justify-center gap-2 p-4 text-center transition-all cursor-pointer group disabled:opacity-60"
+                                                    className="w-full aspect-[2.25/1] rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-[#F19B0A] dark:hover:border-[#F19B0A] hover:bg-amber-50/20 dark:hover:bg-amber-500/5 flex flex-col items-center justify-center gap-2 p-4 text-center transition-all cursor-pointer group disabled:opacity-60"
                                                 >
                                                     {uploadingCoverTarget === 'desktop' ? (
                                                         <>
                                                             <Loader2 className="h-5 w-5 animate-spin text-[#F19B0A]" />
-                                                            <span className="text-xs font-semibold text-amber-800">
+                                                            <span className="text-xs font-semibold text-amber-800 dark:text-amber-300">
                                                                 Enviando capa Desktop...
                                                             </span>
                                                         </>
                                                     ) : (
                                                         <>
-                                                            <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-400 group-hover:text-[#F19B0A] group-hover:border-amber-200 transition-colors">
+                                                            <div className="w-8 h-8 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center text-slate-400 dark:text-zinc-500 group-hover:text-[#F19B0A] group-hover:border-amber-200 dark:group-hover:border-amber-500/30 transition-colors">
                                                                 <ImagePlus className="h-4 w-4" />
                                                             </div>
                                                             <div className="space-y-0.5">
-                                                                <p className="text-xs font-semibold text-slate-800">
+                                                                <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
                                                                     Enviar capa para Desktop
                                                                 </p>
-                                                                <p className="text-[11px] text-slate-500">
+                                                                <p className="text-[11px] text-slate-500 dark:text-zinc-400">
                                                                     {resolvedMobileCover
                                                                         ? 'Usando a capa Mobile automaticamente · Clique para personalizar'
                                                                         : 'JPG, PNG ou WebP · Horizontal panorâmico'}
@@ -821,17 +821,17 @@ export default function AdminFormEditorPage() {
                                         </div>
 
                                         {/* Mobile Cover Slot */}
-                                        <div className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 sm:p-3.5 space-y-3">
+                                        <div className="rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60 p-3 sm:p-3.5 space-y-3">
                                             <div className="flex items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2.5 min-w-0">
-                                                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 shrink-0">
+                                                    <div className="w-7 h-7 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 shrink-0">
                                                         <Smartphone className="h-3.5 w-3.5" />
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <p className="text-xs font-semibold text-slate-900 truncate">
+                                                        <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">
                                                             Versão Mobile
                                                         </p>
-                                                        <p className="text-[11px] text-slate-500 truncate">
+                                                        <p className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
                                                             <span className="hidden sm:inline">Proporção </span>16:9 · 1080×608 px
                                                         </p>
                                                     </div>
@@ -842,7 +842,7 @@ export default function AdminFormEditorPage() {
                                                             type="button"
                                                             disabled={uploadingCoverTarget !== null}
                                                             onClick={() => mobileCoverInputRef.current?.click()}
-                                                            className="h-7 px-2.5 rounded-lg border border-slate-200/90 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition-colors cursor-pointer disabled:opacity-50"
+                                                            className="h-7 px-2.5 rounded-lg border border-slate-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-[11px] font-semibold text-slate-700 dark:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
                                                         >
                                                             {uploadingCoverTarget === 'mobile' ? 'Enviando...' : 'Trocar'}
                                                         </button>
@@ -852,7 +852,7 @@ export default function AdminFormEditorPage() {
                                                             onClick={() =>
                                                                 setValue('mobileCoverImageUrl', '', { shouldDirty: true })
                                                             }
-                                                            className="h-7 w-7 rounded-lg border border-slate-200/90 bg-white hover:bg-red-50 hover:border-red-200 text-slate-500 hover:text-red-600 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
+                                                            className="h-7 w-7 rounded-lg border border-slate-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-500/30 text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50"
                                                             title="Remover capa Mobile"
                                                         >
                                                             <Trash2 className="h-3.5 w-3.5" />
@@ -862,7 +862,7 @@ export default function AdminFormEditorPage() {
                                             </div>
 
                                             {resolvedMobileCover ? (
-                                                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-200/80 bg-white">
+                                                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
                                                     <img
                                                         src={resolvedMobileCover}
                                                         alt="Banner de capa Mobile"
@@ -875,25 +875,25 @@ export default function AdminFormEditorPage() {
                                                     type="button"
                                                     disabled={uploadingCoverTarget !== null}
                                                     onClick={() => mobileCoverInputRef.current?.click()}
-                                                    className="w-full aspect-[16/9] rounded-xl border border-dashed border-slate-300/90 bg-white hover:border-[#F19B0A] hover:bg-amber-50/20 flex flex-col items-center justify-center gap-2 p-4 text-center transition-all cursor-pointer group disabled:opacity-60"
+                                                    className="w-full aspect-[16/9] rounded-xl border border-dashed border-slate-300/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-[#F19B0A] dark:hover:border-[#F19B0A] hover:bg-amber-50/20 dark:hover:bg-amber-500/5 flex flex-col items-center justify-center gap-2 p-4 text-center transition-all cursor-pointer group disabled:opacity-60"
                                                 >
                                                     {uploadingCoverTarget === 'mobile' ? (
                                                         <>
                                                             <Loader2 className="h-5 w-5 animate-spin text-[#F19B0A]" />
-                                                            <span className="text-xs font-semibold text-amber-800">
+                                                            <span className="text-xs font-semibold text-amber-800 dark:text-amber-300">
                                                                 Enviando capa Mobile...
                                                             </span>
                                                         </>
                                                     ) : (
                                                         <>
-                                                            <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-400 group-hover:text-[#F19B0A] group-hover:border-amber-200 transition-colors">
+                                                            <div className="w-8 h-8 rounded-lg bg-slate-50 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 flex items-center justify-center text-slate-400 dark:text-zinc-500 group-hover:text-[#F19B0A] group-hover:border-amber-200 dark:group-hover:border-amber-500/30 transition-colors">
                                                                 <ImagePlus className="h-4 w-4" />
                                                             </div>
                                                             <div className="space-y-0.5">
-                                                                <p className="text-xs font-semibold text-slate-800">
+                                                                <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
                                                                     Enviar capa para Celular
                                                                 </p>
-                                                                <p className="text-[11px] text-slate-500">
+                                                                <p className="text-[11px] text-slate-500 dark:text-zinc-400">
                                                                     {resolvedDesktopCover
                                                                         ? 'Usando a capa Desktop automaticamente · Clique para personalizar'
                                                                         : 'JPG, PNG ou WebP · Ideal para telas verticais'}
@@ -909,17 +909,17 @@ export default function AdminFormEditorPage() {
 
                             {/* Title */}
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Título do Formulário *
                                 </label>
                                 <input
                                     type="text"
                                     {...register('title')}
                                     placeholder="Ex: Cadastro para 1ºTurma Brilha Mais 2027"
-                                    className="w-full h-12 rounded-xl border border-slate-200/90 px-4 text-base sm:text-lg font-bold text-slate-900 bg-slate-50/30 focus:bg-white focus:outline-none focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/15 transition-all"
+                                    className="w-full h-12 rounded-xl border border-slate-200/90 dark:border-zinc-800 px-4 text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 bg-slate-50/30 dark:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/15 transition-all"
                                 />
                                 {errors.title && (
-                                    <p className="text-xs font-medium text-red-600 mt-1">{errors.title.message}</p>
+                                    <p className="text-xs font-medium text-red-600 dark:text-red-400 mt-1">{errors.title.message}</p>
                                 )}
                             </div>
 
@@ -973,26 +973,26 @@ export default function AdminFormEditorPage() {
                                                             className="mb-6 last:mb-0 outline-none"
                                                         >
                                                             <div
-                                                                className={`bg-white border rounded-2xl overflow-hidden transition-[box-shadow,border-color,transform] duration-200 ease-out ${
+                                                                className={`bg-white dark:bg-zinc-900 border rounded-2xl overflow-hidden transition-[box-shadow,border-color,transform] duration-200 ease-out ${
                                                                     isActivelyDragging
-                                                                        ? 'scale-[1.01] shadow-2xl border-amber-300 ring-2 ring-[#F19B0A]/15'
-                                                                        : 'border-slate-200/80 shadow-2xs'
+                                                                        ? 'scale-[1.01] shadow-2xl border-amber-300 dark:border-amber-500/60 ring-2 ring-[#F19B0A]/15'
+                                                                        : 'border-slate-200/80 dark:border-zinc-800 shadow-2xs'
                                                                 }`}
                                                             >
                                                                 {/* Section Header */}
-                                                                <div className="bg-slate-50/80 border-b border-slate-200/80 px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
+                                                                <div className="bg-slate-50/80 dark:bg-zinc-800/60 border-b border-slate-200/80 dark:border-zinc-800 px-3.5 sm:px-5 py-3 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
                                                                     <div className="order-1 flex items-center gap-2 shrink-0">
                                                                         <div
                                                                             {...dragProvided.dragHandleProps}
-                                                                            className="cursor-grab active:cursor-grabbing touch-none select-none text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-200/60 transition-colors"
+                                                                            className="cursor-grab active:cursor-grabbing touch-none select-none text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 p-1 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-700/60 transition-colors"
                                                                             title="Arrastar para reordenar bloco"
                                                                         >
                                                                             <GripVertical className="h-4 w-4" />
                                                                         </div>
-                                                                        <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200/80 text-xs font-bold text-amber-900 shrink-0">
+                                                                        <span className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 text-xs font-bold text-amber-900 dark:text-amber-300 shrink-0">
                                                                             Bloco {sIdx + 1}
                                                                         </span>
-                                                                        <span className="sm:hidden text-[11px] font-medium text-slate-400">
+                                                                        <span className="sm:hidden text-[11px] font-medium text-slate-400 dark:text-zinc-500">
                                                                             · {sec.fields.length} {sec.fields.length === 1 ? 'campo' : 'campos'}
                                                                         </span>
                                                                     </div>
@@ -1007,7 +1007,7 @@ export default function AdminFormEditorPage() {
                                                                                         [secKey]: !prev[secKey],
                                                                                     }))
                                                                                 }
-                                                                                className="h-8 w-8 rounded-lg hover:bg-slate-200/60 text-slate-500 flex items-center justify-center transition-colors"
+                                                                                className="h-8 w-8 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-700/60 text-slate-500 dark:text-zinc-400 flex items-center justify-center transition-colors"
                                                                             >
                                                                                 {isCollapsed ? (
                                                                                     <ChevronDown className="h-4 w-4" />
@@ -1020,7 +1020,7 @@ export default function AdminFormEditorPage() {
                                                                             <button
                                                                                 type="button"
                                                                                 onClick={() => removeSection(sIdx)}
-                                                                                className="h-8 w-8 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 flex items-center justify-center transition-colors"
+                                                                                className="h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors"
                                                                             >
                                                                                 <Trash2 className="h-4 w-4" />
                                                                             </button>
@@ -1036,7 +1036,7 @@ export default function AdminFormEditorPage() {
                                                                             })
                                                                         }
                                                                         placeholder="Título do Bloco Temático"
-                                                                        className="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 min-w-0 bg-white sm:bg-transparent border border-slate-200/80 sm:border-0 sm:border-b sm:border-transparent focus:border-[#F19B0A] focus:bg-white rounded-xl sm:rounded px-3 sm:px-2 h-9 sm:h-auto sm:py-0.5 text-sm sm:text-base font-bold text-slate-900 focus:outline-none transition-all"
+                                                                        className="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 min-w-0 bg-white dark:bg-zinc-950 sm:bg-transparent sm:dark:bg-transparent border border-slate-200/80 dark:border-zinc-700 sm:border-0 sm:dark:border-0 sm:border-b sm:border-transparent sm:dark:border-b sm:dark:border-transparent focus:border-[#F19B0A] dark:focus:border-[#F19B0A] focus:bg-white dark:focus:bg-zinc-950 rounded-xl sm:rounded px-3 sm:px-2 h-9 sm:h-auto sm:py-0.5 text-sm sm:text-base font-bold text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none transition-all"
                                                                     />
                                                                 </div>
 
@@ -1083,7 +1083,7 @@ export default function AdminFormEditorPage() {
                                                                             {...fieldDrop.droppableProps}
                                                                             className={`flex flex-col min-h-[12px] rounded-2xl transition-colors ${
                                                                                 fieldDropSnapshot.isDraggingOver
-                                                                                    ? 'bg-amber-50/30'
+                                                                                    ? 'bg-amber-50/30 dark:bg-amber-500/5'
                                                                                     : ''
                                                                             }`}
                                                                         >
@@ -1091,8 +1091,8 @@ export default function AdminFormEditorPage() {
                                                                                 <div
                                                                                     className={`h-24 rounded-2xl border border-dashed flex flex-col items-center justify-center text-center p-4 mb-3.5 pointer-events-none transition-colors ${
                                                                                         fieldDropSnapshot.isDraggingOver
-                                                                                            ? 'border-amber-300 bg-amber-50/60 text-amber-800'
-                                                                                            : 'border-slate-200 bg-slate-50/50 text-slate-400'
+                                                                                            ? 'border-amber-300 dark:border-amber-500/40 bg-amber-50/60 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300'
+                                                                                            : 'border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950/60 text-slate-400 dark:text-zinc-500'
                                                                                     }`}
                                                                                 >
                                                                                     <p className="text-xs font-semibold">
@@ -1131,10 +1131,10 @@ export default function AdminFormEditorPage() {
                                                                                                     className="mb-3.5 outline-none"
                                                                                                 >
                                                                                                     <div
-                                                                                                        className={`rounded-2xl border bg-white p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 transition-[box-shadow,border-color,transform] duration-200 ease-out ${
+                                                                                                        className={`rounded-2xl border bg-white dark:bg-zinc-900 p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 transition-[box-shadow,border-color,transform] duration-200 ease-out ${
                                                                                                             isFieldActivelyDragging
-                                                                                                                ? 'scale-[1.01] shadow-xl border-amber-300 ring-2 ring-[#F19B0A]/15'
-                                                                                                                : 'border-slate-200/80 hover:border-slate-300 shadow-2xs'
+                                                                                                                ? 'scale-[1.01] shadow-xl border-amber-300 dark:border-amber-500/60 ring-2 ring-[#F19B0A]/15'
+                                                                                                                : 'border-slate-200/80 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 shadow-2xs'
                                                                                                         }`}
                                                                                                     >
                                                                                                         {/* Main Question Header Row */}
@@ -1142,7 +1142,7 @@ export default function AdminFormEditorPage() {
                                                                                                             <div className="flex items-center gap-2 flex-1 min-w-0">
                                                                                                                 <div
                                                                                                                     {...fldDrag.dragHandleProps}
-                                                                                                                    className="cursor-grab active:cursor-grabbing touch-none select-none text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
+                                                                                                                    className="cursor-grab active:cursor-grabbing touch-none select-none text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
                                                                                                                     title="Arrastar pergunta"
                                                                                                                 >
                                                                                                                     <GripVertical className="h-4 w-4" />
@@ -1160,7 +1160,7 @@ export default function AdminFormEditorPage() {
                                                                                                                         )
                                                                                                                     }
                                                                                                                     placeholder="Enunciado da pergunta *"
-                                                                                                                    className="flex-1 min-w-0 h-10 px-3.5 rounded-xl border border-slate-200/90 bg-slate-50/40 focus:bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/15 transition-all"
+                                                                                                                    className="flex-1 min-w-0 h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-50/40 dark:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-sm font-semibold text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/15 transition-all"
                                                                                                                 />
                                                                                                             </div>
 
@@ -1183,7 +1183,7 @@ export default function AdminFormEditorPage() {
                                                                                                                                 },
                                                                                                                             );
                                                                                                                         }}
-                                                                                                                        className="flex-1 min-w-0 sm:flex-none h-9 sm:h-10 px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                                                                                                        className="flex-1 min-w-0 sm:flex-none h-9 sm:h-10 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                                                                                                     >
                                                                                                                         {Object.entries(
                                                                                                                             FIELD_TYPE_LABELS,
@@ -1195,7 +1195,7 @@ export default function AdminFormEditorPage() {
                                                                                                                     </select>
 
                                                                                                                     {field.type !== 'INFO_BLOCK' && (
-                                                                                                                        <label className="shrink-0 h-9 sm:h-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer px-2.5 py-2 rounded-xl border border-slate-200/70 sm:border-transparent bg-slate-50/70 sm:bg-transparent hover:bg-slate-100 transition-colors">
+                                                                                                                        <label className="shrink-0 h-9 sm:h-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-300 cursor-pointer px-2.5 py-2 rounded-xl border border-slate-200/70 dark:border-zinc-800 sm:border-transparent sm:dark:border-transparent bg-slate-50/70 dark:bg-zinc-800/60 sm:bg-transparent sm:dark:bg-transparent hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors">
                                                                                                                             <input
                                                                                                                                 type="checkbox"
                                                                                                                                 checked={field.required}
@@ -1208,7 +1208,7 @@ export default function AdminFormEditorPage() {
                                                                                                                                         },
                                                                                                                                     )
                                                                                                                                 }
-                                                                                                                                className="rounded border-slate-300 text-[#F19B0A] focus:ring-[#F19B0A]"
+                                                                                                                                className="rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-[#F19B0A] focus:ring-[#F19B0A]"
                                                                                                                             />
                                                                                                                             <span>Obrigatória</span>
                                                                                                                         </label>
@@ -1226,8 +1226,8 @@ export default function AdminFormEditorPage() {
                                                                                                                         }
                                                                                                                         className={`flex-1 sm:flex-none h-9 px-3 rounded-xl border text-xs font-semibold transition-all ${
                                                                                                                             isExpanded
-                                                                                                                                ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                                                                                                                : 'border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700'
+                                                                                                                                ? 'border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300'
+                                                                                                                                : 'border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-200'
                                                                                                                         }`}
                                                                                                                     >
                                                                                                                         {isExpanded ? 'Menos Opções' : 'Mais Opções'}
@@ -1237,7 +1237,7 @@ export default function AdminFormEditorPage() {
                                                                                                                         <button
                                                                                                                             type="button"
                                                                                                                             onClick={() => duplicateField(sIdx, fIdx)}
-                                                                                                                            className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors shadow-2xs"
+                                                                                                                            className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-100 flex items-center justify-center transition-colors shadow-2xs"
                                                                                                                         >
                                                                                                                             <Copy className="h-4 w-4" />
                                                                                                                         </button>
@@ -1247,7 +1247,7 @@ export default function AdminFormEditorPage() {
                                                                                                                         <button
                                                                                                                             type="button"
                                                                                                                             onClick={() => removeField(sIdx, fIdx)}
-                                                                                                                            className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/90 bg-white hover:bg-red-50 hover:border-red-200 text-slate-400 hover:text-red-600 flex items-center justify-center transition-colors shadow-2xs"
+                                                                                                                            className="h-9 w-9 shrink-0 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-500/30 text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors shadow-2xs"
                                                                                                                         >
                                                                                                                             <Trash2 className="h-4 w-4" />
                                                                                                                         </button>
@@ -1259,13 +1259,13 @@ export default function AdminFormEditorPage() {
                                                                                                 {/* Choice options editor */}
                                                                                                 {CHOICE_TYPES.includes(field.type) && (
                                                                                                     <div className="pl-0 sm:pl-7 pt-1 space-y-2.5">
-                                                                                                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                                                                                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                                                                                             Opções de Resposta
                                                                                                         </p>
                                                                                                         <div className="space-y-2">
                                                                                                             {(field.options || []).map((opt, optIdx) => (
                                                                                                                 <div key={optIdx} className="flex items-center gap-2">
-                                                                                                                    <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold flex items-center justify-center shrink-0">
+                                                                                                                    <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 text-[11px] font-bold flex items-center justify-center shrink-0">
                                                                                                                         {optIdx + 1}
                                                                                                                     </span>
                                                                                                                     <input
@@ -1279,7 +1279,7 @@ export default function AdminFormEditorPage() {
                                                                                                                             });
                                                                                                                         }}
                                                                                                                         placeholder={`Opção ${optIdx + 1}`}
-                                                                                                                        className="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                                                                                                                        className="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A]"
                                                                                                                     />
                                                                                                                     <button
                                                                                                                         type="button"
@@ -1291,7 +1291,7 @@ export default function AdminFormEditorPage() {
                                                                                                                                 options: nextOpts,
                                                                                                                             });
                                                                                                                         }}
-                                                                                                                        className="h-8 w-8 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600 flex items-center justify-center transition-colors"
+                                                                                                                        className="h-8 w-8 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors"
                                                                                                                         title="Remover opção"
                                                                                                                     >
                                                                                                                         <X className="h-3.5 w-3.5" />
@@ -1312,13 +1312,13 @@ export default function AdminFormEditorPage() {
                                                                                                                         options: nextOpts,
                                                                                                                     });
                                                                                                                 }}
-                                                                                                                className="h-8 px-3 rounded-lg border border-dashed border-slate-300 hover:border-amber-400 hover:bg-amber-50/30 text-xs font-semibold text-slate-700 hover:text-amber-800 inline-flex items-center gap-1.5 transition-colors"
+                                                                                                                className="h-8 px-3 rounded-lg border border-dashed border-slate-300 dark:border-zinc-700 hover:border-amber-400 dark:hover:border-amber-500/60 hover:bg-amber-50/30 dark:hover:bg-amber-500/10 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-amber-800 dark:hover:text-amber-300 inline-flex items-center gap-1.5 transition-colors"
                                                                                                             >
                                                                                                                 <Plus className="h-3.5 w-3.5" />
                                                                                                                 <span>Adicionar opção</span>
                                                                                                             </button>
 
-                                                                                                            <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer">
+                                                                                                            <label className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400 cursor-pointer">
                                                                                                                 <input
                                                                                                                     type="checkbox"
                                                                                                                     checked={field.allowOther}
@@ -1327,7 +1327,7 @@ export default function AdminFormEditorPage() {
                                                                                                                             allowOther: e.target.checked,
                                                                                                                         })
                                                                                                                     }
-                                                                                                                    className="rounded border-slate-300 text-[#F19B0A] focus:ring-[#F19B0A]"
+                                                                                                                    className="rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-[#F19B0A] focus:ring-[#F19B0A]"
                                                                                                                 />
                                                                                                                 <span>Permitir campo de texto "Outro:"</span>
                                                                                                             </label>
@@ -1337,10 +1337,10 @@ export default function AdminFormEditorPage() {
 
                                                                                                 {/* Expanded Options Drawer */}
                                                                                                 {isExpanded && (
-                                                                                                    <div className="pl-0 sm:pl-7 pt-3 border-t border-slate-100 space-y-4">
+                                                                                                    <div className="pl-0 sm:pl-7 pt-3 border-t border-slate-100 dark:border-zinc-800 space-y-4">
                                                                                                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                                                                                                             <div className="space-y-1">
-                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                                                                                                     Texto de Ajuda / Subtítulo
                                                                                                                 </label>
                                                                                                                 <input
@@ -1352,12 +1352,12 @@ export default function AdminFormEditorPage() {
                                                                                                                         })
                                                                                                                     }
                                                                                                                     placeholder="Ex: Informe com DDD, apenas números..."
-                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 bg-white text-xs text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A]"
                                                                                                                 />
                                                                                                             </div>
 
                                                                                                             <div className="space-y-1">
-                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                                                                                                     Vínculo Automático de Aluno
                                                                                                                 </label>
                                                                                                                 <select
@@ -1367,7 +1367,7 @@ export default function AdminFormEditorPage() {
                                                                                                                             semanticKey: e.target.value || null,
                                                                                                                         })
                                                                                                                     }
-                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A]"
+                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A]"
                                                                                                                 >
                                                                                                                     <option value="">Nenhum (pergunta genérica)</option>
                                                                                                                     <option value="NAME">Nome do Candidato</option>
@@ -1380,7 +1380,7 @@ export default function AdminFormEditorPage() {
                                                                                                             </div>
 
                                                                                                             <div className="space-y-1">
-                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                                                                                                     Largura na Ficha (Desktop)
                                                                                                                 </label>
                                                                                                                 <select
@@ -1395,7 +1395,7 @@ export default function AdminFormEditorPage() {
                                                                                                                                 : null,
                                                                                                                         })
                                                                                                                     }
-                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A]"
+                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A]"
                                                                                                                 >
                                                                                                                     <option value="">Automático (conforme tipo)</option>
                                                                                                                     <option value="full">Largura total (1 coluna)</option>
@@ -1434,7 +1434,7 @@ export default function AdminFormEditorPage() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => addFieldToSection(sIdx)}
-                                                                    className="!mt-1.5 w-full h-11 rounded-2xl border-2 border-dashed border-slate-200 hover:border-amber-400 hover:bg-amber-50/20 text-xs font-bold text-slate-700 hover:text-amber-800 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                                                                    className="!mt-1.5 w-full h-11 rounded-2xl border-2 border-dashed border-slate-200 dark:border-zinc-800 hover:border-amber-400 dark:hover:border-amber-500/60 hover:bg-amber-50/20 dark:hover:bg-amber-500/5 text-xs font-bold text-slate-700 dark:text-zinc-200 hover:text-amber-800 dark:hover:text-amber-300 inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                                                                 >
                                                                     <Plus className="h-4 w-4" />
                                                                     <span>Adicionar Campo neste Bloco</span>
@@ -1458,9 +1458,9 @@ export default function AdminFormEditorPage() {
                     <button
                         type="button"
                         onClick={addSection}
-                        className="!mt-1 w-full h-14 rounded-2xl border-2 border-dashed border-slate-200 hover:border-amber-400 bg-white hover:bg-amber-50/20 text-sm font-bold text-slate-700 hover:text-amber-800 inline-flex items-center justify-center gap-2.5 transition-all shadow-2xs cursor-pointer"
+                        className="!mt-1 w-full h-14 rounded-2xl border-2 border-dashed border-slate-200 dark:border-zinc-800 hover:border-amber-400 dark:hover:border-amber-500/60 bg-white dark:bg-zinc-900 hover:bg-amber-50/20 dark:hover:bg-amber-500/5 text-sm font-bold text-slate-700 dark:text-zinc-200 hover:text-amber-800 dark:hover:text-amber-300 inline-flex items-center justify-center gap-2.5 transition-all shadow-2xs cursor-pointer"
                     >
-                        <Plus className="h-5 w-5 text-amber-600" />
+                        <Plus className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                         <span>Adicionar Novo Bloco Temático</span>
                     </button>
                 </div>
@@ -1468,16 +1468,16 @@ export default function AdminFormEditorPage() {
                 /* Settings Tab */
                 <div className="space-y-6">
                     {/* Card 1: URL & Polo */}
-                    <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
-                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
+                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <Globe className="h-5 w-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-slate-900">
+                                <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
                                     Identificação & Polo
                                 </h3>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     Configure o endereço web público do formulário e a localidade de atendimento.
                                 </p>
                             </div>
@@ -1485,30 +1485,30 @@ export default function AdminFormEditorPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Link Público (Slug)
                                 </label>
-                                <div className="flex items-center rounded-xl border border-slate-200/90 overflow-hidden bg-slate-50 focus-within:border-[#F19B0A] focus-within:bg-white transition-all shadow-2xs">
-                                    <span className="px-2.5 sm:px-3.5 text-xs text-slate-400 font-mono border-r border-slate-200/80 py-2.5 bg-slate-100/60 shrink-0">
+                                <div className="flex items-center rounded-xl border border-slate-200/90 dark:border-zinc-800 overflow-hidden bg-slate-50 dark:bg-zinc-950 focus-within:border-[#F19B0A] focus-within:bg-white dark:focus-within:bg-zinc-950 transition-all shadow-2xs">
+                                    <span className="px-2.5 sm:px-3.5 text-xs text-slate-400 dark:text-zinc-400 font-mono border-r border-slate-200/80 dark:border-zinc-800 py-2.5 bg-slate-100/60 dark:bg-zinc-900 shrink-0">
                                         /inscricao/
                                     </span>
                                     <input
                                         type="text"
                                         {...register('slug')}
                                         placeholder={slugifyClient(watchedValues.title || 'meu-formulario')}
-                                        className="flex-1 min-w-0 h-10 px-3 text-xs font-mono text-slate-900 bg-transparent focus:outline-none"
+                                        className="flex-1 min-w-0 h-10 px-3 text-xs font-mono text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 bg-transparent focus:outline-none"
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Polo / Localidade
                                 </label>
                                 {userRole === 'SUPER_ADMIN' ? (
                                     <select
                                         {...register('locationId')}
-                                        className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                        className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                     >
                                         <option value="">Global (Todos os Polos)</option>
                                         {locations.map((loc) => (
@@ -1518,7 +1518,7 @@ export default function AdminFormEditorPage() {
                                         ))}
                                     </select>
                                 ) : (
-                                    <div className="h-10 px-3.5 rounded-xl border border-slate-200/80 bg-slate-50 flex items-center text-xs text-slate-600 font-medium">
+                                    <div className="h-10 px-3.5 rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-800/60 flex items-center text-xs text-slate-600 dark:text-zinc-300 font-medium">
                                         Vinculado automaticamente ao seu Polo
                                     </div>
                                 )}
@@ -1527,16 +1527,16 @@ export default function AdminFormEditorPage() {
                     </div>
 
                     {/* Card 2: Schedule */}
-                    <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
-                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
+                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <Calendar className="h-5 w-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-slate-900">
+                                <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
                                     Período de Inscrição (Agendamento Automático)
                                 </h3>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     Deixe em branco para manter a disponibilidade manual ou defina prazos de abertura e encerramento.
                                 </p>
                             </div>
@@ -1544,117 +1544,117 @@ export default function AdminFormEditorPage() {
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Data de Abertura Programada
                                 </label>
                                 <input
                                     type="datetime-local"
                                     {...register('opensAt')}
-                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                 />
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Data de Encerramento Programada
                                 </label>
                                 <input
                                     type="datetime-local"
                                     {...register('closesAt')}
-                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-700 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* Card 3: Rules & Confirmation */}
-                    <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
-                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-                            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                    <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-7 shadow-2xs space-y-5">
+                        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-zinc-800">
+                            <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                                 <Sliders className="h-5 w-5" />
                             </div>
                             <div>
-                                <h3 className="text-base font-bold text-slate-900">
+                                <h3 className="text-base font-bold text-slate-900 dark:text-zinc-100">
                                     Regras de Submissão & Tela de Confirmação
                                 </h3>
-                                <p className="text-xs text-slate-500 mt-0.5">
+                                <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                                     Controle duplicidades e personalize a mensagem final exibida ao candidato.
                                 </p>
                             </div>
                         </div>
 
                         <div className="space-y-3">
-                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 hover:bg-slate-50/60 cursor-pointer transition-colors">
+                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50/60 dark:hover:bg-zinc-800/50 cursor-pointer transition-colors">
                                 <input
                                     type="checkbox"
                                     {...register('isActive')}
-                                    className="mt-0.5 rounded border-slate-300 text-[#F19B0A] focus:ring-[#F19B0A]"
+                                    className="mt-0.5 rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-[#F19B0A] focus:ring-[#F19B0A]"
                                 />
                                 <div>
-                                    <span className="text-sm font-bold text-slate-900 block">
+                                    <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 block">
                                         Formulário ativo para receber inscrições
                                     </span>
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
                                         Quando desativado, o público verá aviso de formulário encerrado/indisponível.
                                     </span>
                                 </div>
                             </label>
 
-                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 hover:bg-slate-50/60 cursor-pointer transition-colors">
+                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50/60 dark:hover:bg-zinc-800/50 cursor-pointer transition-colors">
                                 <input
                                     type="checkbox"
                                     {...register('enforceSingleSubmission')}
-                                    className="mt-0.5 rounded border-slate-300 text-[#F19B0A] focus:ring-[#F19B0A]"
+                                    className="mt-0.5 rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-[#F19B0A] focus:ring-[#F19B0A]"
                                 />
                                 <div>
-                                    <span className="text-sm font-bold text-slate-900 block">
+                                    <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 block">
                                         Limitar a 1 inscrição por pessoa
                                     </span>
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
                                         Impede inscrições duplicadas baseando-se no CPF ou E-mail fornecido pelo candidato.
                                     </span>
                                 </div>
                             </label>
 
-                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 hover:bg-slate-50/60 cursor-pointer transition-colors">
+                            <label className="flex items-start gap-3.5 p-4 rounded-xl border border-slate-200/80 dark:border-zinc-800 hover:bg-slate-50/60 dark:hover:bg-zinc-800/50 cursor-pointer transition-colors">
                                 <input
                                     type="checkbox"
                                     {...register('showOnLandingPage')}
-                                    className="mt-0.5 rounded border-slate-300 text-[#F19B0A] focus:ring-[#F19B0A]"
+                                    className="mt-0.5 rounded border-slate-300 dark:border-zinc-700 dark:bg-zinc-950 text-[#F19B0A] focus:ring-[#F19B0A]"
                                 />
                                 <div>
-                                    <span className="text-sm font-bold text-slate-900 block">
+                                    <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 block">
                                         Destacar formulário na Página Inicial
                                     </span>
-                                    <span className="text-xs text-slate-500">
+                                    <span className="text-xs text-slate-500 dark:text-zinc-400">
                                         Exibe um botão de destaque "Inscreva-se na Próxima Turma" na capa do site público.
                                     </span>
                                 </div>
                             </label>
                         </div>
 
-                        <div className="pt-4 border-t border-slate-100 space-y-4">
+                        <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 space-y-4">
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Título da Tela de Confirmação
                                 </label>
                                 <input
                                     type="text"
                                     {...register('confirmationTitle')}
                                     placeholder="Inscrição recebida com sucesso!"
-                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                 />
                             </div>
 
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
                                     Mensagem de Orientações Pós-Envio
                                 </label>
                                 <textarea
                                     {...register('confirmationMessage')}
                                     rows={3}
                                     placeholder="Ex: Fique atento ao seu WhatsApp e e-mail. Nossa coordenação entrará em contato nos próximos dias para a entrevista presencial."
-                                    className="w-full p-3 rounded-xl border border-slate-200/90 bg-white text-xs text-slate-800 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
+                                    className="w-full p-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
                                 />
                             </div>
                         </div>
@@ -1671,19 +1671,19 @@ export default function AdminFormEditorPage() {
             onClose={() => setIsPreviewOpen(false)}
             className="relative z-[100000] w-full max-w-5xl h-[92vh] flex flex-col"
         >
-            <div className="bg-[#FAFAF9] rounded-2xl border border-zinc-200/90 shadow-2xl flex flex-col h-full overflow-clip">
+            <div className="bg-[#FAFAF9] dark:bg-zinc-950 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 shadow-2xl flex flex-col h-full overflow-clip">
                 {/* Clean White Topbar */}
-                <div className="min-h-14 px-3.5 sm:px-5 py-2.5 bg-white border-b border-zinc-200/80 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+                <div className="min-h-14 px-3.5 sm:px-5 py-2.5 bg-white dark:bg-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
                     {/* Left: Title & mode pill */}
                     <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-lg bg-zinc-50 border border-zinc-200/80 flex items-center justify-center text-zinc-600 shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-zinc-50 dark:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300 shrink-0">
                             <Eye className="h-4 w-4 text-[#F19B0A]" />
                         </div>
                         <div className="flex items-center gap-2 flex-wrap min-w-0">
-                            <h3 className="text-xs sm:text-sm font-bold tracking-tight text-zinc-900">
+                            <h3 className="text-xs sm:text-sm font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                                 Simulação<span className="hidden sm:inline"> da Ficha</span>
                             </h3>
-                            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-zinc-100 text-[11px] font-medium text-zinc-500 border border-zinc-200/60">
+                            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-700">
                                 Respostas não são salvas
                             </span>
                         </div>
@@ -1691,7 +1691,7 @@ export default function AdminFormEditorPage() {
 
                     {/* Center: Screen & Device Segmented Controls */}
                     <div className="flex items-center gap-2 flex-wrap">
-                        <div className="inline-flex p-0.5 bg-zinc-100 rounded-xl border border-zinc-200/70">
+                        <div className="inline-flex p-0.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200/70 dark:border-zinc-700">
                             <button
                                 type="button"
                                 onClick={() => {
@@ -1700,8 +1700,8 @@ export default function AdminFormEditorPage() {
                                 }}
                                 className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                                     previewScreen === 'form'
-                                        ? 'bg-white text-zinc-900 font-semibold shadow-2xs'
-                                        : 'text-zinc-500 hover:text-zinc-900 font-medium'
+                                        ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 font-medium'
                                 }`}
                             >
                                 Ficha
@@ -1714,23 +1714,23 @@ export default function AdminFormEditorPage() {
                                 }}
                                 className={`px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                                     previewScreen === 'confirmation'
-                                        ? 'bg-white text-zinc-900 font-semibold shadow-2xs'
-                                        : 'text-zinc-500 hover:text-zinc-900 font-medium'
+                                        ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-semibold shadow-2xs'
+                                        : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 font-medium'
                                 }`}
                             >
                                 Confirmação
                             </button>
                         </div>
 
-                        <div className="hidden sm:inline-flex p-0.5 bg-zinc-100 rounded-xl border border-zinc-200/70">
+                        <div className="hidden sm:inline-flex p-0.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl border border-zinc-200/70 dark:border-zinc-700">
                             <Tooltip content="Visualização Desktop">
                                 <button
                                     type="button"
                                     onClick={() => setPreviewDevice('desktop')}
                                     className={`h-7 w-8 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                                         previewDevice === 'desktop'
-                                            ? 'bg-white text-zinc-900 shadow-2xs'
-                                            : 'text-zinc-500 hover:text-zinc-900'
+                                            ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs'
+                                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                                     }`}
                                 >
                                     <Monitor className="h-3.5 w-3.5" />
@@ -1742,8 +1742,8 @@ export default function AdminFormEditorPage() {
                                     onClick={() => setPreviewDevice('mobile')}
                                     className={`h-7 w-8 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
                                         previewDevice === 'mobile'
-                                            ? 'bg-white text-zinc-900 shadow-2xs'
-                                            : 'text-zinc-500 hover:text-zinc-900'
+                                            ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-2xs'
+                                            : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                                     }`}
                                 >
                                     <Smartphone className="h-3.5 w-3.5" />
@@ -1759,7 +1759,7 @@ export default function AdminFormEditorPage() {
                                 href={`/inscricao/${previewFormModel.slug}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-zinc-200/90 bg-white hover:bg-zinc-50 text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-colors"
+                                className="hidden md:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-zinc-200/90 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
                             >
                                 <span>Abrir página</span>
                                 <ExternalLink className="h-3 w-3" />
@@ -1768,7 +1768,7 @@ export default function AdminFormEditorPage() {
                         <button
                             type="button"
                             onClick={() => setIsPreviewOpen(false)}
-                            className="h-8 w-8 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-700 flex items-center justify-center transition-colors cursor-pointer"
+                            className="h-8 w-8 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 flex items-center justify-center transition-colors cursor-pointer"
                             title="Fechar simulação"
                         >
                             <X className="h-4 w-4" />
@@ -1779,7 +1779,7 @@ export default function AdminFormEditorPage() {
                 {/* Canvas Area matching PublicFormPage (#FAFAF9) */}
                 <div className="flex-1 min-h-0 px-3 sm:px-8 py-4 sm:py-6 flex flex-col">
                     <div
-                        className={`mx-auto w-full flex-1 min-h-0 flex flex-col transition-[max-width] duration-200 ease-out bg-[#FAFAF9] rounded-2xl border border-zinc-200/80 shadow-sm overflow-clip ${
+                        className={`mx-auto w-full flex-1 min-h-0 flex flex-col transition-[max-width] duration-200 ease-out bg-[#FAFAF9] dark:bg-zinc-950 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm overflow-clip ${
                             previewDevice === 'mobile'
                                 ? 'max-w-[400px]'
                                 : 'max-w-3xl'
@@ -1816,35 +1816,35 @@ export default function AdminFormEditorPage() {
                                             alt="Brilha Mais"
                                             className="h-6 w-auto object-contain opacity-80"
                                         />
-                                        <p className="text-xs text-zinc-400">
+                                        <p className="text-xs text-zinc-400 dark:text-zinc-500">
                                             Plataforma Brilha Mais · Ficha oficial de inscrição
                                         </p>
                                     </footer>
                                 </div>
                             ) : (
                                 <div className="min-h-full py-6 sm:py-10 flex items-center justify-center">
-                                    <div className="max-w-lg w-full bg-white border border-zinc-200/80 rounded-2xl overflow-hidden shadow-sm">
+                                    <div className="max-w-lg w-full bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
                                         <div className="p-7 sm:p-8 space-y-5 text-center">
-                                            <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center mx-auto text-emerald-600">
+                                            <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                                                 <CheckCircle2 className="h-7 w-7" />
                                             </div>
                                             <div className="space-y-2">
-                                                <p className="text-xs font-medium text-zinc-500">
+                                                <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                                                     {previewFormModel.title}
                                                 </p>
-                                                <h2 className="text-2xl font-bold tracking-tight text-zinc-900">
+                                                <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
                                                     {watchedValues.confirmationTitle?.trim() ||
                                                         'Inscrição recebida com sucesso!'}
                                                 </h2>
                                             </div>
                                             {watchedValues.confirmationMessage?.trim() ? (
-                                                <div className="bg-zinc-50/80 border border-zinc-200/70 rounded-xl p-4 text-left">
+                                                <div className="bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800 rounded-xl p-4 text-left">
                                                     <RichTextRenderer
                                                         content={watchedValues.confirmationMessage}
                                                     />
                                                 </div>
                                             ) : (
-                                                <p className="text-sm text-zinc-500 leading-relaxed">
+                                                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
                                                     Sua inscrição foi registrada. Em caso de dúvidas, entre em contato com a coordenação do projeto Brilha Mais.
                                                 </p>
                                             )}
@@ -1892,9 +1892,9 @@ function ConditionEditor({
                         value: first.options?.[0] || '',
                     });
                 }}
-                className="text-xs font-semibold text-slate-500 hover:text-amber-700 inline-flex text-left items-start sm:items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors py-1"
+                className="text-xs font-semibold text-slate-500 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 inline-flex text-left items-start sm:items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors py-1"
             >
-                <GitBranch className="h-3.5 w-3.5 text-amber-500 shrink-0 mt-0.5 sm:mt-0" />
+                <GitBranch className="h-3.5 w-3.5 text-amber-500 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
                 <span>
                     {availableFields.length === 0
                         ? `${label}: Adicione perguntas de múltipla escolha para habilitar lógica condicional`
@@ -1905,16 +1905,16 @@ function ConditionEditor({
     }
 
     return (
-        <div className="rounded-xl bg-amber-50/40 border border-amber-200/70 p-3.5 space-y-2.5">
+        <div className="rounded-xl bg-amber-50/40 dark:bg-amber-500/10 border border-amber-200/70 dark:border-amber-500/20 p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                    <GitBranch className="h-3.5 w-3.5 text-amber-600" />
+                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200">
+                    <GitBranch className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                     <span>{label}</span>
                 </div>
                 <button
                     type="button"
                     onClick={() => onChange(null)}
-                    className="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors"
+                    className="text-xs font-semibold text-slate-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                 >
                     Remover regra
                 </button>
@@ -1933,7 +1933,7 @@ function ConditionEditor({
                             value: target?.options?.[0] || '',
                         });
                     }}
-                    className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                    className="h-9 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A]"
                 >
                     {availableFields.map((f) => (
                         <option key={f.key} value={f.key}>
@@ -1951,7 +1951,7 @@ function ConditionEditor({
                             value: condition?.value || '',
                         })
                     }
-                    className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                    className="h-9 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A]"
                 >
                     <option value="EQUALS">For igual a</option>
                     <option value="NOT_EQUALS">For diferente de</option>
@@ -1968,7 +1968,7 @@ function ConditionEditor({
                                 value: e.target.value,
                             })
                         }
-                        className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                        className="h-9 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-[#F19B0A]"
                     >
                         {fieldOptions.map((opt) => (
                             <option key={opt} value={opt}>
@@ -1988,7 +1988,7 @@ function ConditionEditor({
                             })
                         }
                         placeholder="Valor esperado"
-                        className="h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-[#F19B0A]"
+                        className="h-9 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A]"
                     />
                 )}
             </div>

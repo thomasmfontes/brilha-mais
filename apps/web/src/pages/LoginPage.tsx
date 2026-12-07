@@ -7,6 +7,7 @@ import { startAuthentication } from "@simplewebauthn/browser";
 import { toast } from "../utils/toast";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
+import { ThemeTogglerButton } from "../components/motion";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -124,21 +125,22 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#FAFAF9] text-zinc-900 flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900">
+        <div className="min-h-screen bg-[#FAFAF9] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-200">
             {/* Top Navigation */}
-            <header className="w-full max-w-5xl mx-auto px-6 py-6">
+            <header className="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
                 <Link
                     to="/"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-200/80 bg-white text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition-colors shadow-xs"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-200/80 bg-white text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-xs"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Voltar ao início</span>
                 </Link>
+                <ThemeTogglerButton variant="outline" size="default" />
             </header>
 
             {/* Central Minimalist Card */}
             <main className="flex-1 flex items-center justify-center px-4 py-8">
-                <div className="w-full max-w-[420px] bg-white border border-zinc-200/80 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <div className="w-full max-w-[420px] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6 sm:p-8 shadow-sm">
                     
                     {/* Header: Logo & Title */}
                     <div className="flex flex-col items-center text-center mb-6">
@@ -146,15 +148,15 @@ export default function LoginPage() {
                             <img src={logo} alt="Brilha Mais" className="h-11 w-auto object-contain mx-auto" />
                         </Link>
                         {showCompanyLogin && (
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/80 mb-2">
-                                <Building2 className="w-3 h-3 text-amber-600" />
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/80 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20 mb-2">
+                                <Building2 className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                                 <span>Portal Corporativo</span>
                             </div>
                         )}
-                        <h1 className="text-xl font-semibold tracking-tight text-zinc-900">
+                        <h1 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
                             {showCompanyLogin ? "Acesso Empresa Parceira" : "Entrar na plataforma"}
                         </h1>
-                        <p className="text-xs text-zinc-500 mt-1">
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                             {showCompanyLogin
                                 ? "Recrutador credenciado na Rede Brilha Mais"
                                 : "Acesse com seu provedor institucional autorizado"}
@@ -169,7 +171,7 @@ export default function LoginPage() {
                                 type="button"
                                 onClick={() => handleSocialLogin('google')}
                                 disabled={!!isRedirecting}
-                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:active:bg-zinc-800/80 dark:text-zinc-200 dark:hover:text-zinc-50 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                             >
                                 {isRedirecting === 'google' ? (
                                     <LoadingSpinner size="sm" />
@@ -189,7 +191,7 @@ export default function LoginPage() {
                                 type="button"
                                 onClick={() => handleSocialLogin('microsoft')}
                                 disabled={!!isRedirecting}
-                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:active:bg-zinc-800/80 dark:text-zinc-200 dark:hover:text-zinc-50 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                             >
                                 {isRedirecting === 'microsoft' ? (
                                     <LoadingSpinner size="sm" />
@@ -210,7 +212,7 @@ export default function LoginPage() {
                                     type="button"
                                     onClick={handleBiometricLogin}
                                     disabled={!!isRedirecting}
-                                    className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                    className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:active:bg-zinc-800/80 dark:text-zinc-200 dark:hover:text-zinc-50 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                 >
                                     {isRedirecting === 'biometric' ? (
                                         <LoadingSpinner size="sm" />
@@ -223,15 +225,15 @@ export default function LoginPage() {
 
                             {/* Switch to Company Login */}
                             <div className="relative py-1 flex items-center">
-                                <div className="flex-grow border-t border-zinc-100" />
-                                <span className="flex-shrink mx-3 text-[11px] font-medium text-zinc-400">ou</span>
-                                <div className="flex-grow border-t border-zinc-100" />
+                                <div className="flex-grow border-t border-zinc-100 dark:border-zinc-800" />
+                                <span className="flex-shrink mx-3 text-[11px] font-medium text-zinc-400 dark:text-zinc-500">ou</span>
+                                <div className="flex-grow border-t border-zinc-100 dark:border-zinc-800" />
                             </div>
 
                             <button
                                 type="button"
                                 onClick={() => setShowCompanyLogin(true)}
-                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs cursor-pointer"
+                                className="w-full h-11 px-4 rounded-xl border border-zinc-200/90 bg-white hover:bg-zinc-50 active:bg-zinc-100 text-zinc-700 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:active:bg-zinc-800/80 dark:text-zinc-200 dark:hover:text-zinc-50 text-sm font-medium flex items-center justify-center gap-3 transition-colors shadow-xs cursor-pointer"
                             >
                                 <Building2 className="w-4 h-4 text-amber-500 shrink-0" />
                                 <span>Entrar como Empresa Parceira</span>
@@ -241,40 +243,40 @@ export default function LoginPage() {
                         /* Dedicated Company Password Form */
                         <form onSubmit={handleCompanyLogin} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                     E-mail Corporativo
                                 </label>
                                 <div className="relative">
-                                    <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <Mail className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                                     <input
                                         type="email"
                                         required
                                         value={companyEmail}
                                         onChange={(e) => setCompanyEmail(e.target.value)}
                                         placeholder="rh@empresa.com.br"
-                                        className="w-full h-11 pl-9 pr-3 rounded-xl border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
+                                        className="w-full h-11 pl-9 pr-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-zinc-700 mb-1">
+                                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
                                     Senha Corporativa
                                 </label>
                                 <div className="relative">
-                                    <KeyRound className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                    <KeyRound className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                                     <input
                                         type={showPassword ? "text" : "password"}
                                         required
                                         value={companyPassword}
                                         onChange={(e) => setCompanyPassword(e.target.value)}
                                         placeholder="Sua senha corporativa"
-                                        className="w-full h-11 pl-9 pr-10 rounded-xl border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
+                                        className="w-full h-11 pl-9 pr-10 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
                                     >
                                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                     </button>
@@ -303,7 +305,7 @@ export default function LoginPage() {
                                 <button
                                     type="button"
                                     onClick={() => setShowCompanyLogin(false)}
-                                    className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 transition-colors py-1 cursor-pointer"
+                                    className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200 transition-colors py-1 cursor-pointer"
                                 >
                                     <ArrowLeft className="w-3.5 h-3.5" />
                                     <span>Voltar ao login institucional</span>
@@ -313,21 +315,21 @@ export default function LoginPage() {
                     )}
 
                     {/* Security Subnote */}
-                    <div className="mt-7 pt-5 border-t border-zinc-100 flex items-center justify-center gap-2 text-zinc-400 text-[11.5px] sm:text-xs">
-                        <Lock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <div className="mt-7 pt-5 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-center gap-2 text-zinc-400 dark:text-zinc-500 text-[11.5px] sm:text-xs">
+                        <Lock className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 shrink-0" />
                         <span className="text-center">Ambiente seguro e em conformidade com a LGPD</span>
                     </div>
                 </div>
             </main>
 
             {/* Professional Anchored Footer Bar */}
-            <footer className="w-full border-t border-zinc-200/70 bg-white/70 backdrop-blur-xs mt-auto">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
+            <footer className="w-full border-t border-zinc-200/70 dark:border-zinc-800/70 bg-white/70 dark:bg-zinc-950/80 backdrop-blur-xs mt-auto">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400 dark:text-zinc-500">
                     <p>&copy; 2026 Brilha Mais. Todos os direitos reservados.</p>
                     <div className="flex items-center gap-4">
-                        <Link to="/termos" className="hover:text-zinc-600 transition-colors">Termos de Uso</Link>
+                        <Link to="/termos" className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">Termos de Uso</Link>
                         <span>·</span>
-                        <Link to="/privacidade" className="hover:text-zinc-600 transition-colors">Privacidade</Link>
+                        <Link to="/privacidade" className="hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors">Privacidade</Link>
                     </div>
                 </div>
             </footer>

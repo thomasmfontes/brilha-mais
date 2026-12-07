@@ -65,7 +65,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
     };
 
     return (
-        <div className="my-4 rounded-xl border border-slate-200/90 bg-slate-950 text-slate-100 shadow-xs overflow-hidden">
+        <div className="my-4 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-slate-950 text-slate-100 shadow-xs overflow-hidden">
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
                 <div className="flex items-center gap-2 text-xs font-medium text-slate-300">

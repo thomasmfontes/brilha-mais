@@ -171,47 +171,47 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
 
     return (
         <PortalModal isOpen={isOpen} onClose={onClose} preventCloseOnOverlayClick={isUploading}>
-            <div className="relative w-full max-w-2xl bg-white border border-slate-200/80 rounded-2xl p-6 md:p-7 shadow-2xl flex flex-col max-h-[88vh] overflow-hidden text-left">
+            <div className="relative w-full max-w-2xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-6 md:p-7 shadow-2xl flex flex-col max-h-[88vh] overflow-hidden text-left">
                 <button 
                     onClick={onClose}
-                    className="absolute top-5 right-5 p-1.5 rounded-lg hover:bg-slate-100 transition-colors text-slate-400 hover:text-slate-700"
+                    className="absolute top-5 right-5 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200"
                 >
                     <LucideX className="h-5 w-5" />
                 </button>
 
-                <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100">
-                    <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/60 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-zinc-800">
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
                         {activeTab === 'certificates' ? <LucideAward className="h-5 w-5" /> : <LucideFolder className="h-5 w-5" />}
                     </div>
                     <div>
-                        <h2 className="text-lg font-semibold text-slate-900 leading-tight">
+                        <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 leading-tight">
                             {activeTab === 'certificates' ? 'Certificados do Aluno' : 'Materiais do Aluno'}
                         </h2>
-                        <p className="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5">
-                            Gerenciando arquivos de: <strong className="text-slate-900 font-medium">{userName}</strong>
+                        <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                            Gerenciando arquivos de: <strong className="text-slate-900 dark:text-zinc-100 font-medium">{userName}</strong>
                         </p>
                     </div>
                 </div>
 
                 {/* Sub-tabs */}
-                <div className="bg-slate-100 p-1 rounded-xl flex mb-5">
+                <div className="bg-slate-100 dark:bg-zinc-950 dark:border dark:border-zinc-800 p-1 rounded-xl flex mb-5">
                     <button
                         onClick={() => { setActiveTab('materials'); setPendingFile(null); }}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === 'materials' ? 'bg-white text-slate-900 shadow-2xs font-semibold' : 'text-slate-500 hover:text-slate-900'}`}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === 'materials' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'}`}
                     >
                         <LucideFolder className="h-4 w-4" />
                         <span>Materiais Gerais</span>
-                        <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-semibold ${activeTab === 'materials' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-600'}`}>
+                        <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-semibold ${activeTab === 'materials' ? 'bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'}`}>
                             {materialsCount}
                         </span>
                     </button>
                     <button
                         onClick={() => { setActiveTab('certificates'); setPendingFile(null); }}
-                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === 'certificates' ? 'bg-white text-slate-900 shadow-2xs font-semibold' : 'text-slate-500 hover:text-slate-900'}`}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === 'certificates' ? 'bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 shadow-2xs font-semibold' : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-200'}`}
                     >
                         <LucideAward className="h-4 w-4" />
                         <span>Certificados</span>
-                        <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-semibold ${activeTab === 'certificates' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-600'}`}>
+                        <span className={`px-1.5 py-0.2 rounded-md text-[10px] font-semibold ${activeTab === 'certificates' ? 'bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300' : 'bg-slate-200 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400'}`}>
                             {certificatesCount}
                         </span>
                     </button>
@@ -227,25 +227,25 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                 exit={{ height: 0, opacity: 0 }}
                                 className="overflow-hidden"
                             >
-                                <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/50 space-y-3 mb-4">
+                                <div className="p-4 rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/50 dark:bg-amber-500/10 space-y-3 mb-4">
                                     <div className="flex items-center gap-3">
-                                        <div className="h-10 w-10 rounded-xl bg-white border border-amber-200/80 shadow-2xs flex items-center justify-center shrink-0 text-amber-600">
+                                        <div className="h-10 w-10 rounded-xl bg-white dark:bg-zinc-900 border border-amber-200/80 dark:border-amber-500/20 shadow-2xs flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
                                             {pendingFile.category === 'CERTIFICATE' ? <LucideAward className="h-5 w-5" /> : <LucideFileText className="h-5 w-5" />}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-xs font-semibold text-amber-900 mb-1">
+                                            <p className="text-xs font-semibold text-amber-900 dark:text-amber-300 mb-1">
                                                 {pendingFile.category === 'CERTIFICATE' ? 'Título do Certificado' : 'Nome do Arquivo'}
                                             </p>
-                                            <div className="flex items-center bg-white border border-amber-300 rounded-lg px-3 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/20 transition-all">
+                                            <div className="flex items-center bg-white dark:bg-zinc-950 border border-amber-300 dark:border-amber-500/40 rounded-lg px-3 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/20 transition-all">
                                                 <input 
                                                     autoFocus
                                                     type="text" 
                                                     value={pendingFile.customName}
                                                     onChange={e => setPendingFile({ ...pendingFile, customName: e.target.value })}
-                                                    className="flex-1 bg-transparent py-2 text-xs font-medium text-slate-900 outline-none"
+                                                    className="flex-1 bg-transparent py-2 text-xs font-medium text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none"
                                                     placeholder={pendingFile.category === 'CERTIFICATE' ? 'Ex: Certificado de Conclusão - Liderança 2026' : 'Digite o nome...'}
                                                 />
-                                                <span className="text-xs text-slate-400 font-medium select-none">{pendingFile.extension}</span>
+                                                <span className="text-xs text-slate-400 dark:text-zinc-500 font-medium select-none">{pendingFile.extension}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -253,7 +253,7 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                         <button 
                                             onClick={() => setPendingFile(null)}
                                             disabled={isUploading}
-                                            className="h-8 px-3 rounded-lg border border-slate-200/80 bg-white hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                                            className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                                         >
                                             Cancelar
                                         </button>
@@ -282,24 +282,24 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                             />
                             <div className={`p-6 rounded-xl border border-dashed transition-all flex flex-col items-center justify-center gap-2 ${
                                 isUploading 
-                                    ? 'bg-slate-50 border-slate-200' 
-                                    : 'bg-slate-50/60 border-slate-200 hover:border-amber-400 hover:bg-amber-50/30'
+                                    ? 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800' 
+                                    : 'bg-slate-50/60 dark:bg-zinc-950/60 border-slate-200 dark:border-zinc-800 hover:border-amber-400 dark:hover:border-amber-500/50 hover:bg-amber-50/30 dark:hover:bg-amber-500/5'
                             }`}>
                                 {isUploading ? (
                                     <>
                                         <LucideLoader2 className="h-6 w-6 text-amber-500 animate-spin" />
-                                        <p className="text-xs font-semibold text-slate-700">Enviando Arquivo...</p>
+                                        <p className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Enviando Arquivo...</p>
                                     </>
                                 ) : (
                                     <>
-                                        <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-center text-slate-400 group-hover:text-amber-600 group-hover:border-amber-200 transition-colors">
+                                        <div className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex items-center justify-center text-slate-400 dark:text-zinc-500 group-hover:text-amber-600 dark:group-hover:text-amber-400 group-hover:border-amber-200 dark:group-hover:border-amber-500/30 transition-colors">
                                             {activeTab === 'certificates' ? <LucideAward className="h-5 w-5" /> : <LucideUpload className="h-5 w-5" />}
                                         </div>
                                         <div className="text-center">
-                                            <p className="text-xs font-semibold text-slate-800">
+                                            <p className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
                                                 {activeTab === 'certificates' ? 'Clique ou arraste o Certificado' : 'Clique ou arraste um arquivo'}
                                             </p>
-                                            <p className="text-[11px] text-slate-400 mt-0.5">
+                                            <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">
                                                 {activeTab === 'certificates' ? 'PDF ou Imagem (Máx 50MB)' : 'PDF, DOCX, Imagens (Máx 50MB)'}
                                             </p>
                                         </div>
@@ -311,28 +311,28 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
 
                     {/* Files List */}
                     <div className="space-y-2.5 pt-2">
-                        <span className="text-xs font-semibold text-slate-600 block">
+                        <span className="text-xs font-semibold text-slate-600 dark:text-zinc-400 block">
                             {activeTab === 'certificates' ? 'Certificados Cadastrados' : 'Arquivos Carregados'}
                         </span>
                         
                         {isLoading ? (
                             <div className="py-10 flex flex-col items-center justify-center gap-2">
                                 <LucideLoader2 className="h-5 w-5 text-amber-500 animate-spin" />
-                                <p className="text-xs text-slate-400">Buscando arquivos...</p>
+                                <p className="text-xs text-slate-400 dark:text-zinc-500">Buscando arquivos...</p>
                             </div>
                         ) : filteredFiles.length > 0 ? (
                             filteredFiles.map((file) => (
                                 <div 
                                     key={file.id} 
-                                    className="relative p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs flex items-center justify-between hover:border-slate-300 transition-all group/file"
+                                    className="relative p-3 rounded-xl bg-white dark:bg-zinc-950/60 border border-slate-200/80 dark:border-zinc-800 shadow-2xs flex items-center justify-between hover:border-slate-300 dark:hover:border-zinc-700 transition-all group/file"
                                 >
                                     <div className="flex items-center gap-3 min-w-0">
-                                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${file.category === 'CERTIFICATE' ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-500'}`}>
+                                        <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${file.category === 'CERTIFICATE' ? 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400'}`}>
                                             {file.category === 'CERTIFICATE' ? <LucideAward className="h-4 w-4" /> : <LucideFileText className="h-4 w-4" />}
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="font-medium text-xs truncate text-slate-900">{file.name}</p>
-                                            <p className="text-[11px] text-slate-400 mt-0.5">
+                                            <p className="font-medium text-xs truncate text-slate-900 dark:text-zinc-100">{file.name}</p>
+                                            <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">
                                                 {file.size || 'N/A'} • {new Date(file.createdAt).toLocaleDateString('pt-BR')}
                                             </p>
                                         </div>
@@ -342,7 +342,7 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                         <button 
                                             onClick={() => handleDownload(file)}
                                             disabled={isDownloading === file.id}
-                                            className="p-1.5 rounded-lg text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors disabled:opacity-50"
+                                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-amber-600 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors disabled:opacity-50"
                                             title="Download"
                                         >
                                             <LucideDownload className={`h-4 w-4 ${isDownloading === file.id ? 'animate-bounce text-amber-500' : ''}`} />
@@ -350,7 +350,7 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                         <button 
                                             onClick={() => setConfirmDeletion(file.id)}
                                             disabled={isDeleting === file.id}
-                                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                            className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                             title="Excluir"
                                         >
                                             {isDeleting === file.id ? (
@@ -368,13 +368,13 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                                 initial={{ opacity: 0, scale: 0.98 }}
                                                 animate={{ opacity: 1, scale: 1 }}
                                                 exit={{ opacity: 0, scale: 0.98 }}
-                                                className="absolute inset-0 bg-white/95 backdrop-blur-xs z-10 flex items-center justify-between px-4 rounded-xl border border-red-200 shadow-2xs"
+                                                className="absolute inset-0 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xs z-10 flex items-center justify-between px-4 rounded-xl border border-red-200 dark:border-red-500/30 shadow-2xs"
                                             >
-                                                <p className="text-xs font-semibold text-slate-900">Excluir este {file.category === 'CERTIFICATE' ? 'certificado' : 'material'}?</p>
+                                                <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100">Excluir este {file.category === 'CERTIFICATE' ? 'certificado' : 'material'}?</p>
                                                 <div className="flex items-center gap-2">
                                                     <button 
                                                         onClick={() => setConfirmDeletion(null)}
-                                                        className="h-7 px-3 rounded-lg border border-slate-200 text-slate-600 text-xs font-medium hover:bg-slate-50 transition-colors"
+                                                        className="h-7 px-3 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 text-xs font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors"
                                                     >
                                                         Cancelar
                                                     </button>
@@ -394,17 +394,17 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                 </div>
                             ))
                         ) : (
-                            <div className="py-10 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                            <div className="py-10 text-center bg-slate-50 dark:bg-zinc-950/60 rounded-xl border border-dashed border-slate-200 dark:border-zinc-800">
                                 {activeTab === 'certificates' ? (
                                     <>
-                                        <LucideAward className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                        <p className="text-xs font-medium text-slate-500">Nenhum certificado cadastrado para este aluno.</p>
-                                        <p className="text-[11px] text-slate-400 mt-0.5">Arraste um PDF ou imagem acima para emitir.</p>
+                                        <LucideAward className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Nenhum certificado cadastrado para este aluno.</p>
+                                        <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">Arraste um PDF ou imagem acima para emitir.</p>
                                     </>
                                 ) : (
                                     <>
-                                        <LucideFolder className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                                        <p className="text-xs font-medium text-slate-500">Nenhum material carregado para este aluno.</p>
+                                        <LucideFolder className="h-8 w-8 text-slate-300 dark:text-zinc-600 mx-auto mb-2" />
+                                        <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">Nenhum material carregado para este aluno.</p>
                                     </>
                                 )}
                             </div>
@@ -412,10 +412,10 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                     </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100 flex justify-end">
+                <div className="mt-5 pt-4 border-t border-slate-100 dark:border-zinc-800 flex justify-end">
                     <button 
                         onClick={onClose}
-                        className="h-9 px-4 rounded-xl border border-slate-200/80 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors"
+                        className="h-9 px-4 rounded-xl border border-slate-200/80 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 text-xs font-medium transition-colors"
                     >
                         Fechar
                     </button>
