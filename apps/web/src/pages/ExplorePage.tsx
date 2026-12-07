@@ -5,12 +5,24 @@ import { useCourseStore } from "../store/courseStore";
 import api from "../utils/api";
 import Skeleton from "../components/Skeleton";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export default function ExplorePage() {
+    const [searchParams, setSearchParams] = useSearchParams();
     const [categories, setCategories] = useState<any[]>([]);
     const [search, setSearch] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+    const selectedCategory = searchParams.get("category");
     const { courses, fetchCourses, isLoading } = useCourseStore();
+
+    const handleSelectCategory = (categoryId: string | null) => {
+        const next = new URLSearchParams(searchParams);
+        if (categoryId) {
+            next.set("category", categoryId);
+        } else {
+            next.delete("category");
+        }
+        setSearchParams(next, { replace: true });
+    };
 
     useEffect(() => {
         const loadData = async () => {
@@ -57,9 +69,9 @@ export default function ExplorePage() {
                 {/* Category Chips - Scrollable on Mobile */}
                 <div className="flex overflow-x-auto no-scrollbar gap-2 py-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap scroll-smooth items-center">
                     <button
-                        onClick={() => setSelectedCategory(null)}
+                        onClick={() => handleSelectCategory(null)}
                         className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border whitespace-nowrap active:scale-[0.98] ${
-                            selectedCategory === null
+                            !selectedCategory
                                 ? "bg-[#F19B0A] text-white border-[#F19B0A] shadow-xs"
                                 : "bg-white text-zinc-600 border-zinc-200/80 hover:border-zinc-300 hover:text-zinc-900 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700 dark:hover:text-zinc-50"
                         }`}
@@ -74,7 +86,7 @@ export default function ExplorePage() {
                         categories.map((cat) => (
                             <button
                                 key={cat.id}
-                                onClick={() => setSelectedCategory(cat.id)}
+                                onClick={() => handleSelectCategory(cat.id)}
                                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all border flex items-center gap-2 whitespace-nowrap active:scale-[0.98] ${
                                     selectedCategory === cat.id
                                         ? "bg-[#F19B0A] text-white border-[#F19B0A] shadow-xs"

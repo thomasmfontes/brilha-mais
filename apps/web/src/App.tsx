@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
@@ -26,6 +26,7 @@ import PrivacidadePage from "./pages/PrivacidadePage";
 import InstructorMeetings from "./pages/InstructorMeetings";
 import MeetingProjection from "./pages/MeetingProjection";
 import MeetingScanner from "./pages/MeetingScanner";
+import NotFoundPage from "./pages/NotFoundPage";
 import { AppLayout } from "./layouts/AppLayout";
 import { Toaster } from "sileo";
 import UpdateNotifier from "./components/UpdateNotifier";
@@ -132,7 +133,7 @@ function AppContent() {
                 <Route path="/repositorio/*" element={<RepositorioRedirect />} />
 
                 {/* Catch-all fallback */}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </BrowserRouter>
     );

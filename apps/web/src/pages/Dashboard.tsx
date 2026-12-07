@@ -211,8 +211,8 @@ export default function Dashboard() {
                     ) : Array.isArray(categories) && categories.length > 0 ? (
                         categories.map((cat, idx) => (
                             <Link
-                                key={idx}
-                                to="/explore"
+                                key={cat.id || idx}
+                                to={`/explore?category=${encodeURIComponent(cat.id)}`}
                                 className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 hover:border-amber-300 dark:hover:border-amber-500/40 hover:bg-amber-50/20 dark:hover:bg-amber-500/5 h-24 rounded-xl transition-all flex flex-col items-center justify-center gap-2.5 p-3 group shadow-2xs hover:shadow-xs active:scale-[0.98]"
                             >
                                 <div className="w-9 h-9 bg-zinc-50 border border-zinc-100 dark:bg-zinc-800/80 dark:border-zinc-700/60 rounded-lg flex items-center justify-center group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 group-hover:border-amber-200/60 dark:group-hover:border-amber-500/20 transition-colors shadow-2xs">
