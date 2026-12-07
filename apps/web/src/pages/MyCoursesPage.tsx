@@ -1,36 +1,33 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { LucideBookOpen, LucidePin, LucidePlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCourseStore } from "../store/courseStore";
 import { CourseCard } from "../components/CourseCard";
 import { PinnedList } from "../components/motion";
 import Skeleton from "../components/Skeleton";
-
-const PINNED_STORAGE_KEY = "brilha_pinned_courses";
+import toast from "../utils/toast";
 
 export default function MyCoursesPage() {
     const myCourses = useCourseStore(state => state.myCourses);
     const isLoading = useCourseStore(state => state.isMyCoursesLoading);
     const fetchMyCourses = useCourseStore(state => state.fetchMyCourses);
-    const [pinnedIds, setPinnedIds] = useState<string[]>(() => {
-        try {
-            const raw = localStorage.getItem(PINNED_STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
-        } catch {
-            return [];
-        }
-    });
+    const togglePinCourse = useCourseStore(state => state.togglePinCourse);
 
-    const togglePin = (courseId: string) => {
-        setPinnedIds((prev) => {
-            const next = prev.includes(courseId)
-                ? prev.filter((id) => id !== courseId)
-                : [...prev, courseId];
-            try {
-                localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(next));
-            } catch {}
-            return next;
-        });
+    const pinnedIds = myCourses
+        .filter((c) => c.isPinned)
+        .sort((a, b) => {
+            const tA = a.pinnedAt ? new Date(a.pinnedAt).getTime() : 0;
+            const tB = b.pinnedAt ? new Date(b.pinnedAt).getTime() : 0;
+            return tB - tA;
+        })
+        .map((c) => c.id);
+
+    const togglePin = async (courseId: string) => {
+        try {
+            await togglePinCourse(courseId);
+        } catch {
+            toast.error("Não foi possível atualizar o curso fixado.");
+        }
     };
 
     useEffect(() => {

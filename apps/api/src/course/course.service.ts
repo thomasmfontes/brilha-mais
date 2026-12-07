@@ -61,9 +61,14 @@ export class CourseService {
         ? interactedLessons[0].progress[0].updatedAt
         : undefined;
 
+    const userEnrollment = userId ? course.enrollments?.[0] : undefined;
+    const pinnedAt = userEnrollment?.pinnedAt ?? null;
+
     return {
       ...course,
       isEnrolled,
+      isPinned: Boolean(pinnedAt),
+      pinnedAt,
       instructor: course.instructor?.name || 'Instrutor',
       categoryName: course.category?.name || 'Geral',
       students: course._count?.enrollments || 0,
@@ -904,6 +909,35 @@ export class CourseService {
         completedAt: prog?.isCompleted ? prog.updatedAt : null,
       };
     });
+  }
+
+  async togglePinCourse(courseId: string, userId: string, pinned?: boolean) {
+    const enrollment = await this.prisma.enrollment.findUnique({
+      where: {
+        userId_courseId: { userId, courseId },
+      },
+      select: { id: true, pinnedAt: true },
+    });
+
+    if (!enrollment) {
+      throw new HttpException(
+        'Matrícula não encontrada para este curso',
+        HttpStatus.NOT_FOUND,
+      );
+    }
+
+    const nextPinned = pinned !== undefined ? pinned : !enrollment.pinnedAt;
+    const updated = await this.prisma.enrollment.update({
+      where: { id: enrollment.id },
+      data: { pinnedAt: nextPinned ? new Date() : null },
+      select: { courseId: true, pinnedAt: true },
+    });
+
+    return {
+      courseId: updated.courseId,
+      isPinned: Boolean(updated.pinnedAt),
+      pinnedAt: updated.pinnedAt,
+    };
   }
 
   async delete(id: string, actorId?: string) {

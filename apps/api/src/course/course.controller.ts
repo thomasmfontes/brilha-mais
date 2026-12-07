@@ -3,6 +3,7 @@ import {
   Get,
   Post,
   Put,
+  Patch,
   Delete,
   Body,
   Param,
@@ -124,6 +125,16 @@ export class CourseController {
       isAdmin && data.instructorId ? data.instructorId : req.user.id;
 
     return this.courseService.create({ ...data, instructorId, locationId });
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Patch(':id/pin')
+  togglePin(
+    @Param('id') id: string,
+    @Body() body: { pinned?: boolean },
+    @Req() req: any,
+  ) {
+    return this.courseService.togglePinCourse(id, req.user.id, body?.pinned);
   }
 
   @UseGuards(JwtAuthGuard)

@@ -59,6 +59,8 @@ export interface Course {
     lastLesson?: string;
     lastLessonId?: string;
     isEnrolled?: boolean;
+    isPinned?: boolean;
+    pinnedAt?: string | null;
     students?: string | number;
     status?: string;
     views?: string;
@@ -87,6 +89,7 @@ interface CourseStore {
     updateCourse: (id: string, course: Partial<Course>) => Promise<void>;
     removeCourse: (id: string) => Promise<void>;
     enrollInCourse: (id: string) => Promise<void>;
+    togglePinCourse: (courseId: string) => Promise<void>;
     toggleLessonCompletion: (lessonId: string, completed: boolean, quizAnswers?: Record<number, number>) => Promise<void>;
 }
 
@@ -176,6 +179,41 @@ export const useCourseStore = create<CourseStore>()(
                     get().fetchMyCourses(true);
                 } catch (error) {
                     console.error("Error enrolling:", error);
+                }
+            },
+            togglePinCourse: async (courseId) => {
+                const target =
+                    get().myCourses.find(c => c.id === courseId) ||
+                    get().courses.find(c => c.id === courseId);
+                const prevPinned = Boolean(target?.isPinned);
+                const prevPinnedAt = target?.pinnedAt ?? null;
+                const nextPinned = !prevPinned;
+                const optimisticPinnedAt = nextPinned ? new Date().toISOString() : null;
+
+                const applyPinState = (isPinned: boolean, pinnedAt: string | null) => {
+                    set(state => ({
+                        myCourses: state.myCourses.map(c =>
+                            c.id === courseId ? { ...c, isPinned, pinnedAt } : c
+                        ),
+                        courses: state.courses.map(c =>
+                            c.id === courseId ? { ...c, isPinned, pinnedAt } : c
+                        ),
+                    }));
+                };
+
+                // Optimistic update
+                applyPinState(nextPinned, optimisticPinnedAt);
+
+                try {
+                    const { data } = await api.patch(`/courses/${courseId}/pin`, {
+                        pinned: nextPinned,
+                    });
+                    applyPinState(Boolean(data?.isPinned), data?.pinnedAt ?? null);
+                } catch (error) {
+                    console.error("Error toggling course pin:", error);
+                    // Revert on error
+                    applyPinState(prevPinned, prevPinnedAt);
+                    throw error;
                 }
             },
             toggleLessonCompletion: async (lessonId, completed, quizAnswers) => {
