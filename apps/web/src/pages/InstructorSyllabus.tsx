@@ -186,6 +186,7 @@ export default function InstructorSyllabus() {
     const handleDiscardRef = useRef<() => void>(() => {});
     const isUnsavedToastOpenRef = useRef(false);
     const justReplacedToastRef = useRef(false);
+    const feedbackDismissTimerRef = useRef<number | null>(null);
     const isSavingRef = useRef(false);
 
     useEffect(() => {
@@ -219,6 +220,10 @@ export default function InstructorSyllabus() {
 
     useEffect(() => {
         return () => {
+            if (feedbackDismissTimerRef.current !== null) {
+                window.clearTimeout(feedbackDismissTimerRef.current);
+                feedbackDismissTimerRef.current = null;
+            }
             if (isUnsavedToastOpenRef.current) {
                 sileo.clear();
                 isUnsavedToastOpenRef.current = false;
@@ -652,7 +657,12 @@ export default function InstructorSyllabus() {
         isSavingRef.current = true;
         startTransition(() => setIsSaving(true));
         const snapshotToSave = JSON.stringify(localModules);
+        const savingToastId = `syllabus-saving-${Date.now()}`;
         isUnsavedToastOpenRef.current = false;
+        if (feedbackDismissTimerRef.current !== null) {
+            window.clearTimeout(feedbackDismissTimerRef.current);
+            feedbackDismissTimerRef.current = null;
+        }
         sileo.clear();
 
         try {
@@ -668,7 +678,7 @@ export default function InstructorSyllabus() {
                 }),
                 {
                     loading: {
-                        id: `syllabus-saving-${Date.now()}`,
+                        id: savingToastId,
                         title: "Salvando...",
                     } as SileoOptions,
                     success: { title: "Grade salva com sucesso!" },
@@ -680,6 +690,11 @@ export default function InstructorSyllabus() {
         } finally {
             isSavingRef.current = false;
             startTransition(() => setIsSaving(false));
+            // Fallback for iOS Safari / pointer-over-toast keeping sileo's hoverRef stuck true
+            feedbackDismissTimerRef.current = window.setTimeout(() => {
+                feedbackDismissTimerRef.current = null;
+                sileo.dismiss(savingToastId);
+            }, 4000);
         }
     };
     handleSaveRef.current = handleSave;

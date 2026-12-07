@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { sileo } from '../utils/toast';
-import { Sparkles } from 'lucide-react';
 
 /**
  * UpdateNotifier component
@@ -37,19 +36,77 @@ const UpdateNotifier = () => {
 
     useEffect(() => {
         if (needRefresh) {
-            const toastId = sileo.action({
+            let toastId = '';
+            const handleDismiss = () => {
+                setNeedRefresh(false);
+                if (toastId) sileo.dismiss(toastId);
+            };
+            const handleUpdate = () => {
+                updateServiceWorker(true);
+                setNeedRefresh(false);
+                if (toastId) sileo.dismiss(toastId);
+            };
+
+            toastId = sileo.warning({
                 title: 'Nova versão disponível',
-                description: 'Atualize para carregar o novo visual e melhorias da plataforma.',
+                description: (
+                    <div>
+                        <div className="flex items-center justify-between gap-3">
+                            <span className="text-xs text-zinc-300">
+                                Atualize para carregar as melhorias.
+                            </span>
+                            <span
+                                role="button"
+                                tabIndex={0}
+                                data-sileo-button="true"
+                                onPointerDown={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    handleDismiss();
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        handleDismiss();
+                                    }
+                                }}
+                                className="!mt-0 px-2.5 py-1 rounded-md bg-white/10 hover:bg-rose-500/20 text-zinc-200 hover:text-rose-300 border border-white/15 text-xs font-medium transition-colors cursor-pointer select-none shrink-0"
+                            >
+                                Depois
+                            </span>
+                        </div>
+                        <div className="mt-3">
+                            <span
+                                role="button"
+                                tabIndex={0}
+                                data-sileo-button="true"
+                                onPointerDown={(e) => e.stopPropagation()}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    handleUpdate();
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        handleUpdate();
+                                    }
+                                }}
+                                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer select-none"
+                            >
+                                <span>Atualizar agora</span>
+                            </span>
+                        </div>
+                    </div>
+                ),
                 duration: 86400000,
                 autopilot: { expand: 0, collapse: 86400000 },
-                icon: <Sparkles className="h-4 w-4 text-[#F19B0A]" />,
-                button: {
-                    title: 'Atualizar agora',
-                    onClick: () => {
-                        updateServiceWorker(true);
-                        setNeedRefresh(false);
-                        sileo.dismiss(toastId);
-                    },
+                styles: {
+                    title: '!text-amber-300',
+                    description: '!text-zinc-300',
                 },
             });
         }
