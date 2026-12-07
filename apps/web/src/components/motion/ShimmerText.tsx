@@ -15,7 +15,7 @@ export interface ShimmerTextProps {
 export function ShimmerText({
     children,
     className = "",
-    duration = 2.4,
+    duration = 2.0,
     baseColor = "#78350f",
     shimmerColor = "#f59e0b",
 }: ShimmerTextProps) {
@@ -29,17 +29,18 @@ export function ShimmerText({
         <motion.span
             className={`inline-block bg-clip-text text-transparent ${className}`}
             style={{
-                backgroundImage: `linear-gradient(110deg, ${baseColor} 35%, ${shimmerColor} 50%, ${baseColor} 65%)`,
-                backgroundSize: "220% 100%",
+                backgroundImage: `linear-gradient(110deg, ${baseColor} 0%, ${baseColor} 40%, ${shimmerColor} 50%, ${baseColor} 60%, ${baseColor} 100%)`,
+                backgroundSize: "260% 100%",
             }}
+            initial={{ backgroundPosition: "100% 0%" }}
             animate={{
-                backgroundPosition: ["120% 0%", "-120% 0%"],
+                backgroundPosition: ["100% 0%", "0% 0%"],
             }}
             transition={{
                 duration,
                 repeat: Infinity,
-                repeatDelay: 1.2,
-                ease: "linear",
+                repeatDelay: 1.4,
+                ease: "easeInOut",
             }}
         >
             {children}
