@@ -38,13 +38,13 @@ export default function NotFoundPage() {
 
             <Navbar />
 
-            <main className="bench-card-stage relative z-10 flex-1 flex flex-col items-center justify-center px-6 mt-20 py-8">
+            <main className="bench-card-stage relative z-10 flex-1 flex flex-col items-center justify-center px-6 mt-20 py-6 sm:py-8">
                 <div className="w-full max-w-xl mx-auto flex flex-col items-center text-center">
                     {/* 4 [Slingshot] 4 Composition */}
-                    <div className="relative flex items-center justify-center w-[360px] max-w-full h-[260px]">
+                    <div className="relative flex items-center justify-center w-[360px] max-w-full h-[156px] sm:h-[220px]">
                         <span
                             aria-hidden="true"
-                            className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 right-[calc(50%+46px)] text-[88px] sm:text-[98px] font-bold leading-none tracking-tighter text-zinc-900/90 dark:text-zinc-100/90 z-0"
+                            className="pointer-events-none select-none absolute top-1/2 translate-y-[calc(-50%-3px)] right-[calc(50%+46px)] text-[84px] sm:text-[98px] font-bold leading-none tracking-tighter text-zinc-900/90 dark:text-zinc-100/90 z-0"
                         >
                             4
                         </span>
@@ -55,13 +55,13 @@ export default function NotFoundPage() {
 
                         <span
                             aria-hidden="true"
-                            className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 left-[calc(50%+46px)] text-[88px] sm:text-[98px] font-bold leading-none tracking-tighter text-zinc-900/90 dark:text-zinc-100/90 z-0"
+                            className="pointer-events-none select-none absolute top-1/2 translate-y-[calc(-50%-3px)] left-[calc(50%+40px)] text-[84px] sm:text-[98px] font-bold leading-none tracking-tighter text-zinc-900/90 dark:text-zinc-100/90 z-0"
                         >
                             4
                         </span>
                     </div>
 
-                    <p className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mt-3 mb-5 select-none">
+                    <p className="relative z-20 text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mt-1 mb-4 sm:mt-2 sm:mb-5 select-none">
                         Puxe o zero e solte
                     </p>
 
@@ -95,7 +95,7 @@ export default function NotFoundPage() {
                             delay: shouldReduceMotion ? 0 : 0.12,
                             ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto"
+                        className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-xs sm:max-w-none sm:w-auto"
                     >
                         <Shine className="w-full sm:w-auto rounded-xl shadow-[0_12px_28px_-8px_rgba(241,155,10,0.5)]">
                             <Link
