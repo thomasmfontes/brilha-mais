@@ -4,7 +4,7 @@ import { Navbar } from "../components/Navbar";
 import { Link } from "react-router-dom";
 import api from "../utils/api";
 import logo from "../assets/logo.png";
-import { ShimmerText, Shine } from "../components/motion";
+import { ShimmerText, Shine, MorphingText } from "../components/motion";
 
 interface FeaturedForm {
     id: string;
@@ -47,8 +47,13 @@ export default function LandingPage() {
 
                     {/* Headline */}
                     <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-zinc-950 leading-[1.1] max-w-3xl">
-                        Sua jornada para o <br className="hidden sm:inline" />
-                        <span className="text-[#F19B0A]">próximo nível.</span>
+                        Sua jornada para <br className="hidden sm:inline" />
+                        <MorphingText
+                            text={["o próximo nível.", "novas conquistas.", "brilhar mais."]}
+                            loop
+                            holdDelay={2800}
+                            className="text-[#F19B0A]"
+                        />
                     </h1>
 
                     {/* Subtitle Description */}
