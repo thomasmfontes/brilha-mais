@@ -476,159 +476,183 @@ export class CourseService {
 
     if (modules) {
       const incomingModuleIds = modules.map((m: any) => m.id).filter(Boolean);
+      const existingLessonIds: string[] = [];
+      const existingLessonUpdates: Promise<any>[] = [];
+      const existingLessonQuizzes: { lessonId: string; quiz: any }[] = [];
+      const existingLessonMaterials: any[] = [];
+      const moduleLessonDeletePromises: Promise<any>[] = [];
+      const moduleUpdatePromises: Promise<any>[] = [];
 
-      // 1. Remover módulos que não estão no payload recebido
-      await this.prisma.module.deleteMany({
-        where: {
-          courseId: id,
-          id: { notIn: incomingModuleIds },
-        },
-      });
-
-      // 2. Iterar sobre os módulos recebidos
       for (let i = 0; i < modules.length; i++) {
         const mod = modules[i];
-        let moduleId = mod.id;
+        const lessons = mod.lessons || [];
 
-        if (moduleId) {
-          // Atualizar título e ordem do módulo existente
-          await this.prisma.module.update({
-            where: { id: moduleId },
-            data: { title: mod.title, order: i },
-          });
-        } else {
-          // Criar novo módulo
-          const newMod = await this.prisma.module.create({
-            data: {
-              title: mod.title,
-              order: i,
-              courseId: id,
-            },
-          });
-          moduleId = newMod.id;
+        if (mod.id) {
+          moduleUpdatePromises.push(
+            this.prisma.module.update({
+              where: { id: mod.id },
+              data: { title: mod.title, order: i },
+            }),
+          );
+
+          const incomingLessonIds = lessons
+            .map((l: any) => l.id)
+            .filter(Boolean);
+
+          moduleLessonDeletePromises.push(
+            this.prisma.lesson.deleteMany({
+              where: {
+                moduleId: mod.id,
+                id: { notIn: incomingLessonIds },
+              },
+            }),
+          );
         }
 
-        // 3. Reconciliar aulas dentro do módulo
-        const incomingLessonIds = (mod.lessons || [])
-          .map((l: any) => l.id)
-          .filter(Boolean);
-
-        // Remover aulas que foram excluídas deste módulo
-        await this.prisma.lesson.deleteMany({
-          where: {
-            moduleId: moduleId,
-            id: { notIn: incomingLessonIds },
-          },
-        });
-
-        for (let lIdx = 0; lIdx < (mod.lessons || []).length; lIdx++) {
-          const less = mod.lessons[lIdx];
-          const lessonData: any = {
-            title: less.title,
-            contentType: less.contentType || 'VIDEO',
-            content: less.content,
-            videoUrl: less.youtubeId
-              ? `https://youtube.com/watch?v=${less.youtubeId}`
-              : less.videoUrl,
-            pdfUrl: less.pdfUrl,
-            duration: typeof less.duration === 'number' ? less.duration : 0,
-            description: less.description,
-            deadline: less.deadline ? new Date(less.deadline) : null,
-            order: lIdx,
-            allowSeeking: !!less.allowSeeking,
-            allowPdfDownload: less.allowPdfDownload !== false,
-          };
-
+        for (let lIdx = 0; lIdx < lessons.length; lIdx++) {
+          const less = lessons[lIdx];
           if (less.id) {
-            // Atualizar aula existente
-            await this.prisma.lesson.update({
-              where: { id: less.id },
-              data: lessonData,
-            });
-
-            // Atualizar Quiz e Materiais da aula existente (estratégia de substituir para simplificar)
-            await this.prisma.quiz.deleteMany({ where: { lessonId: less.id } });
-            await this.prisma.material.deleteMany({
-              where: { lessonId: less.id },
-            });
+            existingLessonIds.push(less.id);
+            existingLessonUpdates.push(
+              this.prisma.lesson.update({
+                where: { id: less.id },
+                data: this.buildLessonData(less, lIdx),
+              }),
+            );
 
             if (less.quiz) {
-              await this.prisma.quiz.create({
-                data: {
-                  title: less.quiz.title || 'Mini Teste',
-                  description: less.quiz.description,
-                  lessonId: less.id,
-                  questions: {
-                    create: (less.quiz.questions || []).map(
-                      (q: any, qIdx: number) => ({
-                        text: q.text,
-                        explanation: q.explanation || null,
-                        order: qIdx,
-                        options: {
-                          create: (q.options || []).map((o: any) => ({
-                            text: o.text,
-                            isCorrect: o.isCorrect,
-                          })),
-                        },
-                      }),
-                    ),
-                  },
-                },
+              existingLessonQuizzes.push({
+                lessonId: less.id,
+                quiz: less.quiz,
               });
             }
 
             if (less.materials && less.materials.length > 0) {
-              await this.prisma.material.createMany({
-                data: less.materials.map((m: any) => ({
+              for (const m of less.materials) {
+                existingLessonMaterials.push({
                   name: m.name,
                   url: m.url,
                   type: m.type,
                   size: m.size || '0',
                   lessonId: less.id,
-                })),
-              });
+                });
+              }
             }
-          } else {
-            // Criar nova aula (com quiz e materiais aninhados)
-            await this.prisma.lesson.create({
-              data: {
-                ...lessonData,
-                moduleId: moduleId,
-                quizzes: less.quiz
-                  ? {
-                      create: {
-                        title: less.quiz.title || 'Mini Teste',
-                        description: less.quiz.description,
-                        questions: {
-                          create: (less.quiz.questions || []).map(
-                            (q: any, qIdx: number) => ({
-                              text: q.text,
-                              explanation: q.explanation || null,
-                              order: qIdx,
-                              options: {
-                                create: (q.options || []).map((o: any) => ({
-                                  text: o.text,
-                                  isCorrect: o.isCorrect,
-                                })),
-                              },
-                            }),
-                          ),
-                        },
-                      },
-                    }
-                  : undefined,
-                materials: {
-                  create: (less.materials || []).map((m: any) => ({
-                    name: m.name,
-                    url: m.url,
-                    type: m.type,
-                    size: m.size || '0',
-                  })),
-                },
-              },
-            });
           }
         }
+      }
+
+      // 1. Remover módulos/aulas excluídos, limpar quizzes/materiais antigos e atualizar módulos/aulas existentes em paralelo
+      const phaseB: Promise<any>[] = [
+        this.prisma.module.deleteMany({
+          where: {
+            courseId: id,
+            id: { notIn: incomingModuleIds },
+          },
+        }),
+        ...moduleUpdatePromises,
+        ...moduleLessonDeletePromises,
+        ...existingLessonUpdates,
+      ];
+
+      if (existingLessonIds.length > 0) {
+        phaseB.push(
+          this.prisma.quiz.deleteMany({
+            where: { lessonId: { in: existingLessonIds } },
+          }),
+          this.prisma.material.deleteMany({
+            where: { lessonId: { in: existingLessonIds } },
+          }),
+        );
+      }
+
+      await Promise.all(phaseB);
+
+      // 2. Criar novos módulos em paralelo para obter seus IDs (após module.deleteMany)
+      const resolvedModuleIds = new Array<string>(modules.length);
+      const moduleCreateEntries: { index: number; promise: Promise<any> }[] =
+        [];
+
+      for (let i = 0; i < modules.length; i++) {
+        const mod = modules[i];
+        if (mod.id) {
+          resolvedModuleIds[i] = mod.id;
+        } else {
+          moduleCreateEntries.push({
+            index: i,
+            promise: this.prisma.module.create({
+              data: {
+                title: mod.title,
+                order: i,
+                courseId: id,
+              },
+            }),
+          });
+        }
+      }
+
+      if (moduleCreateEntries.length > 0) {
+        const createdModules = await Promise.all(
+          moduleCreateEntries.map((entry) => entry.promise),
+        );
+        createdModules.forEach((newMod, idx) => {
+          resolvedModuleIds[moduleCreateEntries[idx].index] = newMod.id;
+        });
+      }
+
+      // 3. Criar novos quizzes/materiais de aulas existentes e criar novas aulas em paralelo
+      const phaseD: Promise<any>[] = [];
+
+      if (existingLessonMaterials.length > 0) {
+        phaseD.push(
+          this.prisma.material.createMany({
+            data: existingLessonMaterials,
+          }),
+        );
+      }
+
+      for (const { lessonId, quiz } of existingLessonQuizzes) {
+        phaseD.push(
+          this.prisma.quiz.create({
+            data: {
+              ...this.buildQuizCreateData(quiz),
+              lessonId,
+            },
+          }),
+        );
+      }
+
+      for (let i = 0; i < modules.length; i++) {
+        const moduleId = resolvedModuleIds[i];
+        const lessons = modules[i].lessons || [];
+        for (let lIdx = 0; lIdx < lessons.length; lIdx++) {
+          const less = lessons[lIdx];
+          if (!less.id) {
+            phaseD.push(
+              this.prisma.lesson.create({
+                data: {
+                  ...this.buildLessonData(less, lIdx),
+                  moduleId,
+                  quizzes: less.quiz
+                    ? { create: this.buildQuizCreateData(less.quiz) }
+                    : undefined,
+                  materials: {
+                    create: (less.materials || []).map((m: any) => ({
+                      name: m.name,
+                      url: m.url,
+                      type: m.type,
+                      size: m.size || '0',
+                    })),
+                  },
+                },
+              }),
+            );
+          }
+        }
+      }
+
+      if (phaseD.length > 0) {
+        await Promise.all(phaseD);
       }
     }
 
@@ -639,6 +663,44 @@ export class CourseService {
       actorId,
     );
     return this.findOne(id);
+  }
+
+  private buildLessonData(less: any, order: number) {
+    return {
+      title: less.title,
+      contentType: less.contentType || 'VIDEO',
+      content: less.content,
+      videoUrl: less.youtubeId
+        ? `https://youtube.com/watch?v=${less.youtubeId}`
+        : less.videoUrl,
+      pdfUrl: less.pdfUrl,
+      duration: typeof less.duration === 'number' ? less.duration : 0,
+      description: less.description,
+      deadline: less.deadline ? new Date(less.deadline) : null,
+      order,
+      allowSeeking: !!less.allowSeeking,
+      allowPdfDownload: less.allowPdfDownload !== false,
+    };
+  }
+
+  private buildQuizCreateData(quiz: any) {
+    return {
+      title: quiz.title || 'Mini Teste',
+      description: quiz.description,
+      questions: {
+        create: (quiz.questions || []).map((q: any, qIdx: number) => ({
+          text: q.text,
+          explanation: q.explanation || null,
+          order: qIdx,
+          options: {
+            create: (q.options || []).map((o: any) => ({
+              text: o.text,
+              isCorrect: o.isCorrect,
+            })),
+          },
+        })),
+      },
+    };
   }
 
   async getCourseStudentProgress(

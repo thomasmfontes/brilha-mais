@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "
 import { jwtDecode } from "jwt-decode";
 import api from "../utils/api";
 import { compressImage } from "@/utils/image";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { PortalModal } from "../components/PortalModal";
 import { ConfirmModal } from "../components/ConfirmModal";

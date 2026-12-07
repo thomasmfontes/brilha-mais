@@ -4,6 +4,7 @@ import { Navbar } from "../components/Navbar";
 import { Link } from "react-router-dom";
 import api from "../utils/api";
 import logo from "../assets/logo.png";
+import { ShimmerText, Shine } from "../components/motion";
 
 interface FeaturedForm {
     id: string;
@@ -39,7 +40,9 @@ export default function LandingPage() {
                     {/* Status Pill */}
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-900 text-xs font-medium mb-8 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#F19B0A]" />
-                        <span>Plataforma aberta ao público</span>
+                        <ShimmerText baseColor="#78350f" shimmerColor="#f59e0b">
+                            Plataforma aberta ao público
+                        </ShimmerText>
                     </div>
 
                     {/* Headline */}
@@ -55,14 +58,16 @@ export default function LandingPage() {
 
                     {/* Action Button */}
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
-                        <Link
-                            id="btn-hero-cta"
-                            to="/login"
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-[#F19B0A] hover:bg-[#D98B08] active:scale-[0.98] transition-all shadow-2xs"
-                        >
-                            <span>Começar agora</span>
-                            <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <Shine className="w-full sm:w-auto rounded-xl">
+                            <Link
+                                id="btn-hero-cta"
+                                to="/login"
+                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl text-sm sm:text-base font-semibold text-white bg-[#F19B0A] hover:bg-[#D98B08] active:scale-[0.98] transition-all shadow-2xs"
+                            >
+                                <span>Começar agora</span>
+                                <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </Shine>
 
                         {featuredForm && (
                             <Link

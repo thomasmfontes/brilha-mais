@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../utils/api";
 import { LucideChevronLeft, LucidePlus, LucideQrCode, LucideCheckCircle2, LucideXCircle, LucideUsers, LucideLoader2, LucidePencil, LucideTrash2, LucideX, LucideAlertCircle } from "lucide-react";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";
 import { PortalModal } from "../components/PortalModal";
@@ -162,7 +162,7 @@ export default function InstructorMeetings() {
 
     if (isLoading) {
         return (
-            <div className="max-w-6xl mx-auto space-y-6 pb-20">
+            <div className="space-y-6 pb-20">
                 {/* Header Skeleton */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -214,7 +214,7 @@ export default function InstructorMeetings() {
     }
 
     return (
-        <div className="max-w-6xl mx-auto space-y-6 pb-20">
+        <div className="space-y-6 pb-20">
             {/* Header & Breadcrumb */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">

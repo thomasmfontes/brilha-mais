@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { jwtDecode } from "jwt-decode";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import { BottomNavigation, PageTransition } from "../components/motion";
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import logo from "../assets/logo.png";
 import icon from "../assets/icon.png";
@@ -31,7 +32,7 @@ import { WelcomeVideoModal } from "../components/WelcomeVideoModal";
 import { LocationPickerModal } from "../components/LocationPickerModal";
 import SettingsModal from "../components/SettingsModal";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 
 const menuItems = [
     { icon: <LucideLayoutDashboard className="h-5 w-5" />, label: "Dashboard", path: "/dashboard" },
@@ -621,13 +622,16 @@ export function AppLayout() {
                 {/* Scrollable Page Content */}
                 <main ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden relative custom-scrollbar">
                     {location.pathname.startsWith('/course/') ? (
-                        <div className="w-full">
+                        <PageTransition routeKey={location.pathname} className="w-full">
                             <Outlet />
-                        </div>
+                        </PageTransition>
                     ) : (
-                        <div className="px-5 py-6 md:p-10 max-w-7xl mx-auto w-full pb-32 md:pb-10">
+                        <PageTransition
+                            routeKey={location.pathname}
+                            className="px-5 py-6 md:p-10 max-w-7xl mx-auto w-full pb-32 md:pb-10"
+                        >
                             <Outlet />
-                        </div>
+                        </PageTransition>
                     )}
                 </main>
 
@@ -795,7 +799,12 @@ export function AppLayout() {
             </div>
 
             {/* Mobile Bottom Nav */}
-            <nav className="md:hidden fixed bottom-5 left-5 right-5 z-[100]" style={{ isolation: 'isolate' }}>
+            <BottomNavigation
+                scrollContainerRef={scrollRef}
+                resetKey={location.pathname}
+                className="md:hidden fixed bottom-5 left-5 right-5 z-[100]"
+                style={{ isolation: 'isolate' }}
+            >
                 <LayoutGroup id="mobile-pill">
                     <div className="bg-slate-900/90 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl shadow-slate-950/20 px-2 py-1.5 max-w-sm mx-auto flex items-center justify-between relative overflow-hidden">
                         {menuItems.map((item) => {
@@ -825,7 +834,7 @@ export function AppLayout() {
                         })}
                     </div>
                 </LayoutGroup>
-            </nav>
+            </BottomNavigation>
 
             <WelcomeVideoModal
                 isOpen={isWelcomeVideoOpen}

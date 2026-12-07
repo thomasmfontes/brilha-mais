@@ -22,7 +22,7 @@ import {
     XCircle,
     RotateCcw,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 import api from '../utils/api';
 import {
     FormModel,

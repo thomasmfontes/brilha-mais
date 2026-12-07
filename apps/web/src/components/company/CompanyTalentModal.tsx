@@ -25,7 +25,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import api from "../../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../../utils/toast";
 import LoadingSpinner from "../LoadingSpinner";
 import { PortalModal } from "../PortalModal";
 import { ConfirmModal } from "../ConfirmModal";

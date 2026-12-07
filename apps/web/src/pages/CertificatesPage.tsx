@@ -4,7 +4,7 @@ import { LucideDownload, LucideAward, LucideEye, LucideLoader2, LucideX, LucideC
 import Skeleton from "../components/Skeleton";
 import { PortalModal } from "../components/PortalModal";
 import api from "../utils/api";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';

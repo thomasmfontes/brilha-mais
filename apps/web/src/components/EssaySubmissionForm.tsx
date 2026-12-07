@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { LucideFileText, LucideCheck, LucideDownload, LucideX, LucideZap, LucideChevronRight, LucideRefreshCw, LucidePaperclip, LucideClock } from "lucide-react";
 import LoadingSpinner from "./LoadingSpinner";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
+import { ShimmerText } from "./motion";
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -307,7 +308,12 @@ export default function EssaySubmissionForm({ lesson, mySubmission, isLoading, o
                                     className="w-full h-10 border border-dashed border-slate-300 hover:border-slate-400 rounded-lg flex items-center justify-center gap-2 text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     {isUploading ? (
-                                        <><LoadingSpinner size="xs" variant="primary" /> <span className="text-xs">Enviando {uploadProgress}%</span></>
+                                        <>
+                                            <LoadingSpinner size="xs" variant="primary" />
+                                            <ShimmerText baseColor="#475569" shimmerColor="#f59e0b" className="text-xs">
+                                                Enviando {uploadProgress}%
+                                            </ShimmerText>
+                                        </>
                                     ) : (
                                         <><LucidePaperclip className="h-3.5 w-3.5 text-slate-500" /> <span>Anexar arquivo complementar</span></>
                                     )}
@@ -327,7 +333,12 @@ export default function EssaySubmissionForm({ lesson, mySubmission, isLoading, o
                             }`}
                         >
                             {isSubmitting ? (
-                                <><LoadingSpinner size="xs" variant="white" /> Enviando...</>
+                                <>
+                                    <LoadingSpinner size="xs" variant="white" />
+                                    <ShimmerText baseColor="#94a3b8" shimmerColor="#f59e0b">
+                                        Enviando...
+                                    </ShimmerText>
+                                </>
                             ) : (
                                 <>
                                     <LucideZap className="h-3.5 w-3.5" /> 

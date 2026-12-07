@@ -27,7 +27,7 @@ import InstructorMeetings from "./pages/InstructorMeetings";
 import MeetingProjection from "./pages/MeetingProjection";
 import MeetingScanner from "./pages/MeetingScanner";
 import { AppLayout } from "./layouts/AppLayout";
-import { Toaster } from "react-hot-toast";
+import { Toaster } from "sileo";
 import UpdateNotifier from "./components/UpdateNotifier";
 import logo from "./assets/logo.png";
 
@@ -74,25 +74,11 @@ function App() {
 
     return (
         <BrowserRouter>
-            <Toaster 
-                position={isMobile ? "top-center" : "bottom-right"} 
-                containerStyle={{
-                    bottom: isMobile ? 120 : 40,
-                    top: isMobile ? 75 : 'auto',
-                    zIndex: 999999,
-                }}
-                toastOptions={{
-                    duration: 4000,
-                    style: {
-                        background: '#ffffff',
-                        color: '#09090b',
-                        fontSize: '0.875rem',
-                        fontWeight: 500,
-                        borderRadius: '0.875rem',
-                        border: '1px solid rgba(228, 228, 231, 0.9)',
-                        boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-                    },
-                }} 
+            <Toaster
+                theme="light"
+                position={isMobile ? "top-center" : "bottom-right"}
+                offset={isMobile ? { top: 75 } : { bottom: 32, right: 24 }}
+                options={{ duration: 4000, roundness: 16 }}
             />
             <UpdateNotifier />
             <Routes>

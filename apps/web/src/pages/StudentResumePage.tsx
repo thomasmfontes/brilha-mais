@@ -14,7 +14,7 @@ import {
     LucideChevronDown
 } from 'lucide-react';
 import api from '../utils/api';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 import Skeleton from '../components/Skeleton';
 import { formatPhoneMask } from '../utils/formatters';
 

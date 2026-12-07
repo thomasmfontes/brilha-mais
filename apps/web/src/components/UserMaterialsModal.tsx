@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LucideFolder, LucideUpload, LucideTrash2, LucideFileText, LucideDownload, LucideX, LucideLoader2, LucideAward, LucideGraduationCap } from 'lucide-react';
 import { PortalModal } from './PortalModal';
 import api from '../utils/api';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 
 interface Material {
     id: string;

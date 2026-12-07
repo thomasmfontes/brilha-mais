@@ -9,7 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import api from "../../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../../utils/toast";
 import { PortalModal } from "../PortalModal";
 import LoadingSpinner from "../LoadingSpinner";
 import Tooltip from "../Tooltip";

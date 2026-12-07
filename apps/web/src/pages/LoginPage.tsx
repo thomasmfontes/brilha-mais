@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import api from "../utils/api";
 import { startAuthentication } from "@simplewebauthn/browser";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
 

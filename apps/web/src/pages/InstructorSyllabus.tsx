@@ -1,10 +1,10 @@
-import { LucideChevronLeft, LucidePlus, LucideTrash2, LucidePlay, LucideLock, LucideUnlock, LucideSave, LucideFileText, LucideDownload, LucideGlobe, LucideFileJson, LucideUploadCloud, LucideX, LucideCheck, LucideHelpCircle, LucideZap } from "lucide-react";
+import { LucideChevronLeft, LucideChevronDown, LucidePlus, LucideTrash2, LucidePlay, LucideLock, LucideUnlock, LucideSave, LucideFileText, LucideDownload, LucideGlobe, LucideFileJson, LucideUploadCloud, LucideX, LucideCheck, LucideHelpCircle, LucideZap } from "lucide-react";
 import axios from "axios";
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, startTransition } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import { getYoutubeId } from "../utils/youtube";
-import toast from "react-hot-toast";
+import toast, { sileo } from "../utils/toast";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { ConfirmModal } from "../components/ConfirmModal";
 import Skeleton from "../components/Skeleton";
@@ -60,6 +60,70 @@ interface DraftModule {
     lessons: DraftLesson[];
 }
 
+interface UnsavedToastDescriptionProps {
+    onDiscard: () => void;
+    onSave: () => void;
+}
+
+function UnsavedToastDescription({
+    onDiscard,
+    onSave,
+}: UnsavedToastDescriptionProps) {
+    return (
+        <div>
+            <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-zinc-300">
+                    Salve para aplicar na grade.
+                </span>
+                <span
+                    role="button"
+                    tabIndex={0}
+                    data-sileo-button="true"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onDiscard();
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onDiscard();
+                        }
+                    }}
+                    className="!mt-0 px-2.5 py-1 rounded-md bg-white/10 hover:bg-rose-500/20 text-zinc-200 hover:text-rose-300 border border-white/15 text-xs font-medium transition-colors cursor-pointer select-none shrink-0"
+                >
+                    Descartar
+                </span>
+            </div>
+            <div className="mt-3">
+                <span
+                    role="button"
+                    tabIndex={0}
+                    data-sileo-button="true"
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onSave();
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            onSave();
+                        }
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition-colors cursor-pointer select-none"
+                >
+                    <span>Salvar alterações</span>
+                </span>
+            </div>
+        </div>
+    );
+}
+
 export default function InstructorSyllabus() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -67,6 +131,8 @@ export default function InstructorSyllabus() {
     // Local state for course and modules
     const [courseTitle, setCourseTitle] = useState("");
     const [localModules, setLocalModules] = useState<DraftModule[]>([]);
+    const [savedSnapshot, setSavedSnapshot] = useState<string>("");
+    const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({});
     const [jumpIndices, setJumpIndices] = useState<Record<string, string>>({});
     const [isSaving, setIsSaving] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
@@ -87,16 +153,105 @@ export default function InstructorSyllabus() {
     });
 
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const moduleKeyMapRef = useRef(new WeakMap<DraftModule, string>());
+    const moduleKeyCounterRef = useRef(0);
+
+    const getModuleKey = (mod: DraftModule) => {
+        let key = moduleKeyMapRef.current.get(mod);
+        if (!key) {
+            key = mod.id || `mod-${++moduleKeyCounterRef.current}`;
+            moduleKeyMapRef.current.set(mod, key);
+        }
+        return key;
+    };
+
+    const hasUnsavedChanges = !isLoading && savedSnapshot !== "" && JSON.stringify(localModules) !== savedSnapshot;
 
     useEffect(() => {
         if (id) fetchCourse();
     }, [id]);
 
+    useEffect(() => {
+        if (!hasUnsavedChanges) return;
+        const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+            e.preventDefault();
+            e.returnValue = "";
+        };
+        window.addEventListener("beforeunload", handleBeforeUnload);
+        return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    }, [hasUnsavedChanges]);
+
+    const handleSaveRef = useRef<() => Promise<void>>(async () => {});
+    const handleDiscardRef = useRef<() => void>(() => {});
+    const isUnsavedToastOpenRef = useRef(false);
+    const justReplacedToastRef = useRef(false);
+    const isSavingRef = useRef(false);
+
+    useEffect(() => {
+        if (hasUnsavedChanges) {
+            if (!isUnsavedToastOpenRef.current) {
+                justReplacedToastRef.current = false;
+                sileo.warning({
+                    title: "Alterações não salvas",
+                    description: (
+                        <UnsavedToastDescription
+                            onDiscard={() => handleDiscardRef.current()}
+                            onSave={() => handleSaveRef.current()}
+                        />
+                    ),
+                    duration: 86400000,
+                    autopilot: { expand: 0, collapse: 86400000 },
+                    styles: {
+                        title: "!text-amber-300",
+                        description: "!text-zinc-300",
+                    },
+                });
+                isUnsavedToastOpenRef.current = true;
+            }
+        } else if (justReplacedToastRef.current) {
+            justReplacedToastRef.current = false;
+        } else if (isUnsavedToastOpenRef.current) {
+            sileo.clear();
+            isUnsavedToastOpenRef.current = false;
+        }
+    }, [hasUnsavedChanges]);
+
+    useEffect(() => {
+        return () => {
+            if (isUnsavedToastOpenRef.current) {
+                sileo.clear();
+                isUnsavedToastOpenRef.current = false;
+            }
+        };
+    }, []);
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+                if (hasUnsavedChanges && !isSaving && !isSavingRef.current) {
+                    e.preventDefault();
+                    handleSaveRef.current();
+                }
+            }
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [hasUnsavedChanges, isSaving]);
+
     const fetchCourse = async () => {
         try {
             const response = await api.get(`/courses/${id}`);
             setCourseTitle(response.data.title);
-            setLocalModules(response.data.modules || []);
+            const modules: DraftModule[] = response.data.modules || [];
+            setLocalModules(modules);
+            setSavedSnapshot(JSON.stringify(modules));
+
+            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+            const initialExpanded: Record<string, boolean> = {};
+            modules.forEach((mod, idx) => {
+                initialExpanded[getModuleKey(mod)] = isMobile ? idx === 0 : true;
+            });
+            setExpandedModules(initialExpanded);
         } catch (error) {
             console.error("Error fetching course:", error);
             toast.error("Erro ao carregar curso.");
@@ -107,8 +262,8 @@ export default function InstructorSyllabus() {
     };
 
     if (isLoading) return (
-        <div className="max-w-4xl mx-auto space-y-6 pb-24 px-4 md:px-0">
-            <div className="flex justify-between items-center pt-6">
+        <div className="space-y-6 pb-24">
+            <div className="flex justify-between items-center">
                 <div className="flex items-center gap-4">
                     <Skeleton className="h-10 w-10" variant="rounded" />
                     <div className="space-y-1.5">
@@ -132,16 +287,23 @@ export default function InstructorSyllabus() {
         </div>
     );
     if (!courseTitle) return (
-        <div className="max-w-4xl mx-auto p-12 text-center text-sm font-medium text-slate-500">
+        <div className="p-12 text-center text-sm font-medium text-slate-500">
             Curso não encontrado
         </div>
     );
 
+    const toggleModule = (moduleKey: string) => {
+        setExpandedModules(prev => ({
+            ...prev,
+            [moduleKey]: !prev[moduleKey]
+        }));
+    };
+
     const addModule = () => {
-        setLocalModules([
-            ...localModules,
-            { title: "Novo Módulo", lessons: [] }
-        ]);
+        const newModule: DraftModule = { title: "Novo Módulo", lessons: [] };
+        const key = getModuleKey(newModule);
+        setLocalModules(prev => [...prev, newModule]);
+        setExpandedModules(prev => ({ ...prev, [key]: true }));
     };
 
     const removeModule = (mIdx: number) => {
@@ -150,7 +312,16 @@ export default function InstructorSyllabus() {
             title: "Remover Módulo?",
             description: "Isso apagará o módulo e todas as aulas contidas nele. Esta ação não pode ser desfeita.",
             onConfirm: () => {
-                setLocalModules(localModules.filter((_, i) => i !== mIdx));
+                const target = localModules[mIdx];
+                const removedKey = target ? getModuleKey(target) : null;
+                setLocalModules(prev => prev.filter((_, i) => i !== mIdx));
+                if (removedKey) {
+                    setExpandedModules(prev => {
+                        const next = { ...prev };
+                        delete next[removedKey];
+                        return next;
+                    });
+                }
                 setConfirmModal(prev => ({ ...prev, isOpen: false }));
             }
         });
@@ -476,20 +647,66 @@ export default function InstructorSyllabus() {
     };
 
     const handleSave = async () => {
-        if (!id) return;
-        setIsSaving(true);
+        if (!id || isSavingRef.current) return;
+        isSavingRef.current = true;
+        startTransition(() => setIsSaving(true));
+        const snapshotToSave = JSON.stringify(localModules);
+        isUnsavedToastOpenRef.current = false;
         try {
-            await api.put(`/courses/${id}`, {
-                modules: localModules
-            });
-            toast.success("Grade salva com sucesso!");
+            await sileo.promise(
+                api.put(`/courses/${id}`, {
+                    modules: localModules
+                }).then((res) => {
+                    justReplacedToastRef.current = true;
+                    startTransition(() => {
+                        setSavedSnapshot(snapshotToSave);
+                    });
+                    return res;
+                }),
+                {
+                    loading: { title: "Salvando..." },
+                    success: { title: "Grade salva com sucesso!" },
+                    error: { title: "Erro ao salvar grade." },
+                }
+            );
         } catch (error) {
             console.error("Error saving syllabus:", error);
-            toast.error("Erro ao salvar grade.");
         } finally {
-            setIsSaving(false);
+            isSavingRef.current = false;
+            startTransition(() => setIsSaving(false));
         }
     };
+    handleSaveRef.current = handleSave;
+
+    const handleDiscard = () => {
+        if (!savedSnapshot) return;
+        try {
+            const parsed: DraftModule[] = JSON.parse(savedSnapshot);
+            const prevExpandedById = new Map<string, boolean>();
+            localModules.forEach((mod) => {
+                if (mod.id) prevExpandedById.set(mod.id, !!expandedModules[getModuleKey(mod)]);
+            });
+            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+            const nextExpanded: Record<string, boolean> = {};
+            parsed.forEach((mod, idx) => {
+                const key = getModuleKey(mod);
+                nextExpanded[key] = mod.id && prevExpandedById.has(mod.id)
+                    ? prevExpandedById.get(mod.id)!
+                    : (isMobile ? idx === 0 : true);
+            });
+            justReplacedToastRef.current = true;
+            isUnsavedToastOpenRef.current = false;
+            toast.success("Alterações descartadas.");
+            startTransition(() => {
+                setLocalModules(parsed);
+                setJumpIndices({});
+                setExpandedModules(nextExpanded);
+            });
+        } catch (error) {
+            console.error("Error discarding changes:", error);
+        }
+    };
+    handleDiscardRef.current = handleDiscard;
 
     const getMaterialIcon = (type: string) => {
         switch (type) {
@@ -501,9 +718,9 @@ export default function InstructorSyllabus() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto space-y-6 pb-24 px-4 md:px-0">
+        <div className="space-y-6 pb-24">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                     <Link
                         to="/instructor"
@@ -541,48 +758,84 @@ export default function InstructorSyllabus() {
 
             {/* Syllabus Editor */}
             <div className="space-y-6">
-                {localModules.map((module, mIdx) => (
-                    <div key={mIdx} className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
+                {localModules.map((module, mIdx) => {
+                    const moduleKey = getModuleKey(module);
+                    const isExpanded = !!expandedModules[moduleKey];
+
+                    return (
+                    <div key={moduleKey} className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
                         {/* Module Header */}
-                        <div className="px-5 py-4 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-3 flex-1 min-w-0">
-                                <div className="flex items-center gap-1.5 shrink-0">
-                                    <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1 border border-slate-200 text-xs text-slate-600 shadow-2xs focus-within:border-slate-400 focus-within:ring-1 focus-within:ring-slate-400/20 transition-all">
-                                        <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider select-none">Módulo</span>
-                                        <input
-                                            type="number"
-                                            className="w-7 bg-transparent text-center font-bold text-xs text-slate-800 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                                            value={jumpIndices[`m-${mIdx}`] !== undefined ? jumpIndices[`m-${mIdx}`] : String(mIdx + 1).padStart(2, '0')}
-                                            onChange={(e) => setJumpIndices(prev => ({ ...prev, [`m-${mIdx}`]: e.target.value }))}
-                                            onKeyDown={(e) => e.key === 'Enter' && jumpModule(mIdx)}
-                                        />
-                                    </div>
-                                    {jumpIndices[`m-${mIdx}`] !== undefined && parseInt(jumpIndices[`m-${mIdx}`]) !== (mIdx + 1) && (
-                                        <button
-                                            onClick={() => jumpModule(mIdx)}
-                                            className="h-7 w-7 rounded-lg bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center transition-colors shadow-2xs"
-                                            title="Confirmar nova ordem"
-                                        >
-                                            <LucideCheck className="h-3.5 w-3.5" />
-                                        </button>
-                                    )}
+                        <div
+                            onClick={() => toggleModule(moduleKey)}
+                            className={`px-4 sm:px-5 py-3.5 sm:py-4 ${isExpanded ? "border-b border-slate-200/80" : ""} bg-slate-50/70 flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-2.5 sm:gap-3 cursor-pointer select-none`}
+                        >
+                            <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
+                                <div className="flex items-center gap-1.5 bg-white rounded-lg px-2.5 py-1 border border-slate-200 text-xs text-slate-600 shadow-2xs focus-within:border-slate-400 focus-within:ring-1 focus-within:ring-slate-400/20 transition-all">
+                                    <span className="text-[11px] font-medium text-slate-400 uppercase tracking-wider select-none">Módulo</span>
+                                    <input
+                                        type="number"
+                                        className="w-7 bg-transparent text-center font-bold text-xs text-slate-800 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                        value={jumpIndices[`m-${mIdx}`] !== undefined ? jumpIndices[`m-${mIdx}`] : String(mIdx + 1).padStart(2, '0')}
+                                        onChange={(e) => setJumpIndices(prev => ({ ...prev, [`m-${mIdx}`]: e.target.value }))}
+                                        onKeyDown={(e) => e.key === 'Enter' && jumpModule(mIdx)}
+                                    />
                                 </div>
-                                <input
-                                    className="bg-transparent text-base font-semibold text-slate-900 outline-none focus:text-slate-900 placeholder:text-slate-400 transition-colors w-full"
-                                    value={module.title}
-                                    onChange={(e) => updateModuleTitle(mIdx, e.target.value)}
-                                    placeholder="Nome do módulo"
-                                />
+                                {jumpIndices[`m-${mIdx}`] !== undefined && parseInt(jumpIndices[`m-${mIdx}`]) !== (mIdx + 1) && (
+                                    <button
+                                        onClick={() => jumpModule(mIdx)}
+                                        className="h-7 w-7 rounded-lg bg-amber-500 hover:bg-amber-600 text-white flex items-center justify-center transition-colors shadow-2xs"
+                                        title="Confirmar nova ordem"
+                                    >
+                                        <LucideCheck className="h-3.5 w-3.5" />
+                                    </button>
+                                )}
                             </div>
-                            <button
-                                onClick={() => removeModule(mIdx)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                                title="Excluir módulo"
-                            >
-                                <LucideTrash2 className="h-4 w-4" />
-                            </button>
+                            <input
+                                onClick={(e) => e.stopPropagation()}
+                                className="w-full order-last sm:order-none sm:w-auto sm:flex-1 min-w-0 bg-transparent text-base font-semibold text-slate-900 outline-none focus:text-slate-900 placeholder:text-slate-400 transition-colors"
+                                value={module.title}
+                                onChange={(e) => updateModuleTitle(mIdx, e.target.value)}
+                                placeholder="Nome do módulo"
+                            />
+                            <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
+                                <span className="text-[11px] sm:text-xs font-medium text-slate-500 bg-white border border-slate-200/80 px-2 py-0.5 rounded-md whitespace-nowrap">
+                                    {module.lessons.length} {module.lessons.length === 1 ? "aula" : "aulas"}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        removeModule(mIdx);
+                                    }}
+                                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                    title="Excluir módulo"
+                                >
+                                    <LucideTrash2 className="h-4 w-4" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        toggleModule(moduleKey);
+                                    }}
+                                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+                                    title={isExpanded ? "Recolher módulo" : "Expandir módulo"}
+                                    aria-expanded={isExpanded}
+                                >
+                                    <LucideChevronDown className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                                </button>
+                            </div>
                         </div>
 
+                        <div
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                                isExpanded
+                                    ? "grid-rows-[1fr] opacity-100"
+                                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                            }`}
+                            aria-hidden={!isExpanded}
+                        >
+                            <div className="min-h-0 overflow-hidden">
                         {/* Lessons List Area */}
                         <div className="p-4 md:p-6 space-y-4 bg-slate-50/40">
                             {module.lessons.map((lesson, lIdx) => (
@@ -1043,8 +1296,11 @@ export default function InstructorSyllabus() {
                                 <span>Adicionar aula</span>
                             </button>
                         </div>
+                            </div>
+                        </div>
                     </div>
-                ))}
+                    );
+                })}
 
                 <button
                     onClick={addModule}

@@ -3,7 +3,7 @@ import { PortalModal } from "./PortalModal";
 import { MapPin, Loader2, CheckCircle2, Building2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 
 interface Location {
     id: string;

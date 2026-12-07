@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FileText, Shield, ArrowLeft } from 'lucide-react';
 import logo from '../assets/logo.png';
+import { ScrollProgress } from './motion';
 
 interface TocItem {
     id: string;
@@ -55,6 +56,7 @@ export default function LegalLayout({
                         <span>Voltar</span>
                     </button>
                 </div>
+                <ScrollProgress className="absolute bottom-0 left-0 right-0" />
             </header>
 
             {/* Document Hero */}

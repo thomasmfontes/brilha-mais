@@ -102,7 +102,7 @@ export default function MeetingScanner() {
     };
 
     return (
-        <div className="max-w-lg mx-auto space-y-6 pb-16">
+        <div className="space-y-6 pb-16">
             {/* Header */}
             <div className="flex items-center gap-3.5">
                 <Link

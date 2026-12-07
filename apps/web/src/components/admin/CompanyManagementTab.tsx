@@ -27,8 +27,9 @@ import {
   Archive,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { CopyButton } from "../motion";
 import api from "../../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../../utils/toast";
 import LoadingSpinner from "../LoadingSpinner";
 import Skeleton from "../Skeleton";
 import CountUp from "../CountUp";
@@ -847,18 +848,18 @@ export default function CompanyManagementTab() {
                     <td className="px-5 py-3.5 text-right">
                       <div className="flex items-center justify-end gap-1.5">
                         {c.inviteToken && !c.termsAccepted && (
-                          <Tooltip content={copiedRowId === c.id ? "Link copiado!" : "Copiar link de convite"}>
-                            <button
-                              type="button"
-                              onClick={() => copyInviteLink(c.inviteToken!, c.id)}
-                              className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 flex items-center justify-center transition-all shadow-2xs cursor-pointer group"
-                            >
-                              {copiedRowId === c.id ? (
-                                <Check className="w-4 h-4 text-emerald-600" />
-                              ) : (
-                                <Copy className="w-4 h-4 group-hover:scale-105 transition-transform" />
-                              )}
-                            </button>
+                          <Tooltip content="Copiar link de convite">
+                            <CopyButton
+                              content={`${window.location.origin}/empresa/ativar?token=${c.inviteToken}`}
+                              iconClassName="w-4 h-4"
+                              copiedIconClassName="text-emerald-600"
+                              onCopy={() =>
+                                toast.success(
+                                  "Link oficial copiado para a área de transferência!",
+                                )
+                              }
+                              className="w-8 h-8 rounded-xl bg-white hover:bg-amber-50 text-slate-500 hover:text-amber-600 border border-zinc-200/80 hover:border-amber-300 justify-center shadow-2xs cursor-pointer"
+                            />
                           </Tooltip>
                         )}
 
@@ -1096,23 +1097,19 @@ export default function CompanyManagementTab() {
 
               <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2 flex-wrap">
                 {c.inviteToken && !c.termsAccepted && (
-                  <button
-                    type="button"
-                    onClick={() => copyInviteLink(c.inviteToken!, c.id)}
-                    className="h-8 px-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    {copiedRowId === c.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Copiado</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copiar Link</span>
-                      </>
-                    )}
-                  </button>
+                  <CopyButton
+                    content={`${window.location.origin}/empresa/ativar?token=${c.inviteToken}`}
+                    label="Copiar Link"
+                    copiedLabel="Copiado"
+                    iconClassName="w-3.5 h-3.5"
+                    copiedIconClassName="text-emerald-600"
+                    onCopy={() =>
+                      toast.success(
+                        "Link oficial copiado para a área de transferência!",
+                      )
+                    }
+                    className="h-8 px-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold cursor-pointer"
+                  />
                 )}
 
                 <button
@@ -1634,27 +1631,18 @@ export default function CompanyManagementTab() {
                 onFocus={(e) => e.target.select()}
                 className="flex-1 h-10 px-3.5 bg-slate-50 border border-slate-200/90 rounded-xl text-xs font-mono text-slate-700 outline-none focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors cursor-text select-all"
               />
-              <button
-                type="button"
-                onClick={handleCopyInviteInput}
-                className={`h-10 px-4 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
-                  copiedLink
-                    ? "bg-emerald-50 border-emerald-300 text-emerald-700"
-                    : "bg-white border-slate-200 hover:bg-slate-50 text-slate-700 shadow-2xs"
-                }`}
-              >
-                {copiedLink ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Copiado</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-slate-500" />
-                    <span>Copiar</span>
-                  </>
-                )}
-              </button>
+              <CopyButton
+                content={`${window.location.origin}/empresa/ativar?token=${createdInviteData?.inviteToken}`}
+                label="Copiar"
+                copiedLabel="Copiado"
+                iconClassName="w-3.5 h-3.5"
+                copiedIconClassName="text-emerald-600"
+                onCopy={() => {
+                  inviteInputRef.current?.select();
+                  toast.success("Link copiado!");
+                }}
+                className="h-10 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs cursor-pointer shrink-0"
+              />
             </div>
             <p className="text-[11px] text-slate-400">
               Válido por 7 dias. O recrutador aceitará o termo da LGPD no primeiro acesso.

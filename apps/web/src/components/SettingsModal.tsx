@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 import { startRegistration } from "@simplewebauthn/browser";
 
 interface Credential {

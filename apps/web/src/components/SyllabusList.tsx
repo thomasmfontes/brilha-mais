@@ -1,5 +1,6 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { LucideChevronDown, LucideLock, LucideCheck, LucidePlay } from "lucide-react";
+import { AutoHeight } from "./motion";
 
 interface SyllabusListProps {
     modules: any[];
@@ -77,19 +78,9 @@ const SyllabusList = ({
                         )}
                     </button>
 
-                    <AnimatePresence>
+                    <AutoHeight className="bg-slate-50/40">
                         {isExpanded && (
-                            <motion.div
-                                key={`module-content-${mIdx}`}
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: 'auto', opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{
-                                    height: { type: "spring", stiffness: 300, damping: 30 },
-                                    opacity: { duration: 0.15 }
-                                }}
-                                className="overflow-hidden bg-slate-50/40 divide-y divide-slate-100/70"
-                            >
+                            <div className="divide-y divide-slate-100/70">
                                 {(module.lessons || []).map((lesson: any, lIdx: number) => {
                                     const isLocked = isLessonLocked(mIdx, lIdx);
                                     const isActive = mIdx === currentModuleIdx && lIdx === currentLessonIdx;
@@ -141,9 +132,9 @@ const SyllabusList = ({
                                         </button>
                                     );
                                 })}
-                            </motion.div>
+                            </div>
                         )}
-                    </AnimatePresence>
+                    </AutoHeight>
                 </div>
             );
         })}

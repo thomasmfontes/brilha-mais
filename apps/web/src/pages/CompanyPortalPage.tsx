@@ -42,7 +42,7 @@ import {
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 import WhatsAppIcon from "../components/WhatsAppIcon";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";

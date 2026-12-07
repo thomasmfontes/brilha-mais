@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { LucideChevronLeft, LucidePlus, LucideSave, LucideSettings, LucideTrash2, LucideUsers, LucideEdit, LucideFileText, LucideLayout, LucideImage, LucideAlertTriangle, LucideShield, LucideLock, LucideUnlock, LucideGlobe, LucideSearch, LucideX, LucideInfo, LucideCheckCircle2, LucideMapPin, LucideAlertCircle, LucideRefreshCw } from "lucide-react";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 import axios from "axios";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";

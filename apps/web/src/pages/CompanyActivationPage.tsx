@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import api from "../utils/api";
-import { toast } from "react-hot-toast";
+import { toast } from "../utils/toast";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
 

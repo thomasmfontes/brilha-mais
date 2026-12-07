@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { LucideChevronLeft, LucideUsers, LucideFileText, LucideCheck, LucideClock, LucidePlus, LucideDownload, LucideX, LucideMaximize2, LucideXCircle } from "lucide-react";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 import React, { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../utils/api";
@@ -123,7 +123,7 @@ export default function InstructorCourseProgress() {
 
     if (isLoadingCourse && !courseTitle) {
         return (
-            <div className="max-w-4xl mx-auto px-4 md:px-8 lg:px-0 py-6 space-y-6">
+            <div className="space-y-6">
                 <div className="flex items-center gap-4">
                     <Skeleton className="h-9 w-9" variant="rounded" />
                     <div className="space-y-1.5">
@@ -139,9 +139,9 @@ export default function InstructorCourseProgress() {
     }
 
     return (
-        <div className="max-w-4xl mx-auto pb-24 px-4 md:px-8 lg:px-0">
+        <div className="pb-24">
             {/* Header / Breadcrumbs */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
                 <div className="flex items-center gap-3">
                     <button
                         onClick={handleBack}

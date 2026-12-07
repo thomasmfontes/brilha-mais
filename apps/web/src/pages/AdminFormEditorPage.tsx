@@ -42,7 +42,7 @@ import {
     Sparkles,
 } from 'lucide-react';
 import { jwtDecode } from 'jwt-decode';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 import api from '../utils/api';
 import { compressImage } from '../utils/image';
 import {

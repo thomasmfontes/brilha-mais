@@ -24,7 +24,7 @@ import {
 import { PortalModal } from './PortalModal';
 import Tooltip from './Tooltip';
 import api from '../utils/api';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 import { formatPhoneMask } from '../utils/formatters';
 
 export interface TalentItem {

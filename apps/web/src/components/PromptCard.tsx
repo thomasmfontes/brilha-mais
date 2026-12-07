@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { LucideCheck, LucideCopy, LucideDownload, LucideTerminal } from "lucide-react";
+import { LucideDownload, LucideTerminal } from "lucide-react";
 import antigravityIcon from "../assets/antigravity-icon.svg";
 import { buildAntigravityDeepLink, extractLeadingSlashCommands } from "../utils/promptParser";
+import { CopyButton } from "./motion";
 
 interface PromptCardProps {
     prompt: string;
@@ -10,11 +11,9 @@ interface PromptCardProps {
 type LaunchState = "idle" | "launching" | "fallback";
 
 export default function PromptCard({ prompt }: PromptCardProps) {
-    const [copied, setCopied] = useState(false);
     const [launchState, setLaunchState] = useState<LaunchState>("idle");
     const [isMobile, setIsMobile] = useState(false);
 
-    const copyTimerRef = useRef<number | null>(null);
     const launchCleanupRef = useRef<(() => void) | null>(null);
 
     useEffect(() => {
@@ -22,26 +21,12 @@ export default function PromptCard({ prompt }: PromptCardProps) {
             setIsMobile(/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent));
         }
         return () => {
-            if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
             launchCleanupRef.current?.();
         };
     }, []);
 
     const { commands, rest } = extractLeadingSlashCommands(prompt);
     const deepLinkHref = buildAntigravityDeepLink(prompt, isMobile);
-
-    const handleCopy = async () => {
-        try {
-            if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(prompt.trim());
-            }
-            setCopied(true);
-            if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
-            copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
-        } catch {
-            // Clipboard permission denied or unavailable
-        }
-    };
 
     const handleLaunchClick = () => {
         if (isMobile) return;
@@ -149,23 +134,12 @@ export default function PromptCard({ prompt }: PromptCardProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 text-xs font-medium transition-colors"
-                    >
-                        {copied ? (
-                            <>
-                                <LucideCheck className="h-3.5 w-3.5 text-emerald-400" />
-                                <span>Copiado!</span>
-                            </>
-                        ) : (
-                            <>
-                                <LucideCopy className="h-3.5 w-3.5" />
-                                <span>Copiar</span>
-                            </>
-                        )}
-                    </button>
+                    <CopyButton
+                        content={prompt.trim()}
+                        label="Copiar"
+                        copiedLabel="Copiado!"
+                        className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 text-xs font-medium"
+                    />
 
                     <a
                         href={deepLinkHref}

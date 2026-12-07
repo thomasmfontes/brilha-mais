@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import api from "../utils/api";
 import { QRCodeSVG } from "qrcode.react";
 import { LucideMaximize, LucideX, LucideUsers, LucideRefreshCw } from "lucide-react";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";

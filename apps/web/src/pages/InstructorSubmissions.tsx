@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AutoHeight } from "../components/motion";
 import { createPortal } from "react-dom";
 import { 
     LucideFileText, LucideCheckCircle, LucideChevronRight, 
@@ -13,7 +14,7 @@ import Skeleton from "../components/Skeleton";
 import api from "../utils/api";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import toast from "react-hot-toast";
+import toast from "../utils/toast";
 
 interface Submission {
     id: string;
@@ -585,20 +586,13 @@ export default function InstructorSubmissions() {
                                                 </div>
                                                 <LucideChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${showEnunciado ? 'rotate-180' : ''}`} />
                                             </button>
-                                            <AnimatePresence>
+                                            <AutoHeight className="bg-white border-t border-slate-100">
                                                 {showEnunciado && (
-                                                    <motion.div
-                                                        initial={{ height: 0, opacity: 0 }}
-                                                        animate={{ height: 'auto', opacity: 1 }}
-                                                        exit={{ height: 0, opacity: 0 }}
-                                                        className="overflow-hidden bg-white border-t border-slate-100"
-                                                    >
-                                                        <div className="p-4 text-xs text-slate-600 leading-relaxed font-normal whitespace-pre-wrap">
-                                                            {selectedSubmission.lesson.content}
-                                                        </div>
-                                                    </motion.div>
+                                                    <div className="p-4 text-xs text-slate-600 leading-relaxed font-normal whitespace-pre-wrap">
+                                                        {selectedSubmission.lesson.content}
+                                                    </div>
                                                 )}
-                                            </AnimatePresence>
+                                            </AutoHeight>
                                         </div>
                                     )}
 

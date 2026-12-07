@@ -23,8 +23,9 @@ import {
     CheckCircle2,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { CopyButton } from '../components/motion';
 import { QRCodeCanvas } from 'qrcode.react';
-import toast from 'react-hot-toast';
+import toast from "../utils/toast";
 import api from '../utils/api';
 import { FormModel } from '../utils/formTypes';
 import { PortalModal } from '../components/PortalModal';
@@ -518,25 +519,16 @@ export default function AdminFormsPage() {
                                         </div>
 
                                         {/* Full-width Public URL Copy Bar */}
-                                        <button
-                                            type="button"
-                                            onClick={() => handleCopyPublicUrl(form.slug)}
-                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 active:bg-slate-100 border border-slate-200/80 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
-                                        >
-                                            <span className="font-mono text-xs text-slate-700 truncate">
-                                                /inscricao/{form.slug}
-                                            </span>
-                                            <span className="shrink-0 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                                                {isCopied ? (
-                                                    <>
-                                                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                                                        <span className="text-emerald-700 font-semibold">Copiado</span>
-                                                    </>
-                                                ) : (
-                                                    <Copy className="h-3.5 w-3.5 text-slate-400" />
-                                                )}
-                                            </span>
-                                        </button>
+                                        <CopyButton
+                                            content={getPublicUrl(form.slug)}
+                                            label={`/inscricao/${form.slug}`}
+                                            copiedLabel="Copiado!"
+                                            iconClassName="h-3.5 w-3.5"
+                                            copiedIconClassName="text-emerald-600"
+                                            onCopy={() => toast.success('Link público copiado para a área de transferência!')}
+                                            onCopyError={() => toast.error('Não foi possível copiar o link.')}
+                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 justify-between text-left font-mono text-xs text-slate-700 cursor-pointer"
+                                        />
                                     </div>
 
                                     {/* Mobile Bottom Action Toolbar */}
@@ -640,19 +632,17 @@ export default function AdminFormsPage() {
 
                                                 {/* Metadata row */}
                                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-500">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleCopyPublicUrl(form.slug)}
-                                                        className="font-mono bg-slate-50 hover:bg-slate-100 border border-slate-200/80 px-2.5 py-1 rounded-lg text-slate-700 transition-colors inline-flex items-center gap-1.5 group/slug cursor-pointer"
+                                                    <CopyButton
+                                                        content={getPublicUrl(form.slug)}
+                                                        label={`/inscricao/${form.slug}`}
+                                                        copiedLabel={`/inscricao/${form.slug}`}
+                                                        iconClassName="h-3 w-3"
+                                                        copiedIconClassName="text-emerald-600"
                                                         title="Clique para copiar o link público"
-                                                    >
-                                                        {isCopied ? (
-                                                            <Check className="h-3 w-3 text-emerald-600" />
-                                                        ) : (
-                                                            <Copy className="h-3 w-3 text-slate-400 group-hover/slug:text-slate-600" />
-                                                        )}
-                                                        <span>/inscricao/{form.slug}</span>
-                                                    </button>
+                                                        onCopy={() => toast.success('Link público copiado para a área de transferência!')}
+                                                        onCopyError={() => toast.error('Não foi possível copiar o link.')}
+                                                        className="font-mono bg-slate-50 hover:bg-slate-100 border border-slate-200/80 px-2.5 py-1 rounded-lg text-slate-700 cursor-pointer"
+                                                    />
 
                                                     <span className="text-slate-300">·</span>
 
@@ -890,23 +880,15 @@ export default function AdminFormsPage() {
                                     value={getPublicUrl(shareForm.slug)}
                                     className="flex-1 min-w-0 h-10 px-3.5 rounded-xl border border-slate-200/90 bg-slate-50 text-xs font-mono text-slate-700 focus:outline-none"
                                 />
-                                <button
-                                    type="button"
-                                    onClick={() => handleCopyPublicUrl(shareForm.slug)}
-                                    className="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium inline-flex items-center gap-1.5 shrink-0 active:scale-[0.98] transition-all shadow-xs cursor-pointer"
-                                >
-                                    {copiedSlug === shareForm.slug ? (
-                                        <>
-                                            <Check className="h-3.5 w-3.5" />
-                                            <span>Copiado!</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Copy className="h-3.5 w-3.5" />
-                                            <span>Copiar</span>
-                                        </>
-                                    )}
-                                </button>
+                                <CopyButton
+                                    content={getPublicUrl(shareForm.slug)}
+                                    label="Copiar"
+                                    copiedLabel="Copiado!"
+                                    copiedIconClassName="text-white"
+                                    onCopy={() => toast.success('Link público copiado para a área de transferência!')}
+                                    onCopyError={() => toast.error('Não foi possível copiar o link.')}
+                                    className="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-medium shrink-0 shadow-xs cursor-pointer"
+                                />
                             </div>
                         </div>
 
