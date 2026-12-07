@@ -418,10 +418,23 @@ input[type="month"]::-webkit-date-and-time-value {
   }
 }
 
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  opacity: 1;
 }
 
 ::view-transition-old(root) {
@@ -430,6 +443,14 @@ input[type="month"]::-webkit-date-and-time-value {
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+@supports (-webkit-touch-callout: default) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
 }
 
 html.theme-transitioning *,

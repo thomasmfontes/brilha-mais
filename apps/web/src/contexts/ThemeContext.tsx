@@ -48,6 +48,8 @@ export function resolveTheme(selection: ThemeSelection): ResolvedTheme {
 
 export function syncMetaThemeColor(resolved: ResolvedTheme): void {
     if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    root.style.colorScheme = resolved;
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
         metaThemeColor.setAttribute(
@@ -61,7 +63,6 @@ export function applyThemeToDom(resolved: ResolvedTheme): void {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
     root.classList.toggle("dark", resolved === "dark");
-    root.style.colorScheme = resolved;
 
     if (!root.dataset.themeTransition) {
         syncMetaThemeColor(resolved);

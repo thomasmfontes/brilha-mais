@@ -5,7 +5,7 @@ import { Navbar } from "../components/Navbar";
 import { Link } from "react-router-dom";
 import api from "../utils/api";
 import logo from "../assets/logo.png";
-import { ShimmerText, Shine, MorphingText } from "../components/motion";
+import { ShimmerText, Shine, MorphingText, InteractiveDotGrid } from "../components/motion";
 import { useTheme } from "../contexts/ThemeContext";
 
 interface FeaturedForm {
@@ -42,28 +42,12 @@ export default function LandingPage() {
 
     return (
         <div className="relative min-h-[100dvh] bg-[#FAFAF9] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col justify-between overflow-hidden selection:bg-amber-100 selection:text-amber-900 dark:selection:bg-amber-500/30 dark:selection:text-amber-200">
-            {/* Subtle Atmospheric Background */}
+            {/* Interactive Antigravity-style Dot Matrix Background */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 overflow-hidden"
             >
-                {/* Radial-masked dot grid */}
-                <div
-                    className="absolute inset-0 opacity-45 dark:opacity-15"
-                    style={{
-                        backgroundImage:
-                            "radial-gradient(#d4d4d8 1px, transparent 1px)",
-                        backgroundSize: "24px 24px",
-                        WebkitMaskImage:
-                            "radial-gradient(ellipse 75% 58% at 50% 44%, #000 25%, transparent 80%)",
-                        maskImage:
-                            "radial-gradient(ellipse 75% 58% at 50% 44%, #000 25%, transparent 80%)",
-                    }}
-                />
-                {/* Primary ambient amber glow behind hero */}
-                <div className="absolute top-[22%] left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full bg-[#F19B0A]/12 blur-3xl" />
-                {/* Secondary warm halo */}
-                <div className="absolute bottom-[14%] left-1/2 -translate-x-1/2 w-[360px] h-[200px] rounded-full bg-amber-300/10 blur-3xl" />
+                <InteractiveDotGrid theme={resolvedTheme} />
             </div>
 
             <Navbar />

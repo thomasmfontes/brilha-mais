@@ -24,3 +24,4 @@ export {
     type Direction,
 } from "./ThemeToggler";
 export { PanelLeftIcon, type PanelLeftIconProps } from "./PanelLeftIcon";
+export { InteractiveDotGrid, type InteractiveDotGridProps } from "./InteractiveDotGrid";

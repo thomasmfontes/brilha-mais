@@ -426,7 +426,7 @@ export function AppLayout() {
             {/* Main Content Area */}
             <div className="flex-1 flex flex-col min-w-0 h-full relative overflow-hidden">
                 {/* Header Desktop & Mobile - V2 Minimalist */}
-                <header className="h-16 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/85 dark:backdrop-blur-md z-30 px-4 md:px-6 flex items-center justify-between shrink-0">
+                <header className="h-16 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/85 dark:backdrop-blur-md transform-gpu z-30 px-4 md:px-6 flex items-center justify-between shrink-0">
                     <div className="flex items-center gap-3">
                         {/* Desktop toggle */}
                         <button
@@ -830,7 +830,7 @@ export function AppLayout() {
                 style={{ isolation: 'isolate' }}
             >
                 <LayoutGroup id="mobile-pill">
-                    <div className="bg-slate-900/90 dark:bg-[#1E1E22]/85 backdrop-blur-md dark:backdrop-blur-xl border border-white/10 dark:border-white/[0.14] rounded-2xl shadow-xl shadow-slate-950/20 dark:shadow-[0_12px_32px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.09)] px-2 py-1.5 max-w-sm mx-auto flex items-center justify-between relative overflow-hidden">
+                    <div className="bg-slate-900/90 dark:bg-[#1E1E22]/85 backdrop-blur-md dark:backdrop-blur-xl transform-gpu border border-white/10 dark:border-white/[0.14] rounded-2xl shadow-xl shadow-slate-950/20 dark:shadow-[0_12px_32px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.09)] px-2 py-1.5 max-w-sm mx-auto flex items-center justify-between relative overflow-hidden">
                         {menuItems.map((item) => {
                             const isActive = location.pathname === item.path;
                             return (

@@ -4,7 +4,7 @@ import logo from "../assets/logo.png";
 
 export function Navbar() {
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAFAF9]/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200/70 dark:border-zinc-800/70 h-20 flex items-center transition-all">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAFAF9]/80 dark:bg-zinc-950/80 backdrop-blur-md transform-gpu border-b border-zinc-200/70 dark:border-zinc-800/70 h-20 flex items-center transition-colors">
             <div className="max-w-6xl mx-auto px-6 lg:px-8 w-full flex justify-between items-center">
                 {/* Brand Logo */}
                 <Link to="/" aria-label="Brilha Mais - Página Inicial" className="flex items-center gap-3 focus:outline-none">

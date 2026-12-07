@@ -158,10 +158,10 @@ export function ThemeToggler({
             activeTransitionRef.current?.skipTransition?.();
             const root = document.documentElement;
             root.dataset.themeTransition = direction;
-            root.classList.add("theme-transitioning");
 
             try {
                 const transition = doc.startViewTransition(() => {
+                    root.classList.add("theme-transitioning");
                     flushSync(() => {
                         applyThemeToDom(nextResolved);
                         setTheme(nextTheme);
