@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./pages/Dashboard";
@@ -34,6 +34,18 @@ import logo from "./assets/logo.png";
 // Clean Minimal Home Page
 function Home() {
     return <LandingPage />;
+}
+
+function ScrollToTop() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+    }, [pathname]);
+
+    return null;
 }
 
 // Fallback for external redirected routes caught by stale service worker
@@ -74,6 +86,7 @@ function App() {
 
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <Toaster
                 theme="light"
                 position={isMobile ? "top-center" : "bottom-right"}

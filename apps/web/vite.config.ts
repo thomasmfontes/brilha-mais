@@ -42,6 +42,19 @@ export default defineConfig({
             }
         })
     ],
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks(id) {
+                    const lastNm = id.lastIndexOf('node_modules/');
+                    if (lastNm === -1) return;
+                    const pkgPath = id.slice(lastNm + 'node_modules/'.length);
+                    if (pkgPath.startsWith('pdfjs-dist/')) return 'vendor-pdf';
+                    if (pkgPath.startsWith('date-fns/')) return 'vendor-date';
+                },
+            },
+        },
+    },
     resolve: {
         alias: {
             "@": fileURLToPath(new URL('./src', import.meta.url)),

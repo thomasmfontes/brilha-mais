@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FileText, Shield, ArrowLeft } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -29,6 +29,10 @@ export default function LegalLayout({
     children
 }: LegalLayoutProps) {
     const navigate = useNavigate();
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }, [activeTab]);
 
     const handleBack = () => {
         if (window.history.length > 1) {
