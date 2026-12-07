@@ -10,6 +10,7 @@ import { useSearchParams } from "react-router-dom";
 export default function ExplorePage() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [categories, setCategories] = useState<any[]>([]);
+    const [isLoadingCategories, setIsLoadingCategories] = useState(true);
     const [search, setSearch] = useState("");
     const selectedCategory = searchParams.get("category");
     const { courses, fetchCourses, isLoading } = useCourseStore();
@@ -26,12 +27,14 @@ export default function ExplorePage() {
 
     useEffect(() => {
         const loadData = async () => {
-            fetchCourses();
+            fetchCourses(useCourseStore.getState().courses.length > 0);
             try {
                 const { data } = await api.get('/categories');
                 setCategories(data);
             } catch (error) {
                 console.error("Error fetching categories:", error);
+            } finally {
+                setIsLoadingCategories(false);
             }
         };
         loadData();
@@ -78,7 +81,7 @@ export default function ExplorePage() {
                     >
                         Todos
                     </button>
-                    {categories.length === 0 && isLoading ? (
+                    {categories.length === 0 && isLoadingCategories ? (
                         [...Array(4)].map((_, i) => (
                             <div key={i} className="h-9 w-24 bg-zinc-100 dark:bg-zinc-800 rounded-xl animate-pulse" />
                         ))
@@ -107,11 +110,16 @@ export default function ExplorePage() {
 
             {/* Courses Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-                {isLoading ? (
+                {isLoading && courses.length === 0 ? (
                     [...Array(8)].map((_, i) => (
-                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 space-y-4">
-                            <Skeleton className="h-40 w-full" variant="rounded" />
-                            <div className="space-y-2">
+                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl overflow-hidden flex flex-col">
+                            <div
+                                aria-hidden="true"
+                                className="aspect-video w-full overflow-hidden relative bg-zinc-200 dark:bg-zinc-800"
+                            >
+                                <div className="absolute inset-0 scale-110 blur-lg bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                            </div>
+                            <div className="p-4 sm:p-5 space-y-2">
                                 <Skeleton className="h-4 w-3/4" variant="rectangle" />
                                 <Skeleton className="h-3 w-1/2" variant="rectangle" />
                             </div>

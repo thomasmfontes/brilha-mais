@@ -1,9 +1,46 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { LucidePlay, LucideVideo, LucideX } from "lucide-react";
 import api from "../utils/api";
 import Skeleton from "../components/Skeleton";
+
+function ResourceVideoThumb({ src }: { src: string }) {
+    const videoRef = useRef<HTMLVideoElement | null>(null);
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        const video = videoRef.current;
+        if (video && video.readyState >= 2) {
+            setLoaded(true);
+        }
+    }, [src]);
+
+    return (
+        <>
+            <div
+                aria-hidden="true"
+                className={`absolute inset-0 z-0 transition-opacity duration-500 ease-out pointer-events-none ${
+                    loaded ? "opacity-0" : "opacity-100"
+                }`}
+            >
+                <div className="absolute inset-0 scale-110 blur-lg bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-800/60 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+            </div>
+            <video
+                ref={videoRef}
+                src={src}
+                muted
+                playsInline
+                preload="metadata"
+                onLoadedData={() => setLoaded(true)}
+                onError={() => setLoaded(true)}
+                className={`absolute inset-0 w-full h-full object-cover z-0 pointer-events-none transition-[opacity,filter,transform] duration-700 ease-out ${
+                    loaded ? "opacity-100 blur-0 scale-100" : "opacity-0 blur-md scale-105"
+                }`}
+            />
+        </>
+    );
+}
 
 const RESOURCES = [
     {
@@ -82,7 +119,12 @@ export default function ResourcesPage() {
                     // Skeleton Loading
                     [...Array(4)].map((_, i) => (
                         <div key={i} className="flex flex-col gap-3">
-                            <Skeleton className="aspect-[9/16] w-full rounded-2xl" variant="rounded" />
+                            <div
+                                aria-hidden="true"
+                                className="aspect-[9/16] w-full rounded-2xl overflow-hidden relative bg-zinc-200 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-800"
+                            >
+                                <div className="absolute inset-0 scale-110 blur-lg bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-800/60 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                            </div>
                             <div className="space-y-1.5 px-0.5">
                                 <Skeleton className="h-4 w-3/4 rounded-md" variant="rectangle" />
                                 <Skeleton className="h-3 w-1/2 rounded-md" variant="rectangle" />
@@ -110,12 +152,7 @@ export default function ResourcesPage() {
                             onClick={() => handleSelectVideo(item.videoSrc!)}
                         >
                             <div className="relative aspect-[9/16] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-zinc-800 shadow-sm group-hover:shadow-md transition-all duration-300">
-                                <video
-                                    src={item.videoSrc}
-                                    className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
-                                    muted
-                                    playsInline
-                                />
+                                <ResourceVideoThumb src={item.videoSrc!} />
 
                                 {/* Subtle gradient vignette */}
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none z-10" />

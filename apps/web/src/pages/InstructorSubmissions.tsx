@@ -11,6 +11,7 @@ import {
 import LoadingSpinner from "../components/LoadingSpinner";
 import { ConfirmModal } from "../components/ConfirmModal";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 import api from "../utils/api";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -394,7 +395,12 @@ export default function InstructorSubmissions() {
                 <div className="space-y-2.5">
                     {[1, 2, 3, 4, 5].map((i) => (
                         <div key={i} className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-xl p-4 flex items-center gap-4">
-                            <Skeleton className="h-10 w-10 shrink-0" variant="circle" />
+                            <div
+                                aria-hidden="true"
+                                className="h-10 w-10 shrink-0 rounded-full overflow-hidden relative bg-slate-200 dark:bg-zinc-800"
+                            >
+                                <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                            </div>
                             <div className="flex-1 space-y-2">
                                 <Skeleton className="h-4 w-1/4" variant="rectangle" />
                                 <div className="flex gap-2">
@@ -430,7 +436,7 @@ export default function InstructorSubmissions() {
                             <div className="flex items-center gap-3.5 min-w-0 flex-1">
                                 <div className="h-10 w-10 rounded-full border border-slate-100 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 flex items-center justify-center shrink-0 overflow-hidden text-slate-500 dark:text-zinc-400 font-medium text-xs">
                                     {sub.user.avatarUrl ? (
-                                        <img src={sub.user.avatarUrl} alt={sub.user.name} className="h-full w-full object-cover" />
+                                        <BlurImage src={sub.user.avatarUrl} alt={sub.user.name} className="h-full w-full object-cover" />
                                     ) : (
                                         <LucideUser className="h-4 w-4 text-slate-400 dark:text-zinc-500" />
                                     )}
@@ -557,7 +563,7 @@ export default function InstructorSubmissions() {
                                             <div className="flex items-center gap-1.5">
                                                 <div className="h-5 w-5 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-slate-600 dark:text-zinc-300 text-[10px] overflow-hidden">
                                                     {selectedSubmission.user.avatarUrl ? (
-                                                        <img src={selectedSubmission.user.avatarUrl} alt={selectedSubmission.user.name} className="h-full w-full object-cover" />
+                                                        <BlurImage src={selectedSubmission.user.avatarUrl} alt={selectedSubmission.user.name} className="h-full w-full object-cover" />
                                                     ) : (
                                                         <LucideUser className="h-3 w-3" />
                                                     )}

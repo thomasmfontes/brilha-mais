@@ -6,6 +6,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import api from "../utils/api";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 
 export default function InstructorCourseProgress() {
     const { id: courseId } = useParams();
@@ -293,7 +294,7 @@ export default function InstructorCourseProgress() {
                                             <div className="flex items-center gap-3.5 min-w-0">
                                                 <div className="h-10 w-10 rounded-lg bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden shrink-0">
                                                     {student.avatarUrl ? (
-                                                        <img src={student.avatarUrl} alt="" className="w-full h-full object-cover" />
+                                                        <BlurImage src={student.avatarUrl} alt="" className="w-full h-full object-cover" />
                                                     ) : (
                                                         <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300 uppercase">{student.name?.substring(0, 2)}</span>
                                                     )}
@@ -344,7 +345,7 @@ export default function InstructorCourseProgress() {
                                             <div className="flex items-center gap-3.5 flex-1 min-w-0">
                                                 <div className="h-10 w-10 rounded-lg bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden shrink-0">
                                                     {student.avatarUrl ? (
-                                                        <img src={student.avatarUrl} alt="" className="w-full h-full object-cover" />
+                                                        <BlurImage src={student.avatarUrl} alt="" className="w-full h-full object-cover" />
                                                     ) : (
                                                         <span className="text-xs font-semibold text-slate-700 dark:text-zinc-300 uppercase">{student.name?.substring(0, 2)}</span>
                                                     )}
@@ -526,7 +527,7 @@ export default function InstructorCourseProgress() {
                                                 title="Expandir foto"
                                             >
                                                 {item.user.avatarUrl ? (
-                                                    <img src={item.user.avatarUrl} alt="" className="w-full h-full object-cover" />
+                                                    <BlurImage src={item.user.avatarUrl} alt="" className="w-full h-full object-cover" />
                                                 ) : (
                                                     <div className="w-full h-full flex items-center justify-center bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 font-semibold text-xs">
                                                         {item.user.name?.substring(0, 2).toUpperCase()}
@@ -574,11 +575,10 @@ export default function InstructorCourseProgress() {
                             className="relative z-[20001] w-full max-w-sm aspect-square bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200/80 dark:border-zinc-800 group"
                         >
                             {previewAvatar.url ? (
-                                <img
+                                <BlurImage
                                     src={previewAvatar.url}
                                     alt={previewAvatar.name}
                                     className="w-full h-full object-cover select-none"
-                                    decoding="sync"
                                 />
                             ) : (
                                 <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-400 font-semibold text-5xl">

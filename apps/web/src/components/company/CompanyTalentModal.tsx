@@ -30,6 +30,7 @@ import LoadingSpinner from "../LoadingSpinner";
 import { PortalModal } from "../PortalModal";
 import { ConfirmModal } from "../ConfirmModal";
 import WhatsAppIcon from "../WhatsAppIcon";
+import BlurImage from "../BlurImage";
 
 // Helpers
 function formatAvailability(avail?: string | null) {
@@ -368,10 +369,11 @@ export default function CompanyTalentModal({
             {/* Candidate Title Section */}
             <div className="flex items-start gap-4">
               {talent.user?.avatarUrl ? (
-                <img
+                <BlurImage
                   src={talent.user.avatarUrl}
                   alt={talent.user.name}
-                  className="w-14 h-14 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0 shadow-2xs"
+                  containerClassName="relative w-14 h-14 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0 shadow-2xs"
+                  className="w-full h-full object-cover"
                 />
               ) : (
                 <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xl flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0 shadow-2xs">

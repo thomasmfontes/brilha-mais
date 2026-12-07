@@ -7,6 +7,7 @@ import api from "../utils/api";
 import { useCourseStore } from "../store/courseStore";
 import { resolveThumbnail } from "../utils/url";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 
 interface Category {
     id: string;
@@ -16,6 +17,7 @@ interface Category {
 
 export default function Dashboard() {
     const [categories, setCategories] = useState<Category[]>([]);
+    const [isLoadingCategories, setIsLoadingCategories] = useState(true);
     const { courses, fetchCourses, isLoading } = useCourseStore();
 
     useEffect(() => {
@@ -26,10 +28,12 @@ export default function Dashboard() {
             } catch (error) {
                 console.error("Error fetching categories:", error);
                 setCategories([]);
+            } finally {
+                setIsLoadingCategories(false);
             }
         };
         fetchCategories();
-        fetchCourses();
+        fetchCourses(useCourseStore.getState().courses.length > 0);
     }, [fetchCourses]);
 
     // Calculate real Continue Watching (Only for enrolled courses in progress)
@@ -60,24 +64,31 @@ export default function Dashboard() {
 
             {/* Dynamic News Banner */}
             <section>
-                {isLoading ? (
-                    <div className="relative h-[260px] sm:h-[320px] md:h-[350px] rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xs">
+                {isLoading && !latestCourse ? (
+                    <div className="relative h-[260px] sm:h-[320px] md:h-[360px] rounded-2xl overflow-hidden bg-zinc-200 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-xs">
+                        {/* Blurred ambient preview instead of flat skeleton */}
+                        <div
+                            aria-hidden="true"
+                            className="absolute inset-0 scale-110 blur-2xl bg-gradient-to-br from-amber-400/35 via-zinc-300/70 to-zinc-900/50 dark:from-amber-500/20 dark:via-zinc-800 dark:to-zinc-950 animate-pulse"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/30 to-transparent" />
                         <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 space-y-4">
-                            <Skeleton className="h-4 w-24" variant="rounded" />
-                            <Skeleton className="h-8 md:h-10 w-2/3" variant="rounded" />
-                            <Skeleton className="h-4 w-1/2" variant="rectangle" />
+                            <Skeleton className="h-4 w-24 bg-white/20 dark:bg-white/15" variant="rounded" />
+                            <Skeleton className="h-8 md:h-10 w-2/3 bg-white/20 dark:bg-white/15" variant="rounded" />
+                            <Skeleton className="h-4 w-1/2 bg-white/15 dark:bg-white/10" variant="rectangle" />
                             <div className="flex gap-3 pt-2">
-                                <Skeleton className="h-10 w-28" variant="rounded" />
-                                <Skeleton className="h-10 w-28" variant="rounded" />
+                                <Skeleton className="h-10 w-28 bg-white/25 dark:bg-white/15" variant="rounded" />
+                                <Skeleton className="h-10 w-28 bg-white/15 dark:bg-white/10" variant="rounded" />
                             </div>
                         </div>
                     </div>
                 ) : latestCourse ? (
                     <div className="relative h-[260px] sm:h-[320px] md:h-[360px] rounded-2xl overflow-hidden group border border-zinc-200/80 dark:border-zinc-800/80 shadow-xs">
-                        <img
+                        <BlurImage
                             src={resolveThumbnail(latestCourse.thumbnail)}
                             alt={latestCourse.title}
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            containerClassName="absolute inset-0 w-full h-full overflow-hidden"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         {/* Gradient legibility layer */}
                         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/50 to-transparent md:bg-gradient-to-r md:from-zinc-950/95 md:via-zinc-950/50 md:to-transparent" />
@@ -133,10 +144,15 @@ export default function Dashboard() {
                     </div>
 
                     <div className="grid grid-cols-1 max-w-2xl gap-4">
-                        {isLoading ? (
-                            <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex gap-4 sm:gap-5 items-center">
-                                <Skeleton className="h-20 w-32 sm:h-24 sm:w-40 shrink-0" variant="rounded" />
-                                <div className="space-y-3 flex-1">
+                        {isLoading && !inProgressCourse ? (
+                            <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center sm:items-start">
+                                <div
+                                    aria-hidden="true"
+                                    className="w-full sm:w-40 h-32 sm:h-24 shrink-0 rounded-xl overflow-hidden relative bg-zinc-200 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800"
+                                >
+                                    <div className="absolute inset-0 scale-110 blur-lg bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                                </div>
+                                <div className="space-y-3 w-full flex-1">
                                     <Skeleton className="h-3 w-20" variant="rectangle" />
                                     <Skeleton className="h-4 w-full" variant="rounded" />
                                     <Skeleton className="h-2 w-full" variant="rectangle" />
@@ -146,7 +162,7 @@ export default function Dashboard() {
                             <Link to={`/course/${inProgressCourse.id}`} className="group block">
                                 <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-center sm:items-start hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm transition-all">
                                     <div className="w-full sm:w-40 h-32 sm:h-24 rounded-xl overflow-hidden shrink-0 shadow-xs border border-zinc-100 dark:border-zinc-800 relative group-hover:shadow-sm transition-shadow">
-                                        <img
+                                        <BlurImage
                                             src={resolveThumbnail(inProgressCourse.thumbnail)}
                                             alt={inProgressCourse.title}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -192,7 +208,7 @@ export default function Dashboard() {
             <section className="w-full">
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">Categorias</h2>
-                    {!isLoading && (
+                    {!isLoadingCategories && (
                         <Link to="/explore" className="text-xs font-medium text-[#F19B0A] hover:text-[#D98B08] flex items-center gap-1 transition-colors">
                             <span>Ver todas</span>
                             <LucideArrowRight className="w-3.5 h-3.5" />
@@ -201,7 +217,7 @@ export default function Dashboard() {
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                    {isLoading ? (
+                    {isLoadingCategories && categories.length === 0 ? (
                         [...Array(6)].map((_, i) => (
                             <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 h-24 rounded-xl flex flex-col items-center justify-center gap-2.5 p-3">
                                 <Skeleton className="h-9 w-9" variant="rounded" />

@@ -426,7 +426,7 @@ export function AppLayout() {
             {/* Main Content Area */}
             <div className="flex-1 flex flex-col min-w-0 h-full relative overflow-hidden">
                 {/* Header Desktop & Mobile - V2 Minimalist */}
-                <header className="h-16 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/85 dark:backdrop-blur-md transform-gpu z-30 px-4 md:px-6 flex items-center justify-between shrink-0">
+                <header className="h-16 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950/85 dark:backdrop-blur-md transform-gpu z-[60] px-4 md:px-6 flex items-center justify-between shrink-0">
                     <div className="flex items-center gap-3">
                         {/* Desktop toggle */}
                         <button

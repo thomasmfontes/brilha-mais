@@ -11,6 +11,7 @@ import { resolveThumbnail } from "../utils/url";
 import api from "../utils/api";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 import { PortalModal } from "../components/PortalModal";
 import { ConfirmModal } from "../components/ConfirmModal";
 import CountUp from "../components/CountUp";
@@ -410,7 +411,12 @@ export default function InstructorDashboard() {
                                         <tr key={i}>
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
-                                                    <Skeleton className="h-10 w-16" variant="rounded" />
+                                                    <div
+                                                        aria-hidden="true"
+                                                        className="h-10 w-16 rounded-lg overflow-hidden relative bg-slate-200 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 shrink-0"
+                                                    >
+                                                        <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                                                    </div>
                                                     <div className="space-y-1.5">
                                                         <Skeleton className="h-4 w-40" variant="rectangle" />
                                                         <Skeleton className="h-3 w-20" variant="rectangle" />
@@ -451,7 +457,7 @@ export default function InstructorDashboard() {
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
                                                     <div className="h-10 w-16 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0">
-                                                        <img
+                                                        <BlurImage
                                                             src={resolveThumbnail(course.thumbnail)}
                                                             alt=""
                                                             className="w-full h-full object-cover"
@@ -565,7 +571,12 @@ export default function InstructorDashboard() {
                             [1, 2, 3].map((_, i) => (
                                 <div key={i} className="p-4 space-y-3">
                                     <div className="flex gap-3">
-                                        <Skeleton className="h-14 w-20" variant="rounded" />
+                                        <div
+                                            aria-hidden="true"
+                                            className="h-14 w-20 rounded-lg overflow-hidden relative bg-slate-200 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 shrink-0"
+                                        >
+                                            <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                                        </div>
                                         <div className="flex-1 space-y-1.5">
                                             <Skeleton className="h-4 w-3/4" variant="rectangle" />
                                             <Skeleton className="h-3 w-1/2" variant="rectangle" />
@@ -583,7 +594,7 @@ export default function InstructorDashboard() {
                                 <div key={idx} className="p-4 space-y-3">
                                     <div className="flex gap-3">
                                         <div className="h-14 w-20 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0">
-                                            <img
+                                            <BlurImage
                                                 src={resolveThumbnail(course.thumbnail)}
                                                 alt=""
                                                 className="w-full h-full object-cover"
@@ -903,10 +914,11 @@ export default function InstructorDashboard() {
                                         ) : (
                                             newCourse.thumbnail || uploadPreview ? (
                                                 <>
-                                                    <img
+                                                    <BlurImage
                                                         src={uploadPreview || resolveThumbnail(newCourse.thumbnail!)}
                                                         alt="Thumbnail"
-                                                        className="absolute inset-0 w-full h-full object-cover"
+                                                        containerClassName="absolute inset-0 w-full h-full overflow-hidden"
+                                                        className="w-full h-full object-cover"
                                                     />
                                                     <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5">
                                                         <LucideImage className="h-5 w-5 text-white" />
@@ -998,9 +1010,9 @@ export default function InstructorDashboard() {
                             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">01. Formato & Resolução</h3>
                             
                             <div className="relative aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-800">
-                                <img 
-                                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200" 
-                                    alt="Exemplo de Layout" 
+                                <BlurImage
+                                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200"
+                                    alt="Exemplo de Layout"
                                     className="w-full h-full object-cover"
                                 />
                                 <div className="absolute inset-0 border-[12px] border-black/10 backdrop-blur-[1px] flex items-center justify-center">

@@ -19,6 +19,7 @@ import { formatCpfMask, formatPhoneMask, isValidCpf } from '../../utils/formatte
 import { RichTextRenderer } from './RichTextRenderer';
 import { ConfirmModal } from '../ConfirmModal';
 import { ThemeTogglerButton } from '../motion';
+import BlurImage from '../BlurImage';
 import logo from '../../assets/logo.png';
 
 interface DynamicFormRendererProps {
@@ -520,7 +521,7 @@ export function DynamicFormRenderer({
                 {hasCoverBanner ? (
                     forceMobileLayout ? (
                         <div className="relative w-full aspect-[16/9] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-100 dark:border-zinc-800">
-                            <img
+                            <BlurImage
                                 src={effectiveMobileCoverUrl!}
                                 alt={form.title}
                                 className="w-full h-full object-cover"
@@ -529,7 +530,7 @@ export function DynamicFormRenderer({
                         </div>
                     ) : previewMode ? (
                         <div className="relative w-full aspect-[2.25/1] bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-100 dark:border-zinc-800">
-                            <img
+                            <BlurImage
                                 src={effectiveDesktopCoverUrl!}
                                 alt={form.title}
                                 className="w-full h-full object-cover"

@@ -13,6 +13,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import SyllabusList from "../components/SyllabusList";
 import EssaySubmissionForm from "../components/EssaySubmissionForm";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 import api from "../utils/api";
 import { resolveThumbnail } from "../utils/url";
 import logo from "../assets/logo.png";
@@ -353,10 +354,10 @@ export default function CoursePage() {
                 {/* Visual Side */}
                 <div className="w-full sm:max-w-md lg:max-w-lg lg:w-[480px] shrink-0">
                     <div className="aspect-video rounded-2xl overflow-hidden shadow-2xs border border-slate-200/80 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900">
-                        <img 
-                            src={resolveThumbnail(course.thumbnail)} 
-                            alt={course.title} 
-                            className="w-full h-full object-cover" 
+                        <BlurImage
+                            src={resolveThumbnail(course.thumbnail)}
+                            alt={course.title}
+                            className="w-full h-full object-cover"
                         />
                     </div>
                 </div>

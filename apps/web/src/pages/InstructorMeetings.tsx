@@ -5,6 +5,7 @@ import { LucideChevronLeft, LucidePlus, LucideQrCode, LucideCheckCircle2, Lucide
 import toast from "../utils/toast";
 import LoadingSpinner from "../components/LoadingSpinner";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 import { PortalModal } from "../components/PortalModal";
 import { ConfirmModal } from "../components/ConfirmModal";
 
@@ -570,14 +571,10 @@ export default function InstructorMeetings() {
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div className="h-9 w-9 rounded-lg bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-700 dark:text-zinc-300 text-xs font-semibold overflow-hidden shrink-0">
                                                     {user.avatarUrl ? (
-                                                        <img 
-                                                            src={user.avatarUrl} 
-                                                            alt={user.name} 
+                                                        <BlurImage
+                                                            src={user.avatarUrl}
+                                                            alt={user.name}
                                                             className="w-full h-full object-cover"
-                                                            onError={(e) => {
-                                                                const target = e.target as HTMLImageElement;
-                                                                target.style.display = 'none';
-                                                            }}
                                                         />
                                                     ) : (
                                                         <span>{user.name?.charAt(0).toUpperCase()}</span>

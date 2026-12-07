@@ -51,6 +51,7 @@ import { ThemeTogglerButton } from "../components/motion";
 import CompanyTalentModal, {
   CompanyTalent,
 } from "../components/company/CompanyTalentModal";
+import BlurImage from "../components/BlurImage";
 
 // Helper to format uppercase availability to title case
 function formatAvailability(avail?: string | null) {
@@ -1314,10 +1315,11 @@ export default function CompanyPortalPage() {
                             <td className="py-3 px-4">
                               <div className="flex items-center gap-3">
                                 {talent.user.avatarUrl ? (
-                                  <img
+                                  <BlurImage
                                     src={talent.user.avatarUrl}
                                     alt={talent.user.name}
-                                    className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
+                                    containerClassName="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0"
+                                    className="w-full h-full object-cover"
                                   />
                                 ) : (
                                   <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-semibold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
@@ -1432,10 +1434,11 @@ export default function CompanyPortalPage() {
                         <div className="flex items-start justify-between gap-3 mb-2.5">
                           <div className="flex items-center gap-3 min-w-0">
                             {talent.user.avatarUrl ? (
-                              <img
+                              <BlurImage
                                 src={talent.user.avatarUrl}
                                 alt={talent.user.name}
-                                className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
+                                containerClassName="relative w-10 h-10 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0"
+                                className="w-full h-full object-cover"
                               />
                             ) : (
                               <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">
@@ -1783,10 +1786,11 @@ export default function CompanyPortalPage() {
                                               <GripVertical className="w-3.5 h-3.5" />
                                             </div>
                                             {talent.user.avatarUrl ? (
-                                              <img
+                                              <BlurImage
                                                 src={talent.user.avatarUrl}
                                                 alt={talent.user.name}
-                                                className="w-7 h-7 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0 mt-0.5"
+                                                containerClassName="relative w-7 h-7 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0 mt-0.5"
+                                                className="w-full h-full object-cover"
                                               />
                                             ) : (
                                               <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0 mt-0.5">
@@ -2039,10 +2043,11 @@ export default function CompanyPortalPage() {
                             <div className="flex items-start justify-between gap-3 mb-2.5">
                               <div className="flex items-center gap-3 min-w-0">
                                 {talent.user.avatarUrl ? (
-                                  <img
+                                  <BlurImage
                                     src={talent.user.avatarUrl}
                                     alt={talent.user.name}
-                                    className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
+                                    containerClassName="relative w-10 h-10 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0"
+                                    className="w-full h-full object-cover"
                                   />
                                 ) : (
                                   <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">

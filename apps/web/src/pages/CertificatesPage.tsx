@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { LucideDownload, LucideAward, LucideEye, LucideLoader2, LucideX, LucideCalendar, LucideExternalLink } from "lucide-react";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
 import { PortalModal } from "../components/PortalModal";
 import api from "../utils/api";
 import toast from "../utils/toast";
@@ -58,10 +59,11 @@ function CertificatePreviewContent({ cert }: { cert: CertificateItem }) {
     if (isImg) {
         return (
             <div className="w-full flex items-center justify-center p-2 md:p-4">
-                <img
+                <BlurImage
                     src={cert.url}
                     alt={cert.name}
-                    className="w-full h-auto max-h-[75vh] object-contain rounded-xl shadow-md border border-zinc-200 bg-white"
+                    containerClassName="relative w-full overflow-hidden rounded-xl shadow-md border border-zinc-200 bg-white"
+                    className="w-full h-auto max-h-[75vh] object-contain"
                 />
             </div>
         );
@@ -173,10 +175,20 @@ export default function CertificatesPage() {
             </div>
 
             {isLoading ? (
-                <div className="grid md:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
                     {[...Array(2)].map((_, i) => (
-                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-6">
-                            <Skeleton className="h-20 w-full" variant="rounded" />
+                        <div key={i} className="p-5 sm:p-6 rounded-2xl border border-zinc-200/80 bg-white dark:border-zinc-800/80 dark:bg-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="flex items-center gap-4 min-w-0 flex-1">
+                                <Skeleton className="w-12 h-12 shrink-0" variant="rounded" />
+                                <div className="space-y-2 flex-1">
+                                    <Skeleton className="h-4 w-2/3" variant="rectangle" />
+                                    <Skeleton className="h-3 w-36" variant="rectangle" />
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                                <Skeleton className="h-9 w-28" variant="rounded" />
+                                <Skeleton className="h-9 w-24" variant="rounded" />
+                            </div>
                         </div>
                     ))}
                 </div>

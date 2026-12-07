@@ -45,6 +45,7 @@ import { jwtDecode } from 'jwt-decode';
 import toast from "../utils/toast";
 import api from '../utils/api';
 import { compressImage } from '../utils/image';
+import BlurImage from '../components/BlurImage';
 import {
     ConditionOperator,
     FIELD_TYPE_LABELS,
@@ -778,7 +779,7 @@ export default function AdminFormEditorPage() {
 
                                             {resolvedDesktopCover ? (
                                                 <div className="relative w-full aspect-[2.25/1] rounded-xl overflow-hidden border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                                                    <img
+                                                    <BlurImage
                                                         src={resolvedDesktopCover}
                                                         alt="Banner de capa Desktop"
                                                         className="w-full h-full object-cover"
@@ -863,7 +864,7 @@ export default function AdminFormEditorPage() {
 
                                             {resolvedMobileCover ? (
                                                 <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-                                                    <img
+                                                    <BlurImage
                                                         src={resolvedMobileCover}
                                                         alt="Banner de capa Mobile"
                                                         className="w-full h-full object-cover"

@@ -2,6 +2,7 @@ import { LucidePlayCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { resolveThumbnail } from "../utils/url";
+import BlurImage from "./BlurImage";
 
 interface CourseCardProps {
   id: string;
@@ -27,7 +28,7 @@ export function CourseCard({ id, title, instructor, thumbnail, category, rating 
       <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl overflow-hidden transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm h-full flex flex-col">
         {/* Thumbnail Container */}
         <div className="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-800">
-          <img
+          <BlurImage
             src={resolveThumbnail(thumbnail)}
             alt={title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

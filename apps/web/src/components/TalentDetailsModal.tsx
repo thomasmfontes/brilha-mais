@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { PortalModal } from './PortalModal';
 import Tooltip from './Tooltip';
+import BlurImage from './BlurImage';
 import api from '../utils/api';
 import toast from "../utils/toast";
 import { formatPhoneMask } from '../utils/formatters';
@@ -211,10 +212,11 @@ export default function TalentDetailsModal({
                     <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1 pr-8 sm:pr-0">
                             {currentTalent.user?.avatarUrl ? (
-                                <img
+                                <BlurImage
                                     src={currentTalent.user.avatarUrl}
                                     alt={currentTalent.user.name}
-                                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-zinc-200/80 dark:border-zinc-700 shrink-0 shadow-2xs mt-0.5 sm:mt-0"
+                                    containerClassName="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-zinc-200/80 dark:border-zinc-700 shrink-0 shadow-2xs mt-0.5 sm:mt-0"
+                                    className="w-full h-full object-cover"
                                 />
                             ) : (
                                 <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-amber-50 dark:bg-amber-500/10 text-[#F19B0A] dark:text-amber-400 font-semibold text-lg sm:text-xl flex items-center justify-center border border-amber-200/60 dark:border-amber-500/20 shrink-0 shadow-2xs mt-0.5 sm:mt-0">

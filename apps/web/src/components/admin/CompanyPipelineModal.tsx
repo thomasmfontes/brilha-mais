@@ -13,6 +13,7 @@ import { toast } from "../../utils/toast";
 import { PortalModal } from "../PortalModal";
 import LoadingSpinner from "../LoadingSpinner";
 import Tooltip from "../Tooltip";
+import BlurImage from "../BlurImage";
 
 interface CandidateInteraction {
   id: string;
@@ -260,10 +261,11 @@ export function CompanyPipelineModal({
                     {/* Student Info */}
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       {talent.user.avatarUrl ? (
-                        <img
+                        <BlurImage
                           src={talent.user.avatarUrl}
                           alt={talent.user.name}
-                          className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-zinc-700 shrink-0"
+                          containerClassName="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-zinc-700 shrink-0"
+                          className="w-full h-full object-cover"
                         />
                       ) : (
                         <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold text-xs flex items-center justify-center border border-slate-200 dark:border-zinc-700 shrink-0">

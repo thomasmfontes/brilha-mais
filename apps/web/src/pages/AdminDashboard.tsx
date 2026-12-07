@@ -16,6 +16,8 @@ import { formatPhoneMask } from "../utils/formatters";
 import { LucideBriefcase, LucideDownload, LucidePhone, LucideEye, LucideFileText, LucideCheckCircle2, LucideUserCheck } from "lucide-react";
 import CountUp from "../components/CountUp";
 import Skeleton from "../components/Skeleton";
+import BlurImage from "../components/BlurImage";
+import { AvatarLightboxModal, AvatarPreviewData } from "../components/AvatarLightboxModal";
 
 interface Category {
     id: string;
@@ -84,7 +86,9 @@ const TalentSkeleton = () => (
     <tr className="border-b border-slate-100 dark:border-zinc-800 last:border-0">
         <td className="px-5 py-3.5">
             <div className="flex items-center gap-3">
-                <Skeleton className="h-9 w-9" variant="circle" />
+                <div aria-hidden="true" className="h-9 w-9 rounded-full overflow-hidden relative bg-slate-200 dark:bg-zinc-800 shrink-0">
+                    <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                </div>
                 <div className="space-y-1.5">
                     <Skeleton className="h-4 w-36" variant="rectangle" />
                     <Skeleton className="h-3 w-48" variant="rectangle" />
@@ -121,26 +125,32 @@ const TalentSkeleton = () => (
 );
 
 const UserSkeleton = () => (
-    <tr className="border-b border-border dark:border-zinc-800 last:border-0">
-        <td className="px-8 py-6">
-            <div className="flex items-center gap-4">
-                <Skeleton className="h-10 w-10" variant="circle" />
-                <div className="space-y-2">
+    <tr className="border-b border-slate-100 dark:border-zinc-800 last:border-0">
+        <td className="px-5 py-3.5">
+            <div className="flex items-center gap-3">
+                <div aria-hidden="true" className="h-9 w-9 rounded-full overflow-hidden relative bg-slate-200 dark:bg-zinc-800 shrink-0">
+                    <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                </div>
+                <div className="space-y-1.5">
                     <Skeleton className="h-4 w-32" variant="rectangle" />
-                    <Skeleton className="h-3 w-48" variant="rectangle" />
+                    <Skeleton className="h-3 w-44" variant="rectangle" />
                 </div>
             </div>
         </td>
-        <td className="px-8 py-6"><Skeleton className="h-8 w-24" variant="rounded" /></td>
-        <td className="px-8 py-6"><Skeleton className="h-6 w-32" variant="rounded" /></td>
-        <td className="px-8 py-6 text-right"><Skeleton className="h-8 w-8 ml-auto" variant="rounded" /></td>
+        <td className="px-5 py-3.5"><Skeleton className="h-7 w-24" variant="rounded" /></td>
+        <td className="px-5 py-3.5"><Skeleton className="h-6 w-28" variant="rounded" /></td>
+        <td className="px-5 py-3.5"><Skeleton className="h-6 w-24" variant="rounded" /></td>
+        <td className="px-5 py-3.5"><Skeleton className="h-4 w-24" variant="rectangle" /></td>
+        <td className="px-5 py-3.5 text-right"><Skeleton className="h-8 w-8 ml-auto" variant="rounded" /></td>
     </tr>
 );
 
 const UserCardSkeleton = () => (
     <div className="bg-card dark:bg-zinc-900 border border-border dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-6">
         <div className="flex items-center gap-4">
-            <Skeleton className="h-12 w-12 shrink-0" variant="circle" />
+            <div aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full overflow-hidden relative bg-slate-200 dark:bg-zinc-800">
+                <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+            </div>
             <div className="space-y-2 flex-1">
                 <Skeleton className="h-4 w-2/3" variant="rectangle" />
                 <Skeleton className="h-3 w-1/2" variant="rectangle" />
@@ -160,7 +170,9 @@ const TalentCardSkeleton = () => (
     <div className="bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-4 overflow-hidden">
         <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0 flex-1">
-                <Skeleton className="h-11 w-11 shrink-0" variant="circle" />
+                <div aria-hidden="true" className="h-11 w-11 shrink-0 rounded-full overflow-hidden relative bg-slate-200 dark:bg-zinc-800">
+                    <div className="absolute inset-0 scale-110 blur-md bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
+                </div>
                 <div className="space-y-1.5 min-w-0 flex-1">
                     <Skeleton className="h-4 w-32 max-w-[80%]" variant="rectangle" />
                     <Skeleton className="h-3 w-44 max-w-[95%]" variant="rectangle" />
@@ -318,7 +330,7 @@ export default function AdminDashboard() {
         });
     }, [talents, talentSearchQuery, talentTurmaFilter, talentResumeFilter, talentStatusFilter]);
 
-    const [previewAvatar, setPreviewAvatar] = useState<{ id: string; url: string; name: string } | null>(null);
+    const [previewAvatar, setPreviewAvatar] = useState<AvatarPreviewData | null>(null);
     const [isUpdatingAvatarFor, setIsUpdatingAvatarFor] = useState<string | null>(null);
     const [targetUserIdForAvatar, setTargetUserIdForAvatar] = useState<string | null>(null);
     const [isTurmaAreaModalOpen, setIsTurmaAreaModalOpen] = useState(false);
@@ -1519,16 +1531,25 @@ export default function AdminDashboard() {
                                             <td className="px-5 py-3.5">
                                                 <div className="flex items-center gap-3">
                                                     <button 
-                                                        onClick={() => setPreviewAvatar({ 
-                                                            id: user.id,
-                                                            url: user.avatarUrl?.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`, 
-                                                            name: user.name || '' 
-                                                        })}
+                                                        onClick={(e) => {
+                                                            const rect = e.currentTarget.getBoundingClientRect();
+                                                            setPreviewAvatar({ 
+                                                                id: user.id,
+                                                                url: user.avatarUrl ? (user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`) : '', 
+                                                                name: user.name || '',
+                                                                originRect: {
+                                                                    left: rect.left,
+                                                                    top: rect.top,
+                                                                    width: rect.width,
+                                                                    height: rect.height,
+                                                                },
+                                                            });
+                                                        }}
                                                         className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 hover:ring-2 hover:ring-amber-400/20 transition-all"
                                                         title="Clique para visualizar ou alterar foto"
                                                     >
                                                         {user.avatarUrl
-                                                            ? <img src={user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`} alt={user.name || ''} className={`h-full w-full object-cover ${isUpdatingAvatarFor === user.id ? 'opacity-30 blur-[2px]' : ''}`} referrerPolicy="no-referrer" />
+                                                            ? <BlurImage src={user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`} alt={user.name || ''} className={`h-full w-full object-cover ${isUpdatingAvatarFor === user.id ? 'opacity-30 blur-[2px]' : ''}`} referrerPolicy="no-referrer" />
                                                             : <span className={isUpdatingAvatarFor === user.id ? 'opacity-0' : ''}>{user.name?.charAt(0) || '?'}</span>
                                                         }
                                                         
@@ -1764,15 +1785,24 @@ export default function AdminDashboard() {
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="flex items-center gap-3 min-w-0">
                                         <button 
-                                            onClick={() => setPreviewAvatar({ 
-                                                id: user.id,
-                                                url: user.avatarUrl?.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`, 
-                                                name: user.name || '' 
-                                            })}
+                                            onClick={(e) => {
+                                                const rect = e.currentTarget.getBoundingClientRect();
+                                                setPreviewAvatar({ 
+                                                    id: user.id,
+                                                    url: user.avatarUrl ? (user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`) : '', 
+                                                    name: user.name || '',
+                                                    originRect: {
+                                                        left: rect.left,
+                                                        top: rect.top,
+                                                        width: rect.width,
+                                                        height: rect.height,
+                                                    },
+                                                });
+                                            }}
                                             className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs hover:border-amber-400 transition-all"
                                         >
                                             {user.avatarUrl
-                                                ? <img src={user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`} alt={user.name || ''} className={`h-full w-full object-cover ${isUpdatingAvatarFor === user.id ? 'opacity-30 blur-[2px]' : ''}`} referrerPolicy="no-referrer" />
+                                                ? <BlurImage src={user.avatarUrl.startsWith('http') ? user.avatarUrl : `${API_URL}${user.avatarUrl}`} alt={user.name || ''} className={`h-full w-full object-cover ${isUpdatingAvatarFor === user.id ? 'opacity-30 blur-[2px]' : ''}`} referrerPolicy="no-referrer" />
                                                 : <span className={`text-sm ${isUpdatingAvatarFor === user.id ? 'opacity-0' : ''}`}>{user.name?.charAt(0) || '?'}</span>
                                             }
                                             
@@ -2059,7 +2089,7 @@ export default function AdminDashboard() {
                                                         <div className="flex items-center gap-3">
                                                             <div className="relative h-9 w-9 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs">
                                                                 {talent.user?.avatarUrl ? (
-                                                                    <img
+                                                                    <BlurImage
                                                                         src={talent.user.avatarUrl.startsWith('http') ? talent.user.avatarUrl : `${API_URL}${talent.user.avatarUrl}`}
                                                                         alt={talent.user.name || ''}
                                                                         className="h-full w-full object-cover"
@@ -2323,7 +2353,7 @@ export default function AdminDashboard() {
                                             <div className="flex items-center gap-3 min-w-0 flex-1">
                                                 <div className="h-11 w-11 rounded-full flex items-center justify-center font-medium text-xs text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 overflow-hidden shadow-2xs">
                                                     {talent.user?.avatarUrl ? (
-                                                        <img
+                                                        <BlurImage
                                                             src={talent.user.avatarUrl.startsWith('http') ? talent.user.avatarUrl : `${API_URL}${talent.user.avatarUrl}`}
                                                             alt={talent.user.name || ''}
                                                             className="h-full w-full object-cover"
@@ -3042,68 +3072,12 @@ export default function AdminDashboard() {
                 accept="image/*;capture=camera" 
             />
 
-            {/* Lightbox for Avatars */}
-            {/* Modal de Pré-visualização da Foto de Perfil */}
-            <PortalModal
-                isOpen={!!previewAvatar}
+            {/* Modal de Pré-visualização da Foto de Perfil com transição a partir da origem */}
+            <AvatarLightboxModal
+                previewAvatar={previewAvatar}
                 onClose={() => setPreviewAvatar(null)}
-                className="relative z-[100000] w-full max-w-md"
-            >
-                {previewAvatar && (
-                    <div className="relative w-full aspect-square bg-zinc-950 rounded-2xl overflow-hidden shadow-2xl border border-zinc-200/80 dark:border-zinc-800">
-                        {previewAvatar.url ? (
-                            <img
-                                src={previewAvatar.url}
-                                alt={previewAvatar.name}
-                                className="w-full h-full object-cover select-none"
-                                decoding="sync"
-                            />
-                        ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-400 font-semibold text-6xl">
-                                {previewAvatar.name.charAt(0)}
-                            </div>
-                        )}
-
-                        {/* Clean Scrim Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent pointer-events-none" />
-
-                        {/* Close Button Top Right */}
-                        <button
-                            type="button"
-                            onClick={() => setPreviewAvatar(null)}
-                            className="absolute top-4 right-4 h-9 w-9 rounded-xl bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-xs transition-colors cursor-pointer border border-white/10"
-                            title="Fechar"
-                        >
-                            <LucideX className="h-4 w-4" />
-                        </button>
-
-                        {/* Bottom Identity & Action Bar */}
-                        <div className="absolute bottom-0 left-0 w-full p-5 sm:p-6 flex items-end justify-between gap-4">
-                            <div className="min-w-0">
-                                <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate leading-tight">
-                                    {previewAvatar.name}
-                                </h3>
-                                <div className="flex items-center gap-1.5 mt-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#F19B0A]" />
-                                    <p className="text-xs text-white/70 font-medium">Foto de perfil</p>
-                                </div>
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    handleListAvatarEditClick(previewAvatar.id);
-                                    setPreviewAvatar(null);
-                                }}
-                                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F19B0A] hover:bg-[#D98B08] active:scale-[0.98] text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-2xs shrink-0 cursor-pointer"
-                            >
-                                <LucideCamera className="h-4 w-4" />
-                                <span>Trocar foto</span>
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </PortalModal>
+                onChangePhoto={handleListAvatarEditClick}
+            />
         </div>
     );
 }

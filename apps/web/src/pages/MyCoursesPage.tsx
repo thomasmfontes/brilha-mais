@@ -31,7 +31,7 @@ export default function MyCoursesPage() {
     };
 
     useEffect(() => {
-        fetchMyCourses();
+        fetchMyCourses(useCourseStore.getState().myCourses.length > 0);
     }, [fetchMyCourses]);
 
     const enrolledCourses = myCourses;
@@ -60,21 +60,28 @@ export default function MyCoursesPage() {
             </div>
 
             {/* Courses Grid */}
-            {isLoading ? (
+            {isLoading && myCourses.length === 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-                    {[...Array(3)].map((_, i) => (
-                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 space-y-4 h-[320px] flex flex-col justify-between">
-                            <Skeleton className="aspect-video w-full" variant="rounded" />
-                            <div className="space-y-2 flex-1 pt-2">
-                                <Skeleton className="h-4 w-3/4" variant="rectangle" />
-                                <Skeleton className="h-3 w-1/2" variant="rectangle" />
+                    {[...Array(4)].map((_, i) => (
+                        <div key={i} className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl overflow-hidden flex flex-col">
+                            <div
+                                aria-hidden="true"
+                                className="aspect-video w-full overflow-hidden relative bg-zinc-200 dark:bg-zinc-800"
+                            >
+                                <div className="absolute inset-0 scale-110 blur-lg bg-gradient-to-br from-amber-400/30 via-zinc-300/70 to-zinc-400/50 dark:from-amber-500/20 dark:via-zinc-700 dark:to-zinc-900 animate-pulse" />
                             </div>
-                            <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
-                                <div className="flex justify-between">
-                                    <Skeleton className="h-2 w-1/4" variant="rectangle" />
-                                    <Skeleton className="h-2 w-8" variant="rectangle" />
+                            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                                <div className="space-y-1.5">
+                                    <Skeleton className="h-4 w-3/4" variant="rectangle" />
+                                    <Skeleton className="h-3 w-1/2" variant="rectangle" />
                                 </div>
-                                <Skeleton className="h-1.5 w-full" variant="rectangle" />
+                                <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
+                                    <div className="flex justify-between">
+                                        <Skeleton className="h-2.5 w-16" variant="rectangle" />
+                                        <Skeleton className="h-2.5 w-8" variant="rectangle" />
+                                    </div>
+                                    <Skeleton className="h-1.5 w-full" variant="rectangle" />
+                                </div>
                             </div>
                         </div>
                     ))}
