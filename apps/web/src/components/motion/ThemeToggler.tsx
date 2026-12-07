@@ -6,6 +6,7 @@ import { LucideMonitor, LucideMoon, LucideSun } from "lucide-react";
 import {
     applyThemeToDom,
     getSystemTheme,
+    syncMetaThemeColor,
     useTheme,
     type ResolvedTheme,
     type ThemeSelection,
@@ -16,7 +17,8 @@ export type Direction = "btt" | "ttb" | "ltr" | "rtl";
 
 type ViewTransitionLike = {
     ready: Promise<void>;
-    finished: Promise<void>;
+    finished?: Promise<void>;
+    skipTransition?: () => void;
 };
 
 type DocumentWithViewTransition = Document & {
@@ -40,27 +42,20 @@ export interface ThemeTogglerProps {
     children?: ChildrenRender;
 }
 
-function getClipKeyframes(direction: Direction): [string, string] {
-    switch (direction) {
-        case "ltr":
-            return ["inset(0 100% 0 0)", "inset(0 0 0 0)"];
-        case "rtl":
-            return ["inset(0 0 0 100%)", "inset(0 0 0 0)"];
-        case "ttb":
-            return ["inset(0 0 100% 0)", "inset(0 0 0 0)"];
-        case "btt":
-            return ["inset(100% 0 0 0)", "inset(0 0 0 0)"];
-        default:
-            return ["inset(0 100% 0 0)", "inset(0 0 0 0)"];
-    }
-}
-
 const ICON_ANIMATION_DURATION_S = 0.18;
 const ICON_SWAP_DELAY_MS = 200;
 
+function cleanupTransitionFlags() {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    delete root.dataset.themeTransition;
+    root.classList.remove("theme-transitioning");
+}
+
 /**
  * Primitive ported from Animate UI's ThemeToggler effect.
- * Uses the native View Transitions API with flushSync for a smooth full-page wipe.
+ * Uses declarative View Transition CSS keyframes with flushSync so frame 0 starts
+ * clipped immediately without flashing on mobile Safari/WebKit.
  */
 export function ThemeToggler({
     theme,
@@ -79,12 +74,15 @@ export function ThemeToggler({
     });
     const transitionSeqRef = useRef(0);
     const delayTimerRef = useRef<number | null>(null);
+    const activeTransitionRef = useRef<ViewTransitionLike | null>(null);
 
     useEffect(() => {
         return () => {
             if (delayTimerRef.current !== null) {
                 window.clearTimeout(delayTimerRef.current);
             }
+            activeTransitionRef.current?.skipTransition?.();
+            cleanupTransitionFlags();
         };
     }, []);
 
@@ -94,8 +92,6 @@ export function ThemeToggler({
             resolved: resolvedTheme,
         });
     }, [theme, resolvedTheme]);
-
-    const [fromClip, toClip] = getClipKeyframes(direction);
 
     const toggleTheme = useCallback(
         async (nextTheme: ThemeSelection) => {
@@ -127,6 +123,8 @@ export function ThemeToggler({
                 !doc.startViewTransition ||
                 prefersReducedMotion
             ) {
+                activeTransitionRef.current?.skipTransition?.();
+                cleanupTransitionFlags();
                 flushSync(() => {
                     applyThemeToDom(nextResolved);
                     setTheme(nextTheme);
@@ -149,12 +147,18 @@ export function ThemeToggler({
                     : "light";
 
             if (nextResolved === currentDomResolved) {
+                cleanupTransitionFlags();
                 flushSync(() => {
                     applyThemeToDom(nextResolved);
                     setTheme(nextTheme);
                 });
                 return;
             }
+
+            activeTransitionRef.current?.skipTransition?.();
+            const root = document.documentElement;
+            root.dataset.themeTransition = direction;
+            root.classList.add("theme-transitioning");
 
             try {
                 const transition = doc.startViewTransition(() => {
@@ -163,29 +167,24 @@ export function ThemeToggler({
                         setTheme(nextTheme);
                     });
                 });
+                activeTransitionRef.current = transition;
 
-                await transition.ready;
-
-                if (seq !== transitionSeqRef.current) return;
-
-                await document.documentElement
-                    .animate(
-                        { clipPath: [fromClip, toClip] },
-                        {
-                            duration: 600,
-                            easing: "ease-in-out",
-                            pseudoElement: "::view-transition-new(root)",
-                        },
-                    )
-                    .finished.catch(() => {});
+                await (transition.finished ?? transition.ready);
             } catch {
                 if (seq === transitionSeqRef.current) {
+                    cleanupTransitionFlags();
                     applyThemeToDom(nextResolved);
                     setTheme(nextTheme);
                 }
+            } finally {
+                if (seq === transitionSeqRef.current) {
+                    activeTransitionRef.current = null;
+                    cleanupTransitionFlags();
+                    syncMetaThemeColor(nextResolved);
+                }
             }
         },
-        [onImmediateChange, fromClip, toClip, setTheme],
+        [onImmediateChange, direction, setTheme],
     );
 
     return (

@@ -46,18 +46,25 @@ export function resolveTheme(selection: ThemeSelection): ResolvedTheme {
     return selection === "system" ? getSystemTheme() : selection;
 }
 
-export function applyThemeToDom(resolved: ResolvedTheme): void {
+export function syncMetaThemeColor(resolved: ResolvedTheme): void {
     if (typeof document === "undefined") return;
-    const root = document.documentElement;
-    root.classList.toggle("dark", resolved === "dark");
-    root.style.colorScheme = resolved;
-
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
         metaThemeColor.setAttribute(
             "content",
             resolved === "dark" ? "#09090B" : "#FAFAF9",
         );
+    }
+}
+
+export function applyThemeToDom(resolved: ResolvedTheme): void {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    root.classList.toggle("dark", resolved === "dark");
+    root.style.colorScheme = resolved;
+
+    if (!root.dataset.themeTransition) {
+        syncMetaThemeColor(resolved);
     }
 }
 

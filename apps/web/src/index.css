@@ -424,6 +424,72 @@ input[type="month"]::-webkit-date-and-time-value {
   mix-blend-mode: normal;
 }
 
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+@keyframes theme-wipe-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes theme-wipe-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes theme-wipe-ttb {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes theme-wipe-btt {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-theme-transition="ltr"]::view-transition-new(root) {
+  animation: theme-wipe-ltr 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+html[data-theme-transition="rtl"]::view-transition-new(root) {
+  animation: theme-wipe-rtl 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+html[data-theme-transition="ttb"]::view-transition-new(root) {
+  animation: theme-wipe-ttb 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+html[data-theme-transition="btt"]::view-transition-new(root) {
+  animation: theme-wipe-btt 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
 /* Sileo toasts in Dark Mode: elevated dark surface with crisp hairline contour */
 .dark [data-sileo-pill],
 .dark [data-sileo-body] {
