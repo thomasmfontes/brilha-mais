@@ -586,12 +586,10 @@ export default function InstructorSubmissions() {
                                                 </div>
                                                 <LucideChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${showEnunciado ? 'rotate-180' : ''}`} />
                                             </button>
-                                            <AutoHeight className="bg-white border-t border-slate-100">
-                                                {showEnunciado && (
-                                                    <div className="p-4 text-xs text-slate-600 leading-relaxed font-normal whitespace-pre-wrap">
-                                                        {selectedSubmission.lesson.content}
-                                                    </div>
-                                                )}
+                                            <AutoHeight isOpen={showEnunciado} className="bg-white border-t border-slate-100">
+                                                <div className="p-4 text-xs text-slate-600 leading-relaxed font-normal whitespace-pre-wrap">
+                                                    {selectedSubmission.lesson.content}
+                                                </div>
                                             </AutoHeight>
                                         </div>
                                     )}

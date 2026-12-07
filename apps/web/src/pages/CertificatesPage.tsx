@@ -21,10 +21,11 @@ interface CertificateItem {
     createdAt: string;
 }
 
-const isImageFile = (url: string, name: string) => {
-    const lowerUrl = url.toLowerCase();
+const isImageFile = (url: string, name: string, type?: string) => {
+    if (type?.toLowerCase().startsWith('image/')) return true;
+    const cleanUrl = url.split('?')[0].toLowerCase();
     const lowerName = name.toLowerCase();
-    return lowerUrl.endsWith('.jpg') || lowerUrl.endsWith('.jpeg') || lowerUrl.endsWith('.png') || lowerUrl.endsWith('.webp') ||
+    return cleanUrl.endsWith('.jpg') || cleanUrl.endsWith('.jpeg') || cleanUrl.endsWith('.png') || cleanUrl.endsWith('.webp') ||
            lowerName.endsWith('.jpg') || lowerName.endsWith('.jpeg') || lowerName.endsWith('.png') || lowerName.endsWith('.webp');
 };
 
@@ -32,7 +33,7 @@ function CertificatePreviewContent({ cert }: { cert: CertificateItem }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState<number>(0);
     const [isPageLoaded, setIsPageLoaded] = useState(false);
-    const isImg = isImageFile(cert.url, cert.name);
+    const isImg = isImageFile(cert.url, cert.name, cert.type);
 
     useEffect(() => {
         setIsPageLoaded(false);

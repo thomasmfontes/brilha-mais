@@ -78,9 +78,8 @@ const SyllabusList = ({
                         )}
                     </button>
 
-                    <AutoHeight className="bg-slate-50/40">
-                        {isExpanded && (
-                            <div className="divide-y divide-slate-100/70">
+                    <AutoHeight isOpen={isExpanded} className="bg-slate-50/40">
+                        <div className="divide-y divide-slate-100/70">
                                 {(module.lessons || []).map((lesson: any, lIdx: number) => {
                                     const isLocked = isLessonLocked(mIdx, lIdx);
                                     const isActive = mIdx === currentModuleIdx && lIdx === currentLessonIdx;
@@ -132,8 +131,7 @@ const SyllabusList = ({
                                         </button>
                                     );
                                 })}
-                            </div>
-                        )}
+                        </div>
                     </AutoHeight>
                 </div>
             );

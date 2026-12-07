@@ -1,4 +1,5 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { AutoHeight } from "../components/motion";
 import {
     LucideChevronLeft, LucidePlay, LucideCheck, LucideFileText,
     LucideX, LucideChevronRight, LucideDownload, LucideZap, LucideBookOpen
@@ -53,6 +54,8 @@ export default function CoursePage() {
     const [quizSubmitted, setQuizSubmitted] = useState(false);
     const [quizCorrect, setQuizCorrect] = useState(false);
     const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
+    const [quizDirection, setQuizDirection] = useState<1 | -1>(1);
+    const shouldReduceMotion = useReducedMotion();
     const [showFeedback, setShowFeedback] = useState(false);
     const [isSubmittingQuiz, setIsSubmittingQuiz] = useState(false);
     
@@ -249,6 +252,7 @@ export default function CoursePage() {
     const handleNextQuestion = () => {
         const questions = currentLesson?.quiz?.questions || [];
         if (currentQuestionIdx < questions.length - 1) {
+            setQuizDirection(1);
             setCurrentQuestionIdx(prev => prev + 1);
             setShowFeedback(false);
         }
@@ -256,6 +260,7 @@ export default function CoursePage() {
 
     const handlePrevQuestion = () => {
         if (currentQuestionIdx > 0) {
+            setQuizDirection(-1);
             setCurrentQuestionIdx(prev => prev - 1);
             setShowFeedback(true);
         }
@@ -566,18 +571,33 @@ export default function CoursePage() {
                                             <div className="w-full flex flex-col">
                                                 {(!quizSubmitted && (!currentLesson.completed || Object.keys(quizAnswers).length > 0)) ? (
                                                     <div key="quiz-interaction-block" className="flex flex-col">
-                                                        <div>
-                                                            {(() => {
-                                                                const questions = currentLesson.quiz?.questions || [];
-                                                                const q = questions[currentQuestionIdx];
-                                                                if (!q) return null;
-                                                                return (
-                                                                    <motion.div 
-                                                                        key={currentQuestionIdx}
-                                                                        initial={{ opacity: 0, y: 6 }}
-                                                                        animate={{ opacity: 1, y: 0 }}
-                                                                        className="space-y-4"
-                                                                    >
+                                                        <AutoHeight>
+                                                            <AnimatePresence mode="wait" initial={false}>
+                                                                {(() => {
+                                                                    const questions = currentLesson.quiz?.questions || [];
+                                                                    const q = questions[currentQuestionIdx];
+                                                                    if (!q) return null;
+                                                                    return (
+                                                                        <motion.div
+                                                                            key={currentQuestionIdx}
+                                                                            initial={
+                                                                                shouldReduceMotion
+                                                                                    ? false
+                                                                                    : { opacity: 0, x: quizDirection * 24 }
+                                                                            }
+                                                                            animate={{ opacity: 1, x: 0 }}
+                                                                            exit={
+                                                                                shouldReduceMotion
+                                                                                    ? undefined
+                                                                                    : { opacity: 0, x: quizDirection * -24 }
+                                                                            }
+                                                                            transition={
+                                                                                shouldReduceMotion
+                                                                                    ? { duration: 0 }
+                                                                                    : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+                                                                            }
+                                                                            className="space-y-4"
+                                                                        >
                                                                         <p className="font-semibold text-sm md:text-base text-slate-900 leading-snug">{q.text}</p>
                                                                         <div className="grid gap-2.5">
                                                                             {q.options.map((opt: any, oIdx: number) => {
@@ -652,7 +672,8 @@ export default function CoursePage() {
                                                                     </motion.div>
                                                                 );
                                                             })()}
-                                                        </div>
+                                                            </AnimatePresence>
+                                                        </AutoHeight>
 
                                                         <div key="quiz-actions" className="flex items-center gap-3 mt-8 pt-6 border-t border-slate-100">
                                                             {!showFeedback ? (

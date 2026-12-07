@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 
 export interface AutoHeightProps {
     children: React.ReactNode;
+    isOpen?: boolean;
     className?: string;
     transition?: Transition;
     deps?: React.DependencyList;
@@ -10,31 +11,32 @@ export interface AutoHeightProps {
 
 const DEFAULT_TRANSITION: Transition = {
     type: "spring",
-    stiffness: 320,
-    damping: 32,
+    stiffness: 280,
+    damping: 30,
     bounce: 0,
 };
 
 /**
- * Smoothly animates container height whenever its children resize,
- * using ResizeObserver and respecting prefers-reduced-motion.
+ * Smoothly animates container height whenever its children resize
+ * or when toggled via `isOpen`, using ResizeObserver and respecting prefers-reduced-motion.
  */
 export function AutoHeight({
     children,
+    isOpen,
     className = "",
     transition = DEFAULT_TRANSITION,
     deps = [],
 }: AutoHeightProps) {
     const contentRef = useRef<HTMLDivElement>(null);
-    const [height, setHeight] = useState<number | "auto">("auto");
+    const [measuredHeight, setMeasuredHeight] = useState<number | "auto">("auto");
     const shouldReduceMotion = useReducedMotion();
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const el = contentRef.current;
         if (!el) return;
 
         const updateHeight = () => {
-            setHeight(el.getBoundingClientRect().height);
+            setMeasuredHeight(el.getBoundingClientRect().height);
         };
 
         updateHeight();
@@ -44,7 +46,7 @@ export function AutoHeight({
                 const nextHeight =
                     entry.borderBoxSize?.[0]?.blockSize ??
                     entry.contentRect.height;
-                setHeight(nextHeight);
+                setMeasuredHeight(nextHeight);
             }
         });
 
@@ -53,11 +55,19 @@ export function AutoHeight({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, deps);
 
+    const isControlled = isOpen !== undefined;
+    const targetHeight = isControlled && !isOpen ? 0 : measuredHeight;
+    const targetOpacity = isControlled && !isOpen ? 0 : 1;
+
     return (
         <motion.div
             initial={false}
-            animate={{ height }}
+            animate={{
+                height: targetHeight,
+                opacity: targetOpacity,
+            }}
             transition={shouldReduceMotion ? { duration: 0 } : transition}
+            aria-hidden={isControlled ? !isOpen : undefined}
             className={`overflow-hidden ${className}`}
         >
             <div ref={contentRef}>{children}</div>
