@@ -28,6 +28,15 @@ interface RequestWithUser extends Request {
 }
 
 @Injectable()
+export class GoogleAuthGuard extends AuthGuard('google') {
+  getAuthenticateOptions(context: ExecutionContext) {
+    return {
+      prompt: 'select_account',
+    };
+  }
+}
+
+@Injectable()
 export class MicrosoftAuthGuard extends AuthGuard('microsoft') {
   getAuthenticateOptions(context: ExecutionContext) {
     return {
@@ -68,7 +77,7 @@ export class AuthController {
   }
 
   @Get('google/real')
-  @UseGuards(AuthGuard('google'))
+  @UseGuards(GoogleAuthGuard)
   async googleAuthReal(@Req() req: any) {}
 
   @Get('google/callback')

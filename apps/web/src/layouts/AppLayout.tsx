@@ -863,6 +863,8 @@ export function AppLayout() {
             <WelcomeVideoModal
                 isOpen={isWelcomeVideoOpen}
                 onClose={handleCloseWelcomeVideo}
+                onLogout={handleLogout}
+                userEmail={userEmail}
             />
 
             <LocationPickerModal

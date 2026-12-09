@@ -1,16 +1,18 @@
 import React, { useState, useRef } from "react";
 import { PortalModal } from "./PortalModal";
-import { Trophy, Play } from "lucide-react";
+import { Trophy, Play, LogOut } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface WelcomeVideoModalProps {
     isOpen: boolean;
     onClose: () => void;
+    onLogout?: () => void;
+    userEmail?: string;
 }
 
 const VIDEO_SRC = "/brilha-mais-welcome.mp4";
 
-export function WelcomeVideoModal({ isOpen, onClose }: WelcomeVideoModalProps) {
+export function WelcomeVideoModal({ isOpen, onClose, onLogout, userEmail }: WelcomeVideoModalProps) {
     const [videoEnded, setVideoEnded] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
     const [hasStarted, setHasStarted] = useState(false);
@@ -154,6 +156,24 @@ export function WelcomeVideoModal({ isOpen, onClose }: WelcomeVideoModalProps) {
                         )}
                     </AnimatePresence>
                 </div>
+
+                {onLogout && (
+                    <div className="w-full mt-4 pt-3 border-t border-zinc-100 flex flex-col items-center gap-1">
+                        {userEmail && (
+                            <p className="text-[11px] text-zinc-400 truncate max-w-full">
+                                Conectado como <span className="font-medium text-zinc-600">{userEmail}</span>
+                            </p>
+                        )}
+                        <button
+                            type="button"
+                            onClick={onLogout}
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 py-1 px-2 rounded-lg hover:bg-zinc-100 transition-colors cursor-pointer"
+                        >
+                            <LogOut className="h-3.5 w-3.5" />
+                            <span>Sair e entrar com outra conta</span>
+                        </button>
+                    </div>
+                )}
             </div>
         </PortalModal>
     );
