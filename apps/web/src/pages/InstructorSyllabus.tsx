@@ -9,6 +9,7 @@ import type { SileoOptions } from "sileo";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { ConfirmModal } from "../components/ConfirmModal";
 import Skeleton from "../components/Skeleton";
+import { LabelInput } from "../components/motion";
 
 interface Material {
     id?: string;
@@ -903,15 +904,15 @@ export default function InstructorSyllabus() {
                                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                                         {/* Lesson Info */}
                                         <div className="lg:col-span-8 space-y-4">
-                                            <div>
-                                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5 block">Título da aula</label>
-                                                <input
-                                                    className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors"
-                                                    value={lesson.title}
-                                                    onChange={(e) => updateLesson(mIdx, lIdx, { title: e.target.value })}
-                                                    placeholder="Ex: Introdução e conceitos fundamentais"
-                                                />
-                                            </div>
+                                            <LabelInput
+                                                field="Text"
+                                                label="Título da aula"
+                                                type="text"
+                                                corner={10}
+                                                fullWidth
+                                                value={lesson.title}
+                                                onChange={(val) => updateLesson(mIdx, lIdx, { title: val })}
+                                            />
 
                                             <div>
                                                 <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1.5 block">
@@ -927,18 +928,16 @@ export default function InstructorSyllabus() {
 
                                             {lesson.contentType === 'VIDEO' && (
                                                 <div className="space-y-1.5">
-                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Link ou ID do YouTube</label>
-                                                    <div className="relative">
-                                                        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-500">
-                                                            <LucidePlay className="h-4 w-4 fill-current" />
-                                                        </div>
-                                                        <input
-                                                            className="w-full bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg pl-9 pr-3.5 py-2 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 focus:ring-1 focus:ring-slate-400/20 dark:focus:ring-amber-500/20 transition-colors"
-                                                            value={lesson.youtubeId || ''}
-                                                            onChange={(e) => handleYoutubeIdChange(mIdx, lIdx, e.target.value)}
-                                                            placeholder="Cole a URL ou código do vídeo"
-                                                        />
-                                                    </div>
+                                                    <LabelInput
+                                                        field="Url"
+                                                        label="Link ou ID do YouTube"
+                                                        type="text"
+                                                        icon={<LucidePlay className="fill-current text-rose-500" />}
+                                                        corner={10}
+                                                        fullWidth
+                                                        value={lesson.youtubeId || ''}
+                                                        onChange={(val) => handleYoutubeIdChange(mIdx, lIdx, val)}
+                                                    />
                                                 </div>
                                             )}
 
@@ -1075,15 +1074,15 @@ export default function InstructorSyllabus() {
                                                                     </button>
                                                                 </div>
 
-                                                                <div className="space-y-1">
-                                                                    <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">Enunciado da pergunta</label>
-                                                                    <input
-                                                                        className="w-full bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none focus:border-slate-400 dark:focus:border-amber-500 transition-colors font-medium"
-                                                                        value={q.text}
-                                                                        onChange={(e) => updateQuestionText(mIdx, lIdx, qIdx, e.target.value)}
-                                                                        placeholder="Ex: Qual o principal benefício do método?"
-                                                                    />
-                                                                </div>
+                                                                <LabelInput
+                                                                    field="Text"
+                                                                    label="Enunciado da pergunta"
+                                                                    type="text"
+                                                                    corner={10}
+                                                                    fullWidth
+                                                                    value={q.text}
+                                                                    onChange={(val) => updateQuestionText(mIdx, lIdx, qIdx, val)}
+                                                                />
 
                                                                 <div className="space-y-1">
                                                                     <label className="text-xs font-medium text-slate-700 dark:text-zinc-300 block">

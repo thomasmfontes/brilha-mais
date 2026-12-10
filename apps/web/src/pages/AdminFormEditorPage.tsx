@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
+import { LabelInput } from '../components/motion';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
@@ -910,14 +911,22 @@ export default function AdminFormEditorPage() {
 
                             {/* Title */}
                             <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
-                                    Título do Formulário *
-                                </label>
-                                <input
-                                    type="text"
-                                    {...register('title')}
-                                    placeholder="Ex: Cadastro para 1ºTurma Brilha Mais 2027"
-                                    className="w-full h-12 rounded-xl border border-slate-200/90 dark:border-zinc-800 px-4 text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 bg-slate-50/30 dark:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-[#F19B0A] focus:ring-2 focus:ring-[#F19B0A]/15 transition-all"
+                                <Controller
+                                    name="title"
+                                    control={control}
+                                    render={({ field }) => (
+                                        <LabelInput
+                                            field="Text"
+                                            label="Título do Formulário *"
+                                            type="text"
+                                            corner={12}
+                                            fullWidth
+                                            required
+                                            error={!!errors.title}
+                                            value={field.value || ''}
+                                            onChange={field.onChange}
+                                        />
+                                    )}
                                 />
                                 {errors.title && (
                                     <p className="text-xs font-medium text-red-600 dark:text-red-400 mt-1">{errors.title.message}</p>
@@ -1339,23 +1348,20 @@ export default function AdminFormEditorPage() {
                                                                                                 {/* Expanded Options Drawer */}
                                                                                                 {isExpanded && (
                                                                                                     <div className="pl-0 sm:pl-7 pt-3 border-t border-slate-100 dark:border-zinc-800 space-y-4">
-                                                                                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                                                                                                            <div className="space-y-1">
-                                                                                                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
-                                                                                                                    Texto de Ajuda / Subtítulo
-                                                                                                                </label>
-                                                                                                                <input
-                                                                                                                    type="text"
-                                                                                                                    value={field.description || ''}
-                                                                                                                    onChange={(e) =>
-                                                                                                                        updateField(sIdx, fIdx, {
-                                                                                                                            description: e.target.value,
-                                                                                                                        })
-                                                                                                                    }
-                                                                                                                    placeholder="Ex: Informe com DDD, apenas números..."
-                                                                                                                    className="w-full h-9 px-3 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A]"
-                                                                                                                />
-                                                                                                            </div>
+                                                                                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end">
+                                                                                                            <LabelInput
+                                                                                                                field="Text"
+                                                                                                                label="Texto de Ajuda"
+                                                                                                                type="text"
+                                                                                                                corner={12}
+                                                                                                                fullWidth
+                                                                                                                value={field.description || ''}
+                                                                                                                onChange={(val) =>
+                                                                                                                    updateField(sIdx, fIdx, {
+                                                                                                                        description: val,
+                                                                                                                    })
+                                                                                                                }
+                                                                                                            />
 
                                                                                                             <div className="space-y-1">
                                                                                                                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
@@ -1484,23 +1490,23 @@ export default function AdminFormEditorPage() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
-                                    Link Público (Slug)
-                                </label>
-                                <div className="flex items-center rounded-xl border border-slate-200/90 dark:border-zinc-800 overflow-hidden bg-slate-50 dark:bg-zinc-950 focus-within:border-[#F19B0A] focus-within:bg-white dark:focus-within:bg-zinc-950 transition-all shadow-2xs">
-                                    <span className="px-2.5 sm:px-3.5 text-xs text-slate-400 dark:text-zinc-400 font-mono border-r border-slate-200/80 dark:border-zinc-800 py-2.5 bg-slate-100/60 dark:bg-zinc-900 shrink-0">
-                                        /inscricao/
-                                    </span>
-                                    <input
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
+                            <Controller
+                                name="slug"
+                                control={control}
+                                render={({ field }) => (
+                                    <LabelInput
+                                        field="Text"
+                                        label="Link Público (Slug)"
                                         type="text"
-                                        {...register('slug')}
-                                        placeholder={slugifyClient(watchedValues.title || 'meu-formulario')}
-                                        className="flex-1 min-w-0 h-10 px-3 text-xs font-mono text-slate-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 bg-transparent focus:outline-none"
+                                        prefix="/inscricao/"
+                                        corner={12}
+                                        fullWidth
+                                        value={field.value || ''}
+                                        onChange={field.onChange}
                                     />
-                                </div>
-                            </div>
+                                )}
+                            />
 
                             <div className="space-y-1.5">
                                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
@@ -1635,17 +1641,21 @@ export default function AdminFormEditorPage() {
                         </div>
 
                         <div className="pt-4 border-t border-slate-100 dark:border-zinc-800 space-y-4">
-                            <div className="space-y-1.5">
-                                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">
-                                    Título da Tela de Confirmação
-                                </label>
-                                <input
-                                    type="text"
-                                    {...register('confirmationTitle')}
-                                    placeholder="Inscrição recebida com sucesso!"
-                                    className="w-full h-10 px-3.5 rounded-xl border border-slate-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-semibold text-slate-800 dark:text-zinc-100 dark:placeholder:text-zinc-500 focus:outline-none focus:border-[#F19B0A] shadow-2xs"
-                                />
-                            </div>
+                            <Controller
+                                name="confirmationTitle"
+                                control={control}
+                                render={({ field }) => (
+                                    <LabelInput
+                                        field="Text"
+                                        label="Título da Tela de Confirmação"
+                                        type="text"
+                                        corner={12}
+                                        fullWidth
+                                        value={field.value || ''}
+                                        onChange={field.onChange}
+                                    />
+                                )}
+                            />
 
                             <div className="space-y-1.5">
                                 <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-400">

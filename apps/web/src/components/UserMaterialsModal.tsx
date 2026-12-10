@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LucideFolder, LucideUpload, LucideTrash2, LucideFileText, LucideDownload, LucideX, LucideLoader2, LucideAward, LucideGraduationCap } from 'lucide-react';
 import { PortalModal } from './PortalModal';
+import { LabelInput } from './motion';
 import api from '../utils/api';
 import toast from "../utils/toast";
 
@@ -233,20 +234,17 @@ export default function UserMaterialsModal({ isOpen, onClose, userId, userName }
                                             {pendingFile.category === 'CERTIFICATE' ? <LucideAward className="h-5 w-5" /> : <LucideFileText className="h-5 w-5" />}
                                         </div>
                                         <div className="min-w-0 flex-1">
-                                            <p className="text-xs font-semibold text-amber-900 dark:text-amber-300 mb-1">
-                                                {pendingFile.category === 'CERTIFICATE' ? 'Título do Certificado' : 'Nome do Arquivo'}
-                                            </p>
-                                            <div className="flex items-center bg-white dark:bg-zinc-950 border border-amber-300 dark:border-amber-500/40 rounded-lg px-3 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/20 transition-all">
-                                                <input 
-                                                    autoFocus
-                                                    type="text" 
-                                                    value={pendingFile.customName}
-                                                    onChange={e => setPendingFile({ ...pendingFile, customName: e.target.value })}
-                                                    className="flex-1 bg-transparent py-2 text-xs font-medium text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-none"
-                                                    placeholder={pendingFile.category === 'CERTIFICATE' ? 'Ex: Certificado de Conclusão - Liderança 2026' : 'Digite o nome...'}
-                                                />
-                                                <span className="text-xs text-slate-400 dark:text-zinc-500 font-medium select-none">{pendingFile.extension}</span>
-                                            </div>
+                                            <LabelInput
+                                                field="Text"
+                                                label={pendingFile.category === 'CERTIFICATE' ? 'Título do Certificado' : 'Nome do Arquivo'}
+                                                type="text"
+                                                suffix={pendingFile.extension}
+                                                corner={12}
+                                                fullWidth
+                                                autoFocus
+                                                value={pendingFile.customName}
+                                                onChange={val => setPendingFile({ ...pendingFile, customName: val })}
+                                            />
                                         </div>
                                     </div>
                                     <div className="flex items-center justify-end gap-2 pt-1">

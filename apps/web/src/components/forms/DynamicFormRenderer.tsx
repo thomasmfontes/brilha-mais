@@ -18,7 +18,7 @@ import {
 import { formatCpfMask, formatPhoneMask, isValidCpf } from '../../utils/formatters';
 import { RichTextRenderer } from './RichTextRenderer';
 import { ConfirmModal } from '../ConfirmModal';
-import { ThemeTogglerButton } from '../motion';
+import { LabelInput, ThemeTogglerButton } from '../motion';
 import BlurImage from '../BlurImage';
 import logo from '../../assets/logo.png';
 
@@ -774,6 +774,14 @@ export function DynamicFormRenderer({
                                             getMaxWordLength(o) <= 18,
                                     );
 
+                                const useFloatingLabel =
+                                    (field.type === 'SHORT_TEXT' ||
+                                        field.type === 'EMAIL' ||
+                                        field.type === 'PHONE' ||
+                                        field.type === 'CPF' ||
+                                        field.type === 'NUMBER') &&
+                                    field.label.trim().length <= 42;
+
                                 const wrapperClasses = `${colSpanClass} min-w-0 scroll-mt-20 space-y-2${
                                     isConditional ? ' animate-field-reveal' : ''
                                 }`;
@@ -784,22 +792,24 @@ export function DynamicFormRenderer({
                                         id={`form-field-${field.key}`}
                                         className={wrapperClasses}
                                     >
-                                        <div className="space-y-1">
-                                            <label className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
-                                                {field.label}
-                                                {field.required && (
-                                                    <span className="text-red-500 ml-1">
-                                                        *
-                                                    </span>
+                                        {!useFloatingLabel && (
+                                            <div className="space-y-1">
+                                                <label className="block text-sm font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+                                                    {field.label}
+                                                    {field.required && (
+                                                        <span className="text-red-500 ml-1">
+                                                            *
+                                                        </span>
+                                                    )}
+                                                </label>
+                                                {field.description && (
+                                                    <RichTextRenderer
+                                                        content={field.description}
+                                                        className="text-xs text-zinc-500 dark:text-zinc-400"
+                                                    />
                                                 )}
-                                            </label>
-                                            {field.description && (
-                                                <RichTextRenderer
-                                                    content={field.description}
-                                                    className="text-xs text-zinc-500 dark:text-zinc-400"
-                                                />
-                                            )}
-                                        </div>
+                                            </div>
+                                        )}
 
                                         {/* SHORT_TEXT / EMAIL / PHONE / CPF / NUMBER */}
                                         {(field.type === 'SHORT_TEXT' ||
@@ -807,67 +817,130 @@ export function DynamicFormRenderer({
                                             field.type === 'PHONE' ||
                                             field.type === 'CPF' ||
                                             field.type === 'NUMBER') && (
-                                            <input
-                                                type={
-                                                    field.type === 'EMAIL'
-                                                        ? 'email'
-                                                        : field.type === 'NUMBER'
-                                                          ? 'number'
-                                                          : field.type === 'PHONE'
-                                                            ? 'tel'
-                                                            : 'text'
-                                                }
-                                                inputMode={
-                                                    field.type === 'PHONE'
-                                                        ? 'tel'
-                                                        : field.type === 'CPF'
-                                                          ? 'numeric'
-                                                          : field.type === 'NUMBER'
-                                                            ? 'decimal'
-                                                            : field.type === 'EMAIL'
-                                                              ? 'email'
-                                                              : undefined
-                                                }
-                                                autoComplete={
-                                                    field.type === 'EMAIL'
-                                                        ? 'email'
-                                                        : field.type === 'PHONE'
-                                                          ? 'tel'
-                                                          : undefined
-                                                }
-                                                maxLength={
-                                                    field.type === 'CPF'
-                                                        ? 14
-                                                        : undefined
-                                                }
-                                                value={
-                                                    typeof entry.value === 'string'
-                                                        ? entry.value
-                                                        : ''
-                                                }
-                                                onChange={(e) => {
-                                                    let next = e.target.value;
-                                                    if (field.type === 'PHONE') {
-                                                        next = formatPhoneMask(next);
-                                                    } else if (field.type === 'CPF') {
-                                                        next = formatCpfMask(next);
+                                            useFloatingLabel ? (
+                                                <div className="space-y-1.5">
+                                                    <LabelInput
+                                                        field={field.type === 'EMAIL' ? 'Email' : 'Text'}
+                                                        label={field.required ? `${field.label} *` : field.label}
+                                                        type={
+                                                            field.type === 'EMAIL'
+                                                                ? 'email'
+                                                                : field.type === 'NUMBER'
+                                                                  ? 'number'
+                                                                  : field.type === 'PHONE'
+                                                                    ? 'tel'
+                                                                    : 'text'
+                                                        }
+                                                        inputMode={
+                                                            field.type === 'PHONE'
+                                                                ? 'tel'
+                                                                : field.type === 'CPF'
+                                                                  ? 'numeric'
+                                                                  : field.type === 'NUMBER'
+                                                                    ? 'decimal'
+                                                                    : field.type === 'EMAIL'
+                                                                      ? 'email'
+                                                                      : undefined
+                                                        }
+                                                        autoComplete={
+                                                            field.type === 'EMAIL'
+                                                                ? 'email'
+                                                                : field.type === 'PHONE'
+                                                                  ? 'tel'
+                                                                  : undefined
+                                                        }
+                                                        maxLength={
+                                                            field.type === 'CPF'
+                                                                ? 14
+                                                                : undefined
+                                                        }
+                                                        corner={12}
+                                                        fullWidth
+                                                        error={!!error}
+                                                        value={
+                                                            typeof entry.value === 'string'
+                                                                ? entry.value
+                                                                : ''
+                                                        }
+                                                        onChange={(next) => {
+                                                            if (field.type === 'PHONE') {
+                                                                next = formatPhoneMask(next);
+                                                            } else if (field.type === 'CPF') {
+                                                                next = formatCpfMask(next);
+                                                            }
+                                                            setFieldValue(field.key, next);
+                                                        }}
+                                                    />
+                                                    {field.description && (
+                                                        <RichTextRenderer
+                                                            content={field.description}
+                                                            className="text-xs text-zinc-500 dark:text-zinc-400 px-1"
+                                                        />
+                                                    )}
+                                                </div>
+                                            ) : (
+                                                <input
+                                                    type={
+                                                        field.type === 'EMAIL'
+                                                            ? 'email'
+                                                            : field.type === 'NUMBER'
+                                                              ? 'number'
+                                                              : field.type === 'PHONE'
+                                                                ? 'tel'
+                                                                : 'text'
                                                     }
-                                                    setFieldValue(field.key, next);
-                                                }}
-                                                placeholder={
-                                                    field.placeholder ||
-                                                    (field.type === 'PHONE'
-                                                        ? '(11) 99999-9999'
-                                                        : field.type === 'CPF'
-                                                          ? '000.000.000-00'
-                                                          : 'Sua resposta')
-                                                }
-                                                className={`w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border px-3.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500 placeholder:truncate focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all ${
-                                                    error
-                                                        ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
-                                                        : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
-                                                }`}
-                                            />
+                                                    inputMode={
+                                                        field.type === 'PHONE'
+                                                            ? 'tel'
+                                                            : field.type === 'CPF'
+                                                              ? 'numeric'
+                                                              : field.type === 'NUMBER'
+                                                                ? 'decimal'
+                                                                : field.type === 'EMAIL'
+                                                                  ? 'email'
+                                                                  : undefined
+                                                    }
+                                                    autoComplete={
+                                                        field.type === 'EMAIL'
+                                                            ? 'email'
+                                                            : field.type === 'PHONE'
+                                                              ? 'tel'
+                                                              : undefined
+                                                    }
+                                                    maxLength={
+                                                        field.type === 'CPF'
+                                                            ? 14
+                                                            : undefined
+                                                    }
+                                                    value={
+                                                        typeof entry.value === 'string'
+                                                            ? entry.value
+                                                            : ''
+                                                    }
+                                                    onChange={(e) => {
+                                                        let next = e.target.value;
+                                                        if (field.type === 'PHONE') {
+                                                            next = formatPhoneMask(next);
+                                                        } else if (field.type === 'CPF') {
+                                                            next = formatCpfMask(next);
+                                                        }
+                                                        setFieldValue(field.key, next);
+                                                    }}
+                                                    placeholder={
+                                                        field.placeholder ||
+                                                        (field.type === 'PHONE'
+                                                            ? '(11) 99999-9999'
+                                                            : field.type === 'CPF'
+                                                              ? '000.000.000-00'
+                                                              : 'Sua resposta')
+                                                    }
+                                                    className={`w-full min-w-0 max-w-full ${inputHeightClass} rounded-xl border px-3.5 ${controlTextClass} text-zinc-900 placeholder:text-zinc-400 dark:text-zinc-100 dark:placeholder:text-zinc-500 placeholder:truncate focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:ring-2 transition-all ${
+                                                        error
+                                                            ? 'border-red-300 bg-red-50/20 dark:border-red-500/40 dark:bg-red-500/10 focus:border-red-500 focus:ring-red-500/15'
+                                                            : 'border-zinc-200/90 bg-zinc-50/40 dark:border-zinc-800 dark:bg-zinc-950/80 focus:border-[#F19B0A] focus:ring-[#F19B0A]/15'
+                                                    }`}
+                                                />
+                                            )
                                         )}
 
                                         {/* DATE */}

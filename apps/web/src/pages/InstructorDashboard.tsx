@@ -15,6 +15,7 @@ import BlurImage from "../components/BlurImage";
 import { PortalModal } from "../components/PortalModal";
 import { ConfirmModal } from "../components/ConfirmModal";
 import CountUp from "../components/CountUp";
+import { LabelInput } from "../components/motion";
 
 export default function InstructorDashboard() {
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
@@ -753,17 +754,16 @@ export default function InstructorDashboard() {
 
                     <form className="flex-1 flex flex-col min-h-0" onSubmit={handleSave}>
                         <div className="flex-1 overflow-y-auto space-y-4 pr-1 pb-4">
-                            <div className="space-y-1.5">
-                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Título do Curso</label>
-                                <input
-                                    required
-                                    type="text"
-                                    value={newCourse.title}
-                                    onChange={(e) => setNewCourse({ ...newCourse, title: e.target.value })}
-                                    placeholder="Ex: Domine o Mercado de Capitais"
-                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
+                            <LabelInput
+                                field="Text"
+                                label="Título do Curso"
+                                type="text"
+                                corner={10}
+                                fullWidth
+                                required
+                                value={newCourse.title}
+                                onChange={(val) => setNewCourse({ ...newCourse, title: val })}
+                            />
 
                             <div className="space-y-4">
                                 <div className="space-y-1.5">

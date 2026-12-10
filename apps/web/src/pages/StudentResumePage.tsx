@@ -16,6 +16,7 @@ import {
 import api from '../utils/api';
 import toast from "../utils/toast";
 import Skeleton from '../components/Skeleton';
+import { LabelInput } from '../components/motion';
 import { formatPhoneMask } from '../utils/formatters';
 
 interface TalentProfileData {
@@ -588,20 +589,18 @@ export default function StudentResumePage() {
                         </div>
 
                         {/* Grid de 3 Colunas */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                            <div>
-                                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                    WhatsApp / Telefone
-                                </label>
-                                <input
-                                    type="tel"
-                                    maxLength={15}
-                                    placeholder="(11) 98765-4321"
-                                    value={profile.phone || ''}
-                                    onChange={e => setProfile(p => ({ ...p, phone: formatPhoneMask(e.target.value) }))}
-                                    className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
+                            <LabelInput
+                                field="Phone"
+                                label="WhatsApp / Telefone"
+                                type="tel"
+                                inputMode="tel"
+                                maxLength={15}
+                                corner={12}
+                                fullWidth
+                                value={profile.phone || ''}
+                                onChange={val => setProfile(p => ({ ...p, phone: formatPhoneMask(val) }))}
+                            />
 
                             <div>
                                 <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
@@ -623,83 +622,73 @@ export default function StudentResumePage() {
                                 placeholder="Selecione..."
                             />
 
-                            <div>
-                                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                    Cidade
-                                </label>
-                                <input
-                                    type="text"
-                                    placeholder="Ex: São Paulo, Piracicaba..."
-                                    value={profile.city || ''}
-                                    onChange={e => setProfile(p => ({ ...p, city: e.target.value }))}
-                                    className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                    Estado (UF)
-                                </label>
-                                <input
-                                    type="text"
-                                    maxLength={2}
-                                    placeholder="SP"
-                                    value={profile.state || ''}
-                                    onChange={e => setProfile(p => ({ ...p, state: e.target.value.toUpperCase() }))}
-                                    className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                    LinkedIn (opcional)
-                                </label>
-                                <input
-                                    type="url"
-                                    placeholder="https://linkedin.com/in/seu-perfil"
-                                    value={profile.linkedinUrl || ''}
-                                    onChange={e => setProfile(p => ({ ...p, linkedinUrl: e.target.value }))}
-                                    className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Objetivo Profissional */}
-                        <div>
-                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                Objetivo Profissional / Cargo Pretendido
-                            </label>
-                            <input
+                            <LabelInput
+                                field="Text"
+                                label="Cidade"
                                 type="text"
-                                placeholder="Ex: Jovem Aprendiz Administrativo, Auxiliar de Atendimento, Auxiliar de TI..."
-                                value={profile.headline || ''}
-                                onChange={e => setProfile(p => ({ ...p, headline: e.target.value }))}
-                                className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
+                                corner={12}
+                                fullWidth
+                                value={profile.city || ''}
+                                onChange={val => setProfile(p => ({ ...p, city: val }))}
+                            />
+
+                            <LabelInput
+                                field="Text"
+                                label="Estado (UF)"
+                                type="text"
+                                maxLength={2}
+                                corner={12}
+                                fullWidth
+                                value={profile.state || ''}
+                                onChange={val => setProfile(p => ({ ...p, state: val.toUpperCase() }))}
+                            />
+
+                            <LabelInput
+                                field="Url"
+                                label="LinkedIn (opcional)"
+                                type="url"
+                                corner={12}
+                                fullWidth
+                                value={profile.linkedinUrl || ''}
+                                onChange={val => setProfile(p => ({ ...p, linkedinUrl: val }))}
                             />
                         </div>
 
+                        {/* Objetivo Profissional */}
+                        <LabelInput
+                            field="Text"
+                            label="Objetivo Profissional / Cargo Pretendido"
+                            type="text"
+                            corner={12}
+                            fullWidth
+                            value={profile.headline || ''}
+                            onChange={val => setProfile(p => ({ ...p, headline: val }))}
+                        />
+
                         {/* Áreas de Interesse (Tags Livres com Input Integrado) */}
                         <div className="space-y-2">
-                            <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                                Áreas de Interesse
-                            </label>
-                            <div className="relative">
-                                <input
-                                    type="text"
-                                    placeholder="Digite uma área (ex: Recepção, Vendas, Programação) e pressione Enter..."
-                                    value={tagInput}
-                                    onChange={e => setTagInput(e.target.value)}
-                                    onKeyDown={handleAddTag}
-                                    className="w-full h-10 bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl pl-3.5 pr-24 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                                <button
-                                    type="button"
-                                    onClick={handleAddTag}
-                                    className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 px-2.5 rounded-lg text-xs font-medium text-zinc-700 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/60 dark:text-zinc-200 dark:hover:text-zinc-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:border-zinc-700 transition-colors cursor-pointer"
-                                >
-                                    Adicionar
-                                </button>
-                            </div>
+                            <LabelInput
+                                field="Text"
+                                label="Áreas de Interesse"
+                                type="text"
+                                corner={12}
+                                fullWidth
+                                value={tagInput}
+                                onChange={setTagInput}
+                                onKeyDown={handleAddTag}
+                                trailing={
+                                    <button
+                                        type="button"
+                                        onClick={handleAddTag}
+                                        className="h-7 px-2.5 rounded-lg text-xs font-medium text-zinc-700 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/60 dark:text-zinc-200 dark:hover:text-zinc-50 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:border-zinc-700 transition-colors cursor-pointer"
+                                    >
+                                        Adicionar
+                                    </button>
+                                }
+                            />
+                            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 px-1">
+                                Ex: Recepção, Vendas, Programação. Pressione Enter para adicionar.
+                            </p>
 
                             {profile.areasOfInterest.length > 0 && (
                                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -800,32 +789,27 @@ export default function StudentResumePage() {
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                            Nome completo do responsável legal *
-                                        </label>
-                                        <input
-                                            type="text"
-                                            placeholder="Nome do pai, mãe ou responsável"
-                                            value={profile.parentName || ''}
-                                            onChange={e => setProfile(p => ({ ...p, parentName: e.target.value }))}
-                                            className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                        />
-                                    </div>
+                                    <LabelInput
+                                        field="Text"
+                                        label="Nome do responsável legal *"
+                                        type="text"
+                                        corner={12}
+                                        fullWidth
+                                        value={profile.parentName || ''}
+                                        onChange={val => setProfile(p => ({ ...p, parentName: val }))}
+                                    />
 
-                                    <div>
-                                        <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                            Telefone ou contato do responsável *
-                                        </label>
-                                        <input
-                                            type="tel"
-                                            maxLength={15}
-                                            placeholder="(11) 98765-4321"
-                                            value={profile.parentContact || ''}
-                                            onChange={e => setProfile(p => ({ ...p, parentContact: formatPhoneMask(e.target.value) }))}
-                                            className="h-10 w-full bg-white dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                        />
-                                    </div>
+                                    <LabelInput
+                                        field="Phone"
+                                        label="Telefone do responsável *"
+                                        type="tel"
+                                        inputMode="tel"
+                                        maxLength={15}
+                                        corner={12}
+                                        fullWidth
+                                        value={profile.parentContact || ''}
+                                        onChange={val => setProfile(p => ({ ...p, parentContact: formatPhoneMask(val) }))}
+                                    />
                                 </div>
 
                                 <label className="flex items-center gap-3 p-3.5 rounded-xl border border-zinc-200/80 bg-white hover:bg-zinc-50/60 dark:border-zinc-800 dark:bg-zinc-950/50 dark:hover:bg-zinc-800/60 transition-colors cursor-pointer select-none">

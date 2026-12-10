@@ -26,3 +26,4 @@ export {
 export { PanelLeftIcon, type PanelLeftIconProps } from "./PanelLeftIcon";
 export { InteractiveDotGrid, type InteractiveDotGridProps } from "./InteractiveDotGrid";
 export { Slingshot } from "./Slingshot";
+export { LabelInput, type LabelInputProps } from "./LabelInput";

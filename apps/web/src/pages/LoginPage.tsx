@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Fingerprint, Lock, Building2, Eye, EyeOff, Mail, KeyRound } from "lucide-react";
+import { ArrowLeft, Fingerprint, Lock, Building2 } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import api from "../utils/api";
@@ -7,7 +7,7 @@ import { startAuthentication } from "@simplewebauthn/browser";
 import { toast } from "../utils/toast";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { ThemeTogglerButton } from "../components/motion";
+import { LabelInput, ThemeTogglerButton } from "../components/motion";
 
 export default function LoginPage() {
     const navigate = useNavigate();
@@ -43,7 +43,8 @@ export default function LoginPage() {
     const [showCompanyLogin, setShowCompanyLogin] = useState(false);
     const [companyEmail, setCompanyEmail] = useState("");
     const [companyPassword, setCompanyPassword] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
+    const [companyError, setCompanyError] = useState(false);
+    const [companyErrorKey, setCompanyErrorKey] = useState(0);
     const [isCompanySubmitting, setIsCompanySubmitting] = useState(false);
 
     useEffect(() => {
@@ -96,10 +97,13 @@ export default function LoginPage() {
     const handleCompanyLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!companyEmail.trim() || !companyPassword.trim()) {
+            setCompanyError(true);
+            setCompanyErrorKey((k) => k + 1);
             toast.error("Informe seu e-mail corporativo e senha.");
             return;
         }
 
+        setCompanyError(false);
         setIsCompanySubmitting(true);
         try {
             const res = await api.post("/company/login", {
@@ -115,9 +119,11 @@ export default function LoginPage() {
                 throw new Error("Token não retornado.");
             }
         } catch (err: any) {
+            setCompanyError(true);
+            setCompanyErrorKey((k) => k + 1);
             toast.error(
                 err.response?.data?.message ||
-                "Credenciais corporativas inválidas. Verifique seu e-mail e senha."
+                "Credenciais corporativas inválidas."
             );
         } finally {
             setIsCompanySubmitting(false);
@@ -242,46 +248,37 @@ export default function LoginPage() {
                     ) : (
                         /* Dedicated Company Password Form */
                         <form onSubmit={handleCompanyLogin} className="space-y-4">
-                            <div>
-                                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                                    E-mail Corporativo
-                                </label>
-                                <div className="relative">
-                                    <Mail className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                                    <input
-                                        type="email"
-                                        required
-                                        value={companyEmail}
-                                        onChange={(e) => setCompanyEmail(e.target.value)}
-                                        placeholder="rh@empresa.com.br"
-                                        className="w-full h-11 pl-9 pr-3 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
-                                    />
-                                </div>
-                            </div>
+                            <LabelInput
+                                field="Email"
+                                label="E-mail Corporativo"
+                                corner={12}
+                                fullWidth
+                                required
+                                autoComplete="email"
+                                error={companyError}
+                                errorKey={companyErrorKey}
+                                value={companyEmail}
+                                onChange={(val) => {
+                                    setCompanyEmail(val);
+                                    if (companyError) setCompanyError(false);
+                                }}
+                            />
 
-                            <div>
-                                <label className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1">
-                                    Senha Corporativa
-                                </label>
-                                <div className="relative">
-                                    <KeyRound className="w-4 h-4 text-zinc-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        required
-                                        value={companyPassword}
-                                        onChange={(e) => setCompanyPassword(e.target.value)}
-                                        placeholder="Sua senha corporativa"
-                                        className="w-full h-11 pl-9 pr-10 rounded-xl border border-zinc-200 bg-white text-sm text-zinc-900 placeholder-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors"
-                                    />
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
-                                    >
-                                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                                    </button>
-                                </div>
-                            </div>
+                            <LabelInput
+                                field="Password"
+                                label="Senha Corporativa"
+                                corner={12}
+                                fullWidth
+                                required
+                                autoComplete="current-password"
+                                error={companyError}
+                                errorKey={companyErrorKey}
+                                value={companyPassword}
+                                onChange={(val) => {
+                                    setCompanyPassword(val);
+                                    if (companyError) setCompanyError(false);
+                                }}
+                            />
 
                             <button
                                 type="submit"

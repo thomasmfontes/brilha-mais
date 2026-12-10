@@ -18,6 +18,7 @@ import CountUp from "../components/CountUp";
 import Skeleton from "../components/Skeleton";
 import BlurImage from "../components/BlurImage";
 import { AvatarLightboxModal, AvatarPreviewData } from "../components/AvatarLightboxModal";
+import { LabelInput } from "../components/motion";
 
 interface Category {
     id: string;
@@ -2845,15 +2846,15 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
-                        <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Área</label>
-                            <input 
-                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
-                                placeholder="Ex: Tecnologia, Inglês, etc." 
-                                value={categoryName} 
-                                onChange={(e) => setCategoryName(e.target.value)} 
-                            />
-                        </div>
+                        <LabelInput
+                            field="Text"
+                            label="Nome da Área"
+                            type="text"
+                            corner={12}
+                            fullWidth
+                            value={categoryName}
+                            onChange={setCategoryName}
+                        />
                         <div className="space-y-1.5">
                             <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Ícone Representativo</label>
                             <div className="grid grid-cols-6 sm:grid-cols-7 gap-2 bg-slate-50 dark:bg-zinc-950 p-2.5 rounded-xl border border-slate-200/60 dark:border-zinc-800 max-h-48 overflow-y-auto custom-scrollbar">
@@ -2914,15 +2915,15 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="space-y-4 overflow-y-auto custom-scrollbar flex-1 pr-1">
-                        <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Turma</label>
-                            <input 
-                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
-                                placeholder="Ex: Turma A 2024" 
-                                value={turmaName} 
-                                onChange={(e) => setTurmaName(e.target.value)} 
-                            />
-                        </div>
+                        <LabelInput
+                            field="Text"
+                            label="Nome da Turma"
+                            type="text"
+                            corner={12}
+                            fullWidth
+                            value={turmaName}
+                            onChange={setTurmaName}
+                        />
 
                         <div className="space-y-1.5">
                             <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Descrição</label>
@@ -2994,15 +2995,15 @@ export default function AdminDashboard() {
                     </div>
 
                     <div className="space-y-4">
-                        <div className="space-y-1.5">
-                            <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300">Nome da Localidade</label>
-                            <input 
-                                className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200/80 dark:border-zinc-800 rounded-xl px-3.5 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none focus:outline-none focus-visible:outline-none transition-colors"
-                                placeholder="Ex: Água Rasa, Cubatão..." 
-                                value={locationName} 
-                                onChange={(e) => setLocationName(e.target.value)} 
-                            />
-                        </div>
+                        <LabelInput
+                            field="Text"
+                            label="Nome da Localidade"
+                            type="text"
+                            corner={12}
+                            fullWidth
+                            value={locationName}
+                            onChange={setLocationName}
+                        />
                     </div>
 
                     <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-zinc-800">

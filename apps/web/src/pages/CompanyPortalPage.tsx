@@ -47,7 +47,7 @@ import WhatsAppIcon from "../components/WhatsAppIcon";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
 import { PortalModal } from "../components/PortalModal";
-import { ThemeTogglerButton } from "../components/motion";
+import { LabelInput, ThemeTogglerButton } from "../components/motion";
 import CompanyTalentModal, {
   CompanyTalent,
 } from "../components/company/CompanyTalentModal";
@@ -2194,24 +2194,21 @@ export default function CompanyPortalPage() {
             </div>
 
             {/* Input */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-700 dark:text-zinc-300 block">
-                Cargo Contratado <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                autoFocus
-                value={hiredRoleInput}
-                onChange={(e) => setHiredRoleInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && hiredRoleInput.trim() && !isHiringSubmitting) {
-                    handleConfirmHiringModal();
-                  }
-                }}
-                placeholder="Ex: Jovem Aprendiz Administrativo"
-                className="w-full h-10 px-3.5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-950 hover:bg-white dark:hover:bg-zinc-950 focus:bg-white dark:focus:bg-zinc-950 text-xs text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all"
-              />
-            </div>
+            <LabelInput
+              field="Text"
+              label="Cargo Contratado *"
+              type="text"
+              corner={12}
+              fullWidth
+              autoFocus
+              value={hiredRoleInput}
+              onChange={setHiredRoleInput}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && hiredRoleInput.trim() && !isHiringSubmitting) {
+                  handleConfirmHiringModal();
+                }
+              }}
+            />
 
             {/* Footer */}
             <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">

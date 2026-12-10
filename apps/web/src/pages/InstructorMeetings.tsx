@@ -8,6 +8,7 @@ import Skeleton from "../components/Skeleton";
 import BlurImage from "../components/BlurImage";
 import { PortalModal } from "../components/PortalModal";
 import { ConfirmModal } from "../components/ConfirmModal";
+import { LabelInput } from "../components/motion";
 
 export default function InstructorMeetings() {
     const { id: turmaId } = useParams();
@@ -414,17 +415,16 @@ export default function InstructorMeetings() {
                     </div>
 
                     <form onSubmit={handleCreateMeeting} className="space-y-4">
-                        <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Tema da Aula</label>
-                            <input
-                                required
-                                type="text"
-                                placeholder="Ex: Introdução ao Mercado"
-                                value={newMeeting.title}
-                                onChange={e => setNewMeeting({ ...newMeeting, title: e.target.value })}
-                                className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                            />
-                        </div>
+                        <LabelInput
+                            field="Text"
+                            label="Tema da Aula"
+                            type="text"
+                            corner={10}
+                            fullWidth
+                            required
+                            value={newMeeting.title}
+                            onChange={val => setNewMeeting({ ...newMeeting, title: val })}
+                        />
                         <div className="space-y-1.5">
                             <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Data do Encontro</label>
                             <input
@@ -473,16 +473,16 @@ export default function InstructorMeetings() {
 
                     {editingMeeting && (
                         <form onSubmit={handleUpdateMeeting} className="space-y-4">
-                            <div className="space-y-1.5">
-                                <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Tema da Aula</label>
-                                <input
-                                    required
-                                    type="text"
-                                    value={editingMeeting.title}
-                                    onChange={e => setEditingMeeting({ ...editingMeeting, title: e.target.value })}
-                                    className="w-full h-10 px-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-slate-900 dark:text-zinc-100 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-colors"
-                                />
-                            </div>
+                            <LabelInput
+                                field="Text"
+                                label="Tema da Aula"
+                                type="text"
+                                corner={10}
+                                fullWidth
+                                required
+                                value={editingMeeting.title}
+                                onChange={val => setEditingMeeting({ ...editingMeeting, title: val })}
+                            />
                             <div className="space-y-1.5">
                                 <label className="text-xs font-medium text-slate-700 dark:text-zinc-300">Data do Encontro</label>
                                 <input

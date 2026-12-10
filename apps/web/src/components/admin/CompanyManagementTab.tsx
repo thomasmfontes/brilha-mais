@@ -27,7 +27,7 @@ import {
   Archive,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CopyButton } from "../motion";
+import { CopyButton, LabelInput } from "../motion";
 import api from "../../utils/api";
 import { toast } from "../../utils/toast";
 import LoadingSpinner from "../LoadingSpinner";
@@ -1194,64 +1194,50 @@ export default function CompanyManagementTab() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Nome Fantasia <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Nome Fantasia *"
                       type="text"
+                      corner={10}
+                      fullWidth
                       required
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      placeholder="Nome de divulgação da empresa ou marca"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      onChange={(val) => setFormData({ ...formData, name: val })}
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Razão Social <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.tradeName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, tradeName: e.target.value })
-                      }
-                      placeholder="Razão social oficial"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Text"
+                    label="Razão Social (opcional)"
+                    type="text"
+                    corner={10}
+                    fullWidth
+                    value={formData.tradeName}
+                    onChange={(val) => setFormData({ ...formData, tradeName: val })}
+                  />
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      CNPJ <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.cnpj}
-                      maxLength={18}
-                      onChange={(e) =>
-                        setFormData({ ...formData, cnpj: formatCnpjMask(e.target.value) })
-                      }
-                      placeholder="00.000.000/0000-00"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Text"
+                    label="CNPJ (opcional)"
+                    type="text"
+                    maxLength={18}
+                    corner={10}
+                    fullWidth
+                    value={formData.cnpj}
+                    onChange={(val) =>
+                      setFormData({ ...formData, cnpj: formatCnpjMask(val) })
+                    }
+                  />
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Setor de Atuação <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Setor de Atuação (opcional)"
                       type="text"
+                      corner={10}
+                      fullWidth
                       value={formData.segment}
-                      onChange={(e) =>
-                        setFormData({ ...formData, segment: e.target.value })
-                      }
-                      placeholder="Ex: Tecnologia, Varejo, Jurídico, Serviços..."
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      onChange={(val) => setFormData({ ...formData, segment: val })}
                     />
                   </div>
                 </div>
@@ -1268,58 +1254,51 @@ export default function CompanyManagementTab() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Nome do Responsável <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Nome do Responsável *"
                       type="text"
+                      corner={10}
+                      fullWidth
                       required
                       value={formData.contactName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, contactName: e.target.value })
+                      onChange={(val) =>
+                        setFormData({ ...formData, contactName: val })
                       }
-                      placeholder="Nome completo do recrutador ou gestor"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      E-mail Corporativo <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.contactEmail}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          contactEmail: e.target.value,
-                        })
-                      }
-                      placeholder="rh@empresa.com.br"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Email"
+                    label="E-mail Corporativo *"
+                    corner={10}
+                    fullWidth
+                    required
+                    value={formData.contactEmail}
+                    onChange={(val) =>
+                      setFormData({
+                        ...formData,
+                        contactEmail: val,
+                      })
+                    }
+                  />
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Telefone / WhatsApp <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.contactPhone}
-                      maxLength={15}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          contactPhone: formatPhoneMask(e.target.value),
-                        })
-                      }
-                      placeholder="(11) 98765-4321"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Phone"
+                    label="Telefone / WhatsApp"
+                    type="tel"
+                    inputMode="tel"
+                    maxLength={15}
+                    corner={10}
+                    fullWidth
+                    value={formData.contactPhone}
+                    onChange={(val) =>
+                      setFormData({
+                        ...formData,
+                        contactPhone: formatPhoneMask(val),
+                      })
+                    }
+                  />
                 </div>
               </div>
 
@@ -1413,64 +1392,50 @@ export default function CompanyManagementTab() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Nome Fantasia <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Nome Fantasia *"
                       type="text"
+                      corner={10}
+                      fullWidth
                       required
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      placeholder="Nome de divulgação da empresa ou marca"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      onChange={(val) => setFormData({ ...formData, name: val })}
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Razão Social <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.tradeName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, tradeName: e.target.value })
-                      }
-                      placeholder="Razão social oficial"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Text"
+                    label="Razão Social (opcional)"
+                    type="text"
+                    corner={10}
+                    fullWidth
+                    value={formData.tradeName}
+                    onChange={(val) => setFormData({ ...formData, tradeName: val })}
+                  />
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      CNPJ <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.cnpj}
-                      maxLength={18}
-                      onChange={(e) =>
-                        setFormData({ ...formData, cnpj: formatCnpjMask(e.target.value) })
-                      }
-                      placeholder="00.000.000/0000-00"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Text"
+                    label="CNPJ (opcional)"
+                    type="text"
+                    maxLength={18}
+                    corner={10}
+                    fullWidth
+                    value={formData.cnpj}
+                    onChange={(val) =>
+                      setFormData({ ...formData, cnpj: formatCnpjMask(val) })
+                    }
+                  />
 
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Setor de Atuação <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Setor de Atuação (opcional)"
                       type="text"
+                      corner={10}
+                      fullWidth
                       value={formData.segment}
-                      onChange={(e) =>
-                        setFormData({ ...formData, segment: e.target.value })
-                      }
-                      placeholder="Ex: Tecnologia, Varejo, Jurídico, Serviços..."
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
+                      onChange={(val) => setFormData({ ...formData, segment: val })}
                     />
                   </div>
                 </div>
@@ -1487,58 +1452,51 @@ export default function CompanyManagementTab() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Nome do Responsável <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
+                    <LabelInput
+                      field="Text"
+                      label="Nome do Responsável *"
                       type="text"
+                      corner={10}
+                      fullWidth
                       required
                       value={formData.contactName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, contactName: e.target.value })
+                      onChange={(val) =>
+                        setFormData({ ...formData, contactName: val })
                       }
-                      placeholder="Nome completo do responsável no RH"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      E-mail Corporativo <span className="text-amber-600 dark:text-amber-400 font-semibold">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.contactEmail}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          contactEmail: e.target.value,
-                        })
-                      }
-                      placeholder="rh@empresa.com.br"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Email"
+                    label="E-mail Corporativo *"
+                    corner={10}
+                    fullWidth
+                    required
+                    value={formData.contactEmail}
+                    onChange={(val) =>
+                      setFormData({
+                        ...formData,
+                        contactEmail: val,
+                      })
+                    }
+                  />
 
-                  <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">
-                      Telefone / WhatsApp <span className="text-slate-400 dark:text-zinc-500 text-[11px] font-normal">(opcional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.contactPhone}
-                      maxLength={15}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          contactPhone: formatPhoneMask(e.target.value),
-                        })
-                      }
-                      placeholder="(11) 98765-4321"
-                      className="w-full h-10 bg-white dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-lg px-3.5 text-xs sm:text-sm text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none transition-all shadow-2xs"
-                    />
-                  </div>
+                  <LabelInput
+                    field="Phone"
+                    label="Telefone / WhatsApp"
+                    type="tel"
+                    inputMode="tel"
+                    maxLength={15}
+                    corner={10}
+                    fullWidth
+                    value={formData.contactPhone}
+                    onChange={(val) =>
+                      setFormData({
+                        ...formData,
+                        contactPhone: formatPhoneMask(val),
+                      })
+                    }
+                  />
                 </div>
               </div>
 

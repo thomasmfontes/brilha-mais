@@ -6,8 +6,6 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Eye,
-  EyeOff,
   UserCheck,
   Mail,
   Check,
@@ -16,7 +14,7 @@ import api from "../utils/api";
 import { toast } from "../utils/toast";
 import logo from "../assets/logo.png";
 import LoadingSpinner from "../components/LoadingSpinner";
-import { ThemeTogglerButton } from "../components/motion";
+import { LabelInput, ThemeTogglerButton } from "../components/motion";
 
 export default function CompanyActivationPage() {
   const [searchParams] = useSearchParams();
@@ -38,7 +36,8 @@ export default function CompanyActivationPage() {
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
+  const [passwordErrorKey, setPasswordErrorKey] = useState(0);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -75,15 +74,20 @@ export default function CompanyActivationPage() {
     }
 
     if (password.length < 6) {
+      setPasswordError(true);
+      setPasswordErrorKey((k) => k + 1);
       toast.error("A senha deve ter no mínimo 6 caracteres.");
       return;
     }
 
     if (password !== confirmPassword) {
+      setPasswordError(true);
+      setPasswordErrorKey((k) => k + 1);
       toast.error("As senhas informadas não coincidem.");
       return;
     }
 
+    setPasswordError(false);
     setIsSubmitting(true);
     try {
       const res = await api.post("/company/activate", {
@@ -274,44 +278,39 @@ export default function CompanyActivationPage() {
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                    Nova Senha
-                  </label>
-                  <div className="relative">
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Mínimo 6 caracteres"
-                      minLength={6}
-                      required
-                      className="w-full h-11 px-3.5 pr-10 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors shadow-2xs"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 hover:text-zinc-600 dark:hover:text-zinc-300 focus:outline-none"
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </div>
+                <LabelInput
+                  field="Password"
+                  label="Nova Senha"
+                  corner={12}
+                  fullWidth
+                  minLength={6}
+                  required
+                  autoComplete="new-password"
+                  error={passwordError}
+                  errorKey={passwordErrorKey}
+                  value={password}
+                  onChange={(val) => {
+                    setPassword(val);
+                    if (passwordError) setPasswordError(false);
+                  }}
+                />
 
-                <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
-                    Confirmação de Senha
-                  </label>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repita a senha"
-                    minLength={6}
-                    required
-                    className="w-full h-11 px-3.5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 transition-colors shadow-2xs"
-                  />
-                </div>
+                <LabelInput
+                  field="Password"
+                  label="Confirmação de Senha"
+                  corner={12}
+                  fullWidth
+                  minLength={6}
+                  required
+                  autoComplete="new-password"
+                  error={passwordError}
+                  errorKey={passwordErrorKey}
+                  value={confirmPassword}
+                  onChange={(val) => {
+                    setConfirmPassword(val);
+                    if (passwordError) setPasswordError(false);
+                  }}
+                />
               </div>
             </div>
 
