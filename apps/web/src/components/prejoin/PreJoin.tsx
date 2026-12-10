@@ -13,6 +13,8 @@ import { User, LogIn, AlertTriangle, ShieldCheck, ArrowLeft, MicOff } from 'luci
 interface PreJoinProps {
   roomCode: string;
   roomName?: string;
+  defaultName?: string;
+  avatarUrl?: string | null;
   onJoin: (params: {
     participantName: string;
     audioEnabled: boolean;
@@ -24,12 +26,14 @@ interface PreJoinProps {
 export const PreJoin: React.FC<PreJoinProps> = ({
   roomCode,
   roomName,
+  defaultName,
+  avatarUrl,
   onJoin,
   isJoining = false,
 }) => {
   const navigate = useNavigate();
   const { resolvedTheme } = useTheme();
-  const [participantName, setParticipantName] = useState('');
+  const [participantName, setParticipantName] = useState(defaultName || '');
   const [audioEnabled, setAudioEnabled] = useState(true);
   const [videoEnabled, setVideoEnabled] = useState(true);
   const [stream, setStream] = useState<MediaStream | null>(null);
@@ -39,15 +43,19 @@ export const PreJoin: React.FC<PreJoinProps> = ({
   const [selectedVideoId, setSelectedVideoId] = useState('');
   const [permissionError, setPermissionError] = useState<string | null>(null);
 
-  // Load saved name from localStorage
+  // Load saved name from localStorage or authenticated user
   useEffect(() => {
     try {
       const saved = localStorage.getItem('meet_participant_name');
-      if (saved) setParticipantName(saved);
+      if (defaultName && defaultName.trim()) {
+        setParticipantName(defaultName.trim());
+      } else if (saved) {
+        setParticipantName(saved);
+      }
     } catch {
       // Ignorar erro se localStorage não estiver disponível
     }
-  }, []);
+  }, [defaultName]);
 
   // Request media devices
   const startStream = useCallback(async (audioId?: string, videoId?: string) => {
@@ -197,6 +205,7 @@ export const PreJoin: React.FC<PreJoinProps> = ({
               videoEnabled={videoEnabled}
               audioEnabled={audioEnabled}
               participantName={participantName}
+              avatarUrl={avatarUrl}
               onToggleVideo={handleToggleVideo}
               onToggleAudio={handleToggleAudio}
               permissionError={permissionError}

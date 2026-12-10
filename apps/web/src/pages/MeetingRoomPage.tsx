@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
 import { PreJoin } from '../components/prejoin/PreJoin';
 import { useMeeting } from '../contexts/MeetingContext';
 import api from '../utils/api';
@@ -7,10 +8,34 @@ import { toast } from '../utils/toast';
 import LoadingSpinner from '../components/LoadingSpinner';
 import { AlertTriangle, ArrowLeft } from 'lucide-react';
 
+function getAuthenticatedUser(): { name?: string; avatarUrl?: string; role?: string } | null {
+  try {
+    const token = localStorage.getItem('auth_token');
+    if (!token) return null;
+    const decoded = jwtDecode<{ name?: string; avatarUrl?: string; role?: string; exp?: number }>(token);
+    if (decoded.exp && decoded.exp * 1000 < Date.now()) return null;
+    return decoded;
+  } catch {
+    return null;
+  }
+}
+
+function getMinimizedFallbackRoute(): string {
+  const user = getAuthenticatedUser();
+  if (!user) return '/';
+  const role = (user.role || '').toUpperCase();
+  if (role === 'COMPANY') return '/empresa';
+  if (role === 'ADMIN' || role === 'SUPER_ADMIN') return '/admin';
+  if (role === 'INSTRUCTOR') return '/instructor';
+  if (role === 'STUDENT') return '/dashboard';
+  return '/';
+}
+
 export default function MeetingRoomPage() {
   const { cdSala } = useParams<{ cdSala: string }>();
   const navigate = useNavigate();
   const { activeMeeting, isMinimized, joinMeeting, expandMeeting } = useMeeting();
+  const authUser = getAuthenticatedUser();
 
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState(false);
@@ -28,13 +53,15 @@ export default function MeetingRoomPage() {
       return;
     }
 
+    if (!getAuthenticatedUser()) {
+      sessionStorage.setItem('post_login_redirect', `/reuniao/${cdSala}`);
+      navigate('/login', { replace: true });
+      return;
+    }
+
     if (activeMeeting && activeMeeting.roomCode === cdSala) {
       if (isMinimized) {
-        if (window.history.length > 1) {
-          navigate(-1);
-        } else {
-          navigate('/empresa', { replace: true });
-        }
+        navigate(getMinimizedFallbackRoute(), { replace: true });
       } else {
         expandMeeting();
       }
@@ -149,6 +176,8 @@ export default function MeetingRoomPage() {
     <PreJoin
       roomCode={roomInfo?.codigo || cdSala || ''}
       roomName={roomInfo?.nome || 'Entrevista Brilha Mais'}
+      defaultName={authUser?.name}
+      avatarUrl={authUser?.avatarUrl}
       onJoin={handleJoin}
       isJoining={joining}
     />

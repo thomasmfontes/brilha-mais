@@ -7,7 +7,7 @@ import {
   useIsSpeaking,
 } from '@livekit/components-react';
 import { MicOff } from 'lucide-react';
-import { getInitials } from '../../utils/meeting';
+import { getInitials, getParticipantAvatar } from '../../utils/meeting';
 
 interface ParticipantTileProps {
   participant: Participant;
@@ -25,6 +25,8 @@ export const ParticipantTile: React.FC<ParticipantTileProps> = ({
 
   const cameraPublication = participant.getTrackPublication(Track.Source.Camera);
   const isCameraEnabled = cameraPublication && !cameraPublication.isMuted && cameraPublication.track;
+  const avatarUrl = getParticipantAvatar(participant.metadata);
+  const [imgError, setImgError] = React.useState(false);
 
   return (
     <div
@@ -48,13 +50,22 @@ export const ParticipantTile: React.FC<ParticipantTileProps> = ({
         /* Fallback avatar when video is off */
         <div className="flex flex-col items-center justify-center gap-2 select-none">
           <div
-            className={`rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center font-bold text-amber-400 shadow-xl shrink-0 ${
+            className={`rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center font-bold text-amber-400 shadow-xl shrink-0 overflow-hidden ${
               compact
                 ? 'w-10 h-10 text-xs'
                 : 'w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 text-sm xs:text-base md:text-2xl'
             }`}
           >
-            {getInitials(participant.name || participant.identity)}
+            {avatarUrl && !imgError ? (
+              <img
+                src={avatarUrl}
+                alt={participant.name || participant.identity}
+                className="w-full h-full object-cover"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              getInitials(participant.name || participant.identity)
+            )}
           </div>
         </div>
       )}

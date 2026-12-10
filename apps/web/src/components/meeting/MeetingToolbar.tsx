@@ -170,7 +170,7 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                 </span>
               </div>
 
-              <div className="mt-1 space-y-1 max-h-52 overflow-y-auto pr-1">
+              <div className="mt-1 space-y-1 max-h-52 overflow-y-auto pr-1 no-scrollbar">
                 {audioInputs.length === 0 ? (
                   <p className="px-3 py-2 text-xs text-zinc-500 dark:text-gray-400">Nenhum microfone encontrado</p>
                 ) : (
@@ -186,15 +186,15 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                         }}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-left group ${
                           isSelected
-                            ? 'bg-amber-500/15 text-white font-medium border border-amber-500/25 shadow-sm'
-                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
+                            ? 'bg-amber-500/15 text-amber-900 dark:text-white font-medium border border-amber-500/30 shadow-xs'
+                            : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
                         }`}
                       >
                         <span className="truncate pr-3 leading-relaxed">
                           {d.label || 'Microfone padrão'}
                         </span>
                         {isSelected ? (
-                          <Check className="w-4 h-4 text-amber-400 shrink-0" />
+                          <Check className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                         ) : (
                           <span className="w-4 h-4 shrink-0" />
                         )}
@@ -207,18 +207,18 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
               {/* Seção Saída (Alto-falantes) */}
               {audioOutputs.length > 0 && (
                 <>
-                  <div className="my-2 border-t border-white/[0.08]" />
+                  <div className="my-2 border-t border-zinc-200 dark:border-white/[0.08]" />
                   <div className="px-2.5 py-1.5 flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-gray-300">
                     <div className="flex items-center gap-2">
-                      <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <Volume2 className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                       <span>Alto-falante</span>
                     </div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                       Saída
                     </span>
                   </div>
 
-                  <div className="mt-1 space-y-1 max-h-44 overflow-y-auto pr-1">
+                  <div className="mt-1 space-y-1 max-h-44 overflow-y-auto pr-1 no-scrollbar">
                     {audioOutputs.map((d) => {
                       const isSelected = d.deviceId === activeAudioOutputId;
                       return (
@@ -231,15 +231,15 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                           }}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-left group ${
                             isSelected
-                              ? 'bg-emerald-600/15 text-white font-medium border border-emerald-500/25 shadow-sm'
-                              : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
+                              ? 'bg-emerald-500/15 text-emerald-900 dark:text-white font-medium border border-emerald-500/30 shadow-xs'
+                              : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
                           }`}
                         >
                           <span className="truncate pr-3 leading-relaxed">
                             {d.label || 'Alto-falante padrão'}
                           </span>
                           {isSelected ? (
-                            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           ) : (
                             <span className="w-4 h-4 shrink-0" />
                           )}
@@ -296,7 +296,7 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                 </span>
               </div>
 
-              <div className="mt-1 space-y-1 max-h-52 overflow-y-auto pr-1">
+              <div className="mt-1 space-y-1 max-h-52 overflow-y-auto pr-1 no-scrollbar">
                 {videoInputs.length === 0 ? (
                   <p className="px-3 py-2 text-xs text-zinc-500 dark:text-gray-400">Nenhuma câmera encontrada</p>
                 ) : (
@@ -312,15 +312,15 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                         }}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all text-left group ${
                           isSelected
-                            ? 'bg-amber-500/15 text-white font-medium border border-amber-500/25 shadow-sm'
-                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 dark:text-zinc-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
+                            ? 'bg-amber-500/15 text-amber-900 dark:text-white font-medium border border-amber-500/30 shadow-xs'
+                            : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-white/[0.07] border border-transparent'
                         }`}
                       >
                         <span className="truncate pr-3 leading-relaxed">
                           {d.label || 'Câmera padrão'}
                         </span>
                         {isSelected ? (
-                          <Check className="w-4 h-4 text-amber-400 shrink-0" />
+                          <Check className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                         ) : (
                           <span className="w-4 h-4 shrink-0" />
                         )}
@@ -374,9 +374,9 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
               <button
                 type="button"
                 onClick={handleChangeScreenShare}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-gray-200 hover:text-white hover:bg-amber-500/15 border border-transparent hover:border-amber-500/20 transition-all text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-zinc-800 hover:text-zinc-950 dark:text-gray-200 dark:hover:text-white hover:bg-amber-500/15 border border-transparent hover:border-amber-500/25 transition-all text-left"
               >
-                <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <RefreshCw className="w-4 h-4" />
                 </div>
                 <div>
@@ -385,7 +385,7 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                 </div>
               </button>
 
-              <div className="my-1 border-t border-white/[0.08]" />
+              <div className="my-1 border-t border-zinc-200 dark:border-white/[0.08]" />
 
               <button
                 type="button"
@@ -393,13 +393,13 @@ export const MeetingToolbar: React.FC<MeetingToolbarProps> = ({
                   setActiveMenu(null);
                   toggleScreenShare();
                 }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-red-300 hover:text-white hover:bg-red-600/15 border border-transparent hover:border-red-500/20 transition-all text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-red-600 dark:text-red-300 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-all text-left"
               >
-                <div className="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                   <XCircle className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="font-semibold text-red-300">Parar apresentação</p>
+                  <p className="font-semibold text-red-600 dark:text-red-300">Parar apresentação</p>
                   <p className="text-[10px] text-zinc-500 dark:text-gray-400">Interromper compartilhamento da tela</p>
                 </div>
               </button>

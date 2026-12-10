@@ -154,6 +154,7 @@ export class MeetingService implements OnModuleInit {
     roomCode: string;
     participantName: string;
     userId?: string | null;
+    avatarUrl?: string | null;
   }) {
     const sala = await this.getRoomByCode(params.roomCode);
     const { apiKey, apiSecret, url } = this.getLiveKitConfig();
@@ -177,6 +178,7 @@ export class MeetingService implements OnModuleInit {
     const at = new AccessToken(apiKey, apiSecret, {
       identity,
       name: cleanName,
+      metadata: JSON.stringify({ avatarUrl: params.avatarUrl || null }),
       ttl: '6h',
     });
 

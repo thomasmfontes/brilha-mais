@@ -19,8 +19,7 @@ import {
   Search,
   Volume2,
 } from 'lucide-react';
-import { ChatMessage } from '../../utils/meeting';
-import { getInitials } from '../../utils/meeting';
+import { ChatMessage, getInitials, getParticipantAvatar } from '../../utils/meeting';
 
 interface SidePanelProps {
   activeTab: 'participants' | 'chat' | null;
@@ -302,13 +301,21 @@ export const SidePanel: React.FC<SidePanelProps> = ({
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`relative w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-inner ${
+                        className={`relative w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs shrink-0 shadow-inner overflow-hidden ${
                           isSpeaking
                             ? 'bg-amber-500 text-white ring-2 ring-blue-400'
                             : 'bg-amber-50 dark:bg-[#1c2230] border border-zinc-200/80 dark:border-white/10 text-amber-400'
                         }`}
                       >
-                        {getInitials(p.name || p.identity)}
+                        {getParticipantAvatar(p.metadata) ? (
+                          <img
+                            src={getParticipantAvatar(p.metadata)}
+                            alt={p.name || p.identity}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          getInitials(p.name || p.identity)
+                        )}
                         {isSpeaking && (
                           <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white dark:ring-[#0f121a]" />
                         )}

@@ -28,21 +28,21 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
   // If there's active screen sharing: Replicate Google Meet / Zoom modern layout
   if (screenShareParticipant) {
     return (
-      <div className="relative w-full h-full flex flex-col lg:flex-row gap-0 lg:gap-3 p-0 overflow-hidden bg-[#090b0e]">
-        {/* Main stage with screen share - 100% clean, zero PiP obstruction */}
-        <div className="flex-1 w-full h-full min-h-0 relative rounded-none lg:rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+      <div className="relative w-full h-full flex flex-col lg:flex-row gap-2 lg:gap-3 p-0 overflow-hidden bg-transparent">
+        {/* Main stage with screen share */}
+        <div className="flex-1 w-full h-full min-h-0 relative rounded-2xl overflow-hidden bg-transparent flex items-center justify-center">
           <ScreenShareView participant={screenShareParticipant} />
 
-          {/* Botão de reabrir participantes no desktop quando a barra estiver oculta - centralizado na borda direita com altura h-7 */}
+          {/* Botão de reabrir participantes no desktop quando a barra estiver oculta */}
           {!showDesktopSidebar && (
-            <div className="hidden lg:flex absolute right-1.5 top-1/2 -translate-y-1/2 z-20 items-center gap-1.5">
+            <div className="hidden lg:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setShowDesktopSidebar(true)}
-                className="h-7 flex items-center gap-1.5 px-2.5 rounded-xl bg-black/75 hover:bg-black/90 backdrop-blur-md border border-white/15 text-white/90 hover:text-white text-xs font-medium shadow-lg transition-all active:scale-95"
+                className="h-7 flex items-center gap-1.5 px-2.5 rounded-xl bg-white/90 hover:bg-white dark:bg-zinc-900/90 dark:hover:bg-zinc-900 backdrop-blur-md border border-zinc-200/80 dark:border-white/15 text-zinc-700 hover:text-zinc-900 dark:text-white/90 dark:hover:text-white text-xs font-medium shadow-lg transition-all active:scale-95"
                 title="Mostrar participantes"
               >
-                <Users className="w-3.5 h-3.5 text-amber-400" />
+                <Users className="w-3.5 h-3.5 text-amber-500" />
                 <span className="text-[11px] font-medium">{allParticipants.length}</span>
               </button>
             </div>
@@ -50,11 +50,11 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
         </div>
 
         {/* MOBILE ONLY: Google Meet style horizontal filmstrip below the presentation */}
-        <div className="lg:hidden w-full h-20 sm:h-24 shrink-0 bg-[#0c0f17] border-t border-white/10 px-2 py-1.5 flex items-center overflow-x-auto gap-2 no-scrollbar select-none">
+        <div className="lg:hidden w-full h-20 sm:h-24 shrink-0 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200/80 dark:border-white/10 rounded-2xl px-2 py-1.5 flex items-center overflow-x-auto gap-2 no-scrollbar select-none">
           {allParticipants.map((p) => (
             <div
               key={p.sid || p.identity}
-              className="h-full aspect-video shrink-0 rounded-xl overflow-hidden shadow-md"
+              className="h-full aspect-video shrink-0 rounded-xl overflow-hidden shadow-sm"
             >
               <ParticipantTile
                 participant={p}
@@ -69,15 +69,15 @@ export const VideoGrid: React.FC<VideoGridProps> = ({
         {showDesktopSidebar && (
           <aside className="hidden lg:flex lg:w-72 xl:w-80 flex-col gap-2 h-full min-h-0 shrink-0 select-none animate-in fade-in slide-in-from-right-2 duration-200">
             {/* Header com botão de recolher */}
-            <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/5 text-xs text-gray-300">
+            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-200 shadow-xs">
               <span className="flex items-center gap-1.5 font-medium">
-                <Users className="w-3.5 h-3.5 text-amber-400" />
+                <Users className="w-3.5 h-3.5 text-amber-500" />
                 Pessoas ({allParticipants.length})
               </span>
               <button
                 type="button"
                 onClick={() => setShowDesktopSidebar(false)}
-                className="p-1 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                className="p-1 rounded-lg hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-500 hover:text-zinc-900 dark:text-gray-400 dark:hover:text-white transition-colors"
                 title="Ocultar participantes"
               >
                 <ChevronRight className="w-4 h-4" />

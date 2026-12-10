@@ -14,6 +14,12 @@ export default function LoginPage() {
     const [searchParams] = useSearchParams();
 
     const redirectUser = (token: string) => {
+        const pendingRedirect = sessionStorage.getItem("post_login_redirect");
+        if (pendingRedirect && pendingRedirect.startsWith("/")) {
+            sessionStorage.removeItem("post_login_redirect");
+            navigate(pendingRedirect, { replace: true });
+            return;
+        }
         try {
             const decoded: any = jwtDecode(token);
             if (decoded?.role === 'COMPANY') {
@@ -114,7 +120,13 @@ export default function LoginPage() {
             if (res.data.access_token) {
                 localStorage.setItem("auth_token", res.data.access_token);
                 toast.success("Acesso corporativo autenticado!");
-                navigate("/empresa", { replace: true });
+                const pendingRedirect = sessionStorage.getItem("post_login_redirect");
+                if (pendingRedirect && pendingRedirect.startsWith("/")) {
+                    sessionStorage.removeItem("post_login_redirect");
+                    navigate(pendingRedirect, { replace: true });
+                } else {
+                    navigate("/empresa", { replace: true });
+                }
             } else {
                 throw new Error("Token não retornado.");
             }

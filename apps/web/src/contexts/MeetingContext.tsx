@@ -17,6 +17,7 @@ import { Button } from '../components/meeting/ui/Button';
 import { Huddle, type HuddleParticipant } from '../components/motion/Huddle';
 import { InteractiveDotGrid } from '../components/motion';
 import { useTheme } from '../contexts/ThemeContext';
+import { getParticipantAvatar } from '../utils/meeting';
 import api from '../utils/api';
 
 export interface ActiveMeeting {
@@ -121,6 +122,7 @@ function ActiveRoomStage({
   const huddleParticipants: HuddleParticipant[] = allParticipants.map((p) => ({
     id: p.sid || p.identity,
     name: p.name || p.identity || 'Participante',
+    face: getParticipantAvatar(p.metadata),
     isSpeaking: p.isSpeaking,
     isMuted: !p.isMicrophoneEnabled,
     isLocal: p.sid === localParticipant.sid,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Video as VideoIcon, VideoOff } from 'lucide-react';
 import { getInitials } from '../../utils/meeting';
 
@@ -9,6 +9,7 @@ interface CameraPreviewProps {
   videoEnabled: boolean;
   audioEnabled: boolean;
   participantName: string;
+  avatarUrl?: string | null;
   onToggleVideo: () => void;
   onToggleAudio: () => void;
   permissionError?: string | null;
@@ -19,11 +20,13 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
   videoEnabled,
   audioEnabled,
   participantName,
+  avatarUrl,
   onToggleVideo,
   onToggleAudio,
   permissionError,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     if (videoRef.current && stream && videoEnabled) {
@@ -47,8 +50,17 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
       ) : (
         /* Avatar fallback when camera is off */
         <div className="flex flex-col items-center justify-center gap-2 pb-8 sm:pb-4">
-          <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-lg sm:text-2xl font-bold text-amber-400 shadow-inner">
-            {getInitials(participantName || 'Você')}
+          <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center text-lg sm:text-2xl font-bold text-amber-400 shadow-inner overflow-hidden">
+            {avatarUrl && !imgError ? (
+              <img
+                src={avatarUrl}
+                alt={participantName || 'Você'}
+                className="w-full h-full object-cover"
+                onError={() => setImgError(true)}
+              />
+            ) : (
+              getInitials(participantName || 'Você')
+            )}
           </div>
           {permissionError && (
             <span className="text-sm font-medium text-gray-400">

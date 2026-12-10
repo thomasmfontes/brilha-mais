@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { Participant, Track } from 'livekit-client';
 import { VideoTrack } from '@livekit/components-react';
-import { Maximize, Minimize, Monitor, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Maximize, Minimize, Monitor, ZoomIn, ZoomOut, RotateCcw, RotateCw } from 'lucide-react';
 
 interface ScreenShareViewProps {
   participant: Participant;
@@ -13,6 +13,28 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
   const containerRef = useRef<HTMLDivElement>(null);
   const screenPublication = participant.getTrackPublication(Track.Source.ScreenShare);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isRotated, setIsRotated] = useState(false);
+  const [boxSize, setBoxSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      setBoxSize({ w: el.clientWidth, h: el.clientHeight });
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
 
   // Zoom & Pan state
   const [scale, setScale] = useState(1);
@@ -162,9 +184,23 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
   const toggleFullscreen = () => {
     if (!containerRef.current) return;
     if (!document.fullscreenElement) {
-      containerRef.current.requestFullscreen().then(() => setIsFullscreen(true)).catch(console.error);
+      containerRef.current
+        .requestFullscreen()
+        .then(() => {
+          setIsFullscreen(true);
+          (screen.orientation as { lock?: (o: string) => Promise<void> } | undefined)
+            ?.lock?.('landscape')
+            .catch(() => {});
+        })
+        .catch(console.error);
     } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(console.error);
+      document
+        .exitFullscreen()
+        .then(() => {
+          setIsFullscreen(false);
+          (screen.orientation as { unlock?: () => void } | undefined)?.unlock?.();
+        })
+        .catch(console.error);
     }
   };
 
@@ -175,7 +211,11 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-full rounded-none sm:rounded-2xl overflow-hidden bg-black border-0 sm:border border-white/10 flex items-center justify-center group select-none"
+      className={`relative w-full h-full overflow-hidden flex items-center justify-center group select-none ${
+        isFullscreen
+          ? 'bg-zinc-950 rounded-none border-0'
+          : 'rounded-2xl bg-zinc-100/90 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-white/10 shadow-sm'
+      }`}
     >
       {/* Interactive Zoom & Pan Viewport */}
       <div
@@ -195,12 +235,15 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
       >
         <div
           style={{
-            transform: `translate3d(${pan.x}px, ${pan.y}px, 0px) scale(${scale})`,
+            transform: `translate3d(${pan.x}px, ${pan.y}px, 0px) scale(${scale}) ${isRotated ? 'rotate(90deg)' : ''}`,
             transformOrigin: 'center center',
-            transition: isInteracting ? 'none' : 'transform 0.2s cubic-bezier(0.25, 1, 0.5, 1)',
+            transition: isInteracting ? 'none' : 'transform 0.25s cubic-bezier(0.25, 1, 0.5, 1)',
             willChange: 'transform',
+            ...(isRotated && boxSize.w > 0 && boxSize.h > 0
+              ? { width: boxSize.h, height: boxSize.w }
+              : {}),
           }}
-          className="w-full h-full flex items-center justify-center"
+          className={isRotated ? 'flex items-center justify-center shrink-0' : 'w-full h-full flex items-center justify-center'}
         >
           <VideoTrack
             trackRef={{
@@ -214,19 +257,36 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
       </div>
 
       {/* Screen presenter header badge - rente à borda */}
-      <div className="absolute top-1.5 left-1.5 flex items-center gap-1.5 px-2 py-1 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs text-white z-10 shadow-lg pointer-events-none">
-        <Monitor className="w-3.5 h-3.5 text-amber-400 animate-pulse shrink-0" />
-        <span className="truncate max-w-[150px] sm:max-w-none">
+      <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200/80 dark:border-white/15 text-[11px] sm:text-xs text-zinc-800 dark:text-white z-10 shadow-md pointer-events-none">
+        <Monitor className="w-3.5 h-3.5 text-amber-500 animate-pulse shrink-0" />
+        <span className="truncate max-w-[140px] sm:max-w-none">
           Apresentando: <strong className="font-semibold">{participant.name || participant.identity}</strong>
         </span>
       </div>
 
-      {/* Fullscreen Button - canto superior direito */}
-      <div className="absolute top-1.5 right-1.5 z-20">
+      {/* Rotate (Mobile) + Fullscreen Buttons - canto superior direito */}
+      <div className="absolute top-2 right-2 z-20 flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => {
+            setIsRotated((r) => !r);
+            resetZoom();
+          }}
+          className={`h-7 flex items-center gap-1 px-2 rounded-xl backdrop-blur-md border text-xs font-medium shadow-md transition-all active:scale-95 ${
+            isRotated
+              ? 'bg-amber-500 border-amber-400 text-white'
+              : 'bg-white/90 hover:bg-white dark:bg-zinc-900/90 dark:hover:bg-zinc-900 border-zinc-200/80 dark:border-white/15 text-zinc-700 hover:text-zinc-900 dark:text-white/90 dark:hover:text-white'
+          }`}
+          title={isRotated ? 'Voltar orientação normal' : 'Girar tela 90°'}
+        >
+          <RotateCw className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline text-[11px]">Girar</span>
+        </button>
+
         <button
           type="button"
           onClick={toggleFullscreen}
-          className="h-7 flex items-center gap-1.5 px-2.5 rounded-xl bg-black/75 hover:bg-black/90 backdrop-blur-md border border-white/15 text-white/90 hover:text-white text-xs font-medium shadow-lg transition-all active:scale-95"
+          className="h-7 flex items-center gap-1.5 px-2.5 rounded-xl bg-white/90 hover:bg-white dark:bg-zinc-900/90 dark:hover:bg-zinc-900 backdrop-blur-md border border-zinc-200/80 dark:border-white/15 text-zinc-700 hover:text-zinc-900 dark:text-white/90 dark:hover:text-white text-xs font-medium shadow-md transition-all active:scale-95"
           title={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
         >
           {isFullscreen ? (
@@ -243,9 +303,9 @@ export const ScreenShareView: React.FC<ScreenShareViewProps> = ({ participant })
         </button>
       </div>
 
-      {/* Zoom Controls Pill - canto inferior direito, mesmo tamanho do botão de tela cheia */}
-      <div className="absolute bottom-1.5 right-1.5 z-20">
-        <div className="h-7 flex items-center rounded-xl bg-black/75 hover:bg-black/90 backdrop-blur-md border border-white/15 text-white/90 text-xs shadow-lg overflow-hidden">
+      {/* Zoom Controls Pill - canto inferior direito */}
+      <div className="absolute bottom-2 right-2 z-20">
+        <div className="h-7 flex items-center rounded-xl bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200/80 dark:border-white/15 text-zinc-700 dark:text-white/90 text-xs shadow-md overflow-hidden">
           <button
             type="button"
             onClick={() => zoomStep(-0.5)}
