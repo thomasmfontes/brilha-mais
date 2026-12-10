@@ -69,11 +69,12 @@ export class MeetingService implements OnModuleInit {
   }
 
   private getLiveKitConfig() {
-    const apiKey = this.config.get<string>('LIVEKIT_API_KEY');
-    const apiSecret = this.config.get<string>('LIVEKIT_API_SECRET');
-    const url =
+    const apiKey = this.config.get<string>('LIVEKIT_API_KEY')?.trim();
+    const apiSecret = this.config.get<string>('LIVEKIT_API_SECRET')?.trim();
+    const url = (
       this.config.get<string>('LIVEKIT_URL') ||
-      this.config.get<string>('NEXT_PUBLIC_LIVEKIT_URL');
+      this.config.get<string>('NEXT_PUBLIC_LIVEKIT_URL')
+    )?.trim();
 
     if (!apiKey || !apiSecret || !url) {
       throw new BadRequestException(
