@@ -31,6 +31,8 @@ import { AppLayout } from "./layouts/AppLayout";
 import { Toaster } from "sileo";
 import UpdateNotifier from "./components/UpdateNotifier";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { MeetingProvider } from "./contexts/MeetingContext";
+import MeetingRoomPage from "./pages/MeetingRoomPage";
 import logo from "./assets/logo.png";
 
 // Clean Minimal Home Page
@@ -104,6 +106,7 @@ function AppContent() {
                 <Route path="/inscricao/:slug" element={<PublicFormPage />} />
                 <Route path="/empresa/ativar" element={<CompanyActivationPage />} />
                 <Route path="/empresa" element={<CompanyPortalPage />} />
+                <Route path="/reuniao/:cdSala" element={<MeetingRoomPage />} />
                 <Route path="/instructor/meeting/:id/project" element={<MeetingProjection />} />
 
                 {/* Persistent Layout for Authenticated Routes */}
@@ -142,7 +145,9 @@ function AppContent() {
 function App() {
     return (
         <ThemeProvider>
-            <AppContent />
+            <MeetingProvider>
+                <AppContent />
+            </MeetingProvider>
         </ThemeProvider>
     );
 }

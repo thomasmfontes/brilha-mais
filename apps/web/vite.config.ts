@@ -51,6 +51,7 @@ export default defineConfig({
                     const pkgPath = id.slice(lastNm + 'node_modules/'.length);
                     if (pkgPath.startsWith('pdfjs-dist/')) return 'vendor-pdf';
                     if (pkgPath.startsWith('date-fns/')) return 'vendor-date';
+                    if (pkgPath.startsWith('livekit-client/') || pkgPath.startsWith('@livekit/')) return 'vendor-livekit';
                 },
             },
         },

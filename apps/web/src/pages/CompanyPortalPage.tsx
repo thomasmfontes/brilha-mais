@@ -38,6 +38,7 @@ import {
   Flag,
   Plus,
   MoreHorizontal,
+  Video,
 } from "lucide-react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
@@ -312,6 +313,34 @@ export default function CompanyPortalPage() {
   const [pipelineFilter, setPipelineFilter] = useState<
     "ALL" | "SAVED" | "INTERVIEW" | "HIRED" | "ARCHIVED"
   >("ALL");
+  const [startingInterviewId, setStartingInterviewId] = useState<string | null>(null);
+
+  const handleStartInterview = async (talent: any) => {
+    const talentName = talent?.user?.name || "Candidato";
+    setStartingInterviewId(talent.id);
+    try {
+      const res = await api.post("/meetings", {
+        nome: `Entrevista — ${talentName}`,
+      });
+      const sala = res.data?.data;
+      if (sala?.codigo) {
+        const shareUrl = `${window.location.origin}/reuniao/${sala.codigo}`;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          toast.success("Sala criada e link copiado para enviar ao candidato!");
+        } catch {
+          toast.success(`Sala criada: ${sala.codigo}`);
+        }
+        navigate(`/reuniao/${sala.codigo}`);
+      }
+    } catch (err: any) {
+      toast.error(
+        err?.response?.data?.message || "Não foi possível criar a sala de entrevista."
+      );
+    } finally {
+      setStartingInterviewId(null);
+    }
+  };
 
   const [companyProfile, setCompanyProfile] = useState<{
     id: string;
@@ -1890,22 +1919,39 @@ export default function CompanyPortalPage() {
                                             </div>
                                           )}
 
-                                          {/* ClickUp-Style Action Strip (Quick CV & WhatsApp) */}
-                                          {(talent.resumeUrl || whatsappUrl) && (
+                                          {/* ClickUp-Style Action Strip (Quick CV, WhatsApp & Video Interview) */}
+                                          {(talent.resumeUrl || whatsappUrl || item.stage === "INTERVIEW") && (
                                             <div
-                                              className="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-1.5"
+                                              className="pt-2 border-t border-slate-100 dark:border-zinc-800 flex items-center justify-end gap-1 flex-nowrap"
                                               onClick={(e) => e.stopPropagation()}
                                               onMouseDown={(e) => e.stopPropagation()}
                                             >
+                                              {/* Video Interview */}
+                                              {item.stage === "INTERVIEW" && (
+                                                <button
+                                                  type="button"
+                                                  disabled={startingInterviewId === talent.id}
+                                                  onClick={() => handleStartInterview(talent)}
+                                                  className="h-7 px-2 rounded-md border border-amber-300 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/25 transition-colors flex items-center gap-1 text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap disabled:opacity-60"
+                                                  title="Criar sala de entrevista por vídeo e copiar link"
+                                                >
+                                                  <Video className="w-3 h-3 shrink-0" />
+                                                  <span>
+                                                    {startingInterviewId === talent.id
+                                                      ? "Abrindo..."
+                                                      : "Entrevista"}
+                                                  </span>
+                                                </button>
+                                              )}
                                               {/* CV Download */}
                                               {talent.resumeUrl && (
                                                 <button
                                                   type="button"
                                                   onClick={() => handleDownloadResume(talent)}
-                                                  className="h-7 px-2 rounded-md border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
+                                                  className="h-7 px-2 rounded-md border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-600 dark:text-zinc-300 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0 whitespace-nowrap"
                                                   title="Baixar Currículo PDF"
                                                 >
-                                                  <Download className="w-3 h-3" />
+                                                  <Download className="w-3 h-3 shrink-0" />
                                                   <span>Currículo</span>
                                                 </button>
                                               )}
@@ -1916,11 +1962,10 @@ export default function CompanyPortalPage() {
                                                   href={whatsappUrl}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="h-7 px-2 rounded-md border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0"
+                                                  className="h-7 px-2 rounded-md border border-emerald-200 dark:border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors flex items-center gap-1 text-[11px] font-medium cursor-pointer shrink-0 whitespace-nowrap"
                                                   title="WhatsApp Direto"
                                                 >
-                                                  <WhatsAppIcon className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                                                  <span>WhatsApp</span>
+                                                  <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                                 </a>
                                               )}
                                             </div>

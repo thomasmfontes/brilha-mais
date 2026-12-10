@@ -836,3 +836,349 @@ html[data-theme-transition="btt"]::view-transition-new(root) {
   60% { transform: translateX(-3px); }
   80% { transform: translateX(3px); }
 }
+
+/* ══ Huddle ════════════════════════════════════════════════
+   lab/Huddle.tsx. The room makes room */
+.hdl {
+  /* Mapped locally to Brilha Mais design tokens (hsl triplets in :root / .dark) */
+  --fill-on: hsl(var(--foreground));
+  --fill-slab: hsl(var(--card));
+  --ink: hsl(var(--foreground));
+  --pane-edge: hsl(var(--border));
+  --signal: hsl(var(--ring));
+  --font-ui: inherit;
+
+  --hdl-ink: var(--fill-on, var(--ink, #17181a));
+  --hdl-slab: var(--fill-slab, var(--card, #fff));
+  --hdl-soft: color-mix(in srgb, var(--fill-on, #17181a) 72%, var(--fill-slab, #fff));
+  --hdl-mute: color-mix(in srgb, var(--fill-on, #17181a) 52%, var(--fill-slab, #fff));
+  --hdl-faint: color-mix(in srgb, var(--fill-on, #17181a) 32%, var(--fill-slab, #fff));
+  --hdl-w6: color-mix(in srgb, var(--fill-on, #17181a) 6%, var(--fill-slab, #fff));
+  --hdl-w12: color-mix(in srgb, var(--fill-on, #17181a) 12%, var(--fill-slab, #fff));
+  --hdl-w20: color-mix(in srgb, var(--fill-on, #17181a) 20%, var(--fill-slab, #fff));
+  /* a wash straight on the card stays see-through */
+  --hdl-air6: color-mix(in srgb, var(--fill-on, #17181a) 6%, transparent);
+  --hdl-air12: color-mix(in srgb, var(--fill-on, #17181a) 12%, transparent);
+  --hdl-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hdl-pop: cubic-bezier(0.24, 1.34, 0.38, 1);
+  font-family: var(--font-ui);
+  color: var(--hdl-ink);
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--hdl-slab);
+}
+
+[data-stroke="on"] .hdl { box-shadow: 0 0 0 1px var(--pane-edge); }
+
+.hdl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+.hdl-title { font-size: 16px; line-height: 22px; font-weight: 500; letter-spacing: -0.01em; }
+
+.hdl-meta { font-size: 13px; line-height: 22px; color: var(--hdl-mute); font-variant-numeric: tabular-nums; white-space: nowrap; animation: hdl-meta 220ms var(--hdl-out) both; }
+
+.hdl-orb { display: block; flex: none; border-radius: 50%; overflow: hidden; }
+
+.hdl-orb > * { display: block; width: 100%; height: 100%; }
+
+.hdl-orb > img { object-fit: cover; }
+
+/* the count as a pill, centred on the title's line */
+.hdl-head { align-items: center; }
+
+.hdl-meta { height: 24px; padding: 0 10px; border-radius: 999px; background: var(--hdl-w6); font-size: 12px; line-height: 24px; color: var(--hdl-soft); }
+
+.hdl-room { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+
+.hdl-person { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+.hdl-orb { position: relative; width: 52px; height: 52px; }
+
+/* the sound wave: four white bars in the middle of the orb, shown on
+   whoever is talking, only once you are in. Mirrored,
+   so it stays balanced: the two inner bars taller, the two outer shorter,
+   each pair moving together, the pairs half a beat apart, and only a
+   little way, slowly */
+.hdl-wave { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2.5px; opacity: 0; transform: scale(0.6); transition: opacity 200ms ease, transform 260ms var(--hdl-pop); pointer-events: none; }
+
+/* over a photo the white bars need a soft dark wash behind them; it
+   fades in and out with the wave, on whoever is talking */
+.hdl-wave { border-radius: 50%; background: rgba(0, 0, 0, 0.32); }
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave { opacity: 1; transform: none; }
+
+.hdl-wave i { width: 2.5px; height: 7px; border-radius: 999px; background: #fff; }
+
+.hdl-wave i:nth-child(2), .hdl-wave i:nth-child(3) { height: 12px; }
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave i { animation: hdl-wave 1300ms cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-wave i:nth-child(2), .hdl[data-live] .hdl-person[data-talking] .hdl-wave i:nth-child(3) { animation-delay: -650ms; }
+
+.hdl-name { font-size: 12px; line-height: 16px; color: var(--hdl-mute); transition: color 160ms ease; }
+
+.hdl[data-live] .hdl-person[data-talking] .hdl-name { color: var(--hdl-ink); font-weight: 500; }
+
+.hdl-go { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 0; min-width: 0; height: 40px; padding: 0; border: 0; border-radius: 999px; background: var(--hdl-ink); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--hdl-slab); cursor: pointer; transition: background-color 220ms ease, color 220ms ease, scale 160ms var(--hdl-out); }
+
+.hdl-keys { display: flex; gap: 8px; margin-top: 16px; }
+
+.hdl-mute, .hdl-more { flex: none; width: 40px; background: var(--hdl-w6); color: var(--hdl-ink); animation: hdl-meta 220ms var(--hdl-out) both; }
+
+.hdl-mute span, .hdl-more span { display: grid; place-items: center; }
+
+.hdl-mute[data-muted] { background: var(--hdl-ink); color: var(--hdl-slab); }
+
+/* your orb dims while you are muted */
+.hdl-person[data-muted] .hdl-orb { opacity: 0.45; transition: opacity 200ms ease; }
+
+.hdl-orb { transition: opacity 200ms ease; }
+
+.hdl-go:active { scale: 0.96; }
+
+.hdl-go:focus-visible { outline: 2px solid var(--signal, #2231dd); outline-offset: 2px; }
+
+/* leaving is the one place colour means something */
+.hdl-go[data-in] { background: #e5484d; color: #fff; }
+
+.hdl-go span { animation: hdl-meta 220ms var(--hdl-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hdl[data-live] .hdl-person[data-talking] .hdl-wave i { animation: none; }
+}
+
+@keyframes hdl-meta { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+@keyframes hdl-wave { from { transform: scaleY(0.62); } to { transform: scaleY(1); } }
+
+/* ══ Voice note ═══════════════════════════════════════════ */
+/* a fixed frame, so opening the pill never rescales the block */
+.vn-frame {
+  /* Mapped locally to Brilha Mais design tokens (hsl triplets in :root / .dark) */
+  --fill-on: hsl(var(--foreground));
+  --fill-slab: hsl(var(--card));
+  --ink: hsl(var(--foreground));
+  --ink-3: hsl(var(--muted-foreground));
+  --pane-edge: hsl(var(--border));
+  --signal: hsl(var(--ring));
+  --font-ui: inherit;
+
+  position: relative;
+  width: 300px;
+  height: 156px;
+  display: grid;
+  place-items: center;
+}
+
+.vn-frame.vn-compact {
+  height: 84px;
+}
+
+.vn-frame.vn-compact .vn-hint {
+  top: calc(50% + 32px);
+}
+
+.vn {
+  --red: #e5484d;
+  position: relative;
+  width: var(--w);
+  height: 56px;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--fill-slab, var(--card));
+  color: var(--fill-on, var(--ink));
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 500;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* y1 past 1 is the overshoot; Bounce sets it */
+  transition:
+    width 420ms cubic-bezier(0.3, var(--ov), 0.4, 1),
+    scale 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  letter-spacing: -0.01em;
+}
+
+[data-stroke="on"] .vn { box-shadow: inset 0 0 0 1px var(--pane-edge); }
+
+.vn[data-phase="clip"] { cursor: default; }
+
+.vn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--fill-slab, #fff), 0 0 0 4px var(--signal, #2231dd);
+}
+
+.vn-in {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: vn-in 240ms ease 80ms both;
+}
+
+.vn-idle { justify-content: center; gap: 12px; line-height: 1; }
+
+.vn-rec { gap: 12px; padding: 0 24px; }
+
+.vn-clip { gap: 12px; padding: 0 12px 0 8px; }
+
+.vn-time {
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  opacity: 0.6;
+}
+
+.vn-rec .vn-time { opacity: 1; }
+
+.vn-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--red);
+  animation: vn-blink 1s ease-in-out infinite;
+}
+
+.vn-wave {
+  flex: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* the wave goes quiet as you drag toward throwing it away */
+  opacity: calc(1 - var(--pull) * 0.7);
+}
+
+.vn-bar {
+  width: 3px;
+  flex: none;
+  height: calc(4px + var(--l) * 28px);
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 160ms linear;
+}
+
+/* each new sample grows in from the middle */
+.vn-rec .vn-bar { animation: vn-grow 200ms cubic-bezier(0.3, 1.5, 0.4, 1) both; }
+
+/* the playhead: a bar is lit once progress has passed it */
+.vn-scrub { cursor: ew-resize; }
+
+.vn-scrub .vn-bar {
+  transition: none;
+  opacity: clamp(0.3, calc((var(--prog) * var(--n) - var(--i)) * 99), 1);
+}
+
+/* thrown away: the bars fold to nothing before the pill closes */
+.vn[data-phase="cancel"] .vn-in { animation: none; }
+
+.vn[data-phase="cancel"] .vn-bar {
+  scale: 1 0;
+  opacity: 0;
+  transition: scale 220ms ease, opacity 220ms ease;
+}
+
+.vn[data-phase="cancel"] .vn-dot,
+.vn[data-phase="cancel"] .vn-time,
+.vn[data-phase="cancel"] button { opacity: 0; transition: opacity 160ms ease; }
+
+.vn-play, .vn-x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+}
+
+.vn-play {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--inner);
+  background: var(--fill-on, var(--ink));
+  color: var(--fill-slab, var(--card));
+}
+
+.vn-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: none;
+  color: color-mix(in srgb, var(--fill-on, var(--ink)) 50%, var(--fill-slab, var(--card)));
+}
+
+.vn-x:hover { color: var(--fill-on, var(--ink)); }
+
+.vn-play:active, .vn-x:active { scale: 0.96; }
+
+.vn-play:focus-visible, .vn-x:focus-visible {
+  outline: 2px solid var(--signal, #2231dd);
+  outline-offset: 2px;
+}
+
+.vn-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 42px);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  letter-spacing: 0em;
+}
+
+.vn-hint[data-on] { opacity: calc(1 - var(--pull, 0)); }
+
+.vn-hint[data-armed] { opacity: 1; color: var(--red, #e5484d); }
+
+/* the row fades as it slides, so the cancel mark has the left
+   end of the pill to itself when it arrives */
+.vn-rec { opacity: calc(1 - var(--pull) * 0.55); }
+
+/* the dot and the clock are gone before the mark lands on them */
+.vn-rec .vn-dot, .vn-rec .vn-time { opacity: max(0, 1 - var(--pull) * 1.6); }
+
+.vn-cancel {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e5484d;
+  color: #fff;
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition: opacity 160ms ease, scale 160ms ease;
+}
+
+.vn-cancel[data-on] {
+  opacity: 1;
+  scale: 1;
+  transition: opacity 160ms ease, scale 420ms cubic-bezier(0.24, 1.34, 0.38, 1);
+}
+
+.vn[data-phase="cancel"] .vn-cancel { opacity: 0; scale: 0.6; transition: opacity 220ms ease, scale 220ms ease; }
+
+@keyframes vn-in { from { opacity: 0; } }
+
+@keyframes vn-blink { 50% { opacity: 0.25; } }
+
+@keyframes vn-grow { from { scale: 1 0.2; } }

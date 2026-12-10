@@ -12,6 +12,10 @@
     "dependencies": {
         "@hello-pangea/dnd": "^18.0.1",
         "@hookform/resolvers": "^3.3.4",
+        "@livekit/components-react": "^2.9.26",
+        "@livekit/components-styles": "^1.2.0",
+        "@outpacelabs/avatars": "^0.6.0",
+        "@phosphor-icons/react": "^2.1.10",
         "@simplewebauthn/browser": "^13.3.0",
         "@tanstack/react-query": "^5.28.4",
         "@yudiel/react-qr-scanner": "^2.5.1",
@@ -21,6 +25,7 @@
         "date-fns": "^4.1.0",
         "framer-motion": "^12.33.0",
         "jwt-decode": "^4.0.0",
+        "livekit-client": "^2.26.3",
         "lucide-react": "^0.363.0",
         "qrcode.react": "^4.2.0",
         "react": "^18.2.0",
